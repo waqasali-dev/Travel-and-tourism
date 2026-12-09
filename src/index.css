@@ -4,6 +4,15 @@
     box-sizing: border-box;
 }
 
+.newsreader-heading {
+    font-family: "Newsreader", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    /* Any value from 200 to 800 */
+    font-style: normal;
+    /* Or italic */
+}
+
 body {
     margin: 0;
 }

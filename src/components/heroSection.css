@@ -1,0 +1,65 @@
+.hero-container {
+    display: flex;
+    width: 100%;
+    height: 80vh;
+    justify-content: space-evenly;
+    border-bottom: 1px solid rgb(213, 205, 205);
+}
+
+.hero-info {
+    width: 50%;
+    padding-top: 7%;
+    padding-left: 2%;
+}
+
+.hero-image {
+    width: 50%;
+    padding: 20px;
+    height: auto;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+
+}
+
+.hero-subtitle {
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.hero-btn {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    width: 180px;
+    height: 60px;
+    font-size: 1.2rem;
+    font-weight: 400;
+    background-color: aliceblue;
+    border-radius: 5px;
+    border-style: none;
+    cursor: pointer;
+}
+
+.explore-btn {
+    background-color: #111111;
+    color: white;
+}
+
+.custom-btn {
+    border: 1px solid #c0bebe;
+    background-color: white;
+}
