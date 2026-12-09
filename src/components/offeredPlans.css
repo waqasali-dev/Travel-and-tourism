@@ -1,0 +1,52 @@
+.offeredplans {
+    padding: 10px 10px 10px 10px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.offeredplans h2 {
+    font-size: 3rem;
+}
+
+.plans {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 25px;
+}
+
+.plan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
+}
+
+.plan {
+    font-size: 1.4rem;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.plan div {
+    margin-top: -50px;
+    font-size: 1.3rem;
+    margin-left: 15px;
+}
+
+.plan h3 {
+    margin-left: 15px;
+}
+
+.planImage {
+    border-radius: 25px 25px 0px 0px;
+}
+
+.planPrice {
+    margin-top: -10px;
+    margin-left: 15px;
+}

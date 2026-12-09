@@ -1,23 +1,21 @@
-import logo from './logo.svg';
 import './App.css';
+import OfferedPlans from './components/OfferedPlans';
+import Locations from './components/Locations';
 
 function App() {
   return (
+    //required pages are: 
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header className='header'>
+        <ul className='headerList'>
+          <li>Home</li>
+          <li>Plans</li>
+          <li>Locations</li>
+          <li>About</li>
+        </ul>
       </header>
+      <OfferedPlans />
+      <Locations />
     </div>
   );
 }
