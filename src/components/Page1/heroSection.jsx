@@ -1,15 +1,16 @@
 import React from "react";
 import "./heroSection.css";
 
-function HeroSection() {
+function HeroSection({ props }) {
+
     return (
         <div className="hero-container">
             <div className="hero-info">
                 <h1 className="hero-title">Experience the World’s Wonders</h1>
                 <p className="hero-subtitle">Book unforgettable journeys to the most breathtaking destinations on Earth. Adventure awaits.</p>
                 <div className="hero-btn">
-                    <button className="explore-btn btn">Explore Tours</button>
-                    <button className="custom-btn btn">Customize Tour</button>
+                    <button onClick={() => props.scrollIntoView("Planned")} className="explore-btn btn">Explore Tours</button>
+                    <button onClick={() => props.scrollIntoView("Locations")} className="custom-btn btn">Customize Tour</button>
                 </div>
             </div>
             <div className="hero-image" >

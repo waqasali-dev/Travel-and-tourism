@@ -1,9 +1,18 @@
 import './App.css';
-import OfferedPlans from './components/OfferedPlans';
-import Locations from './components/Locations';
-import HeroSection from './components/heroSection';
+import OfferedPlans from './components/Page1/OfferedPlans';
+import Locations from './components/Page1/Locations';
+import HeroSection from './components/Page1/heroSection';
+
+
 
 function App() {
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   return (
     //required pages are: 
     <div className="App">
@@ -13,22 +22,27 @@ function App() {
             T
           </div>Tours & Tides</div>
         <ul className='headerList'>
-          <li><a href='#Planned Tours'>Planned Tours</a></li>
-          <li><a href='#Locations'>Locations</a></li>
-          <li><a href='#Custom Plans'>Custom Plans</a></li>
+          <li onClick={() => scrollToSection("Planned")}>Planned Tours</li>
+          <li onClick={() => scrollToSection("Locations")}>Locations</li>
+          <li>Custom Plans</li>
         </ul>
       </header>
-      <HeroSection />
-      <OfferedPlans id="Planned Tours" />
-      <Locations />
+      <HeroSection props={{ scrollIntoView: scrollToSection }} />
+      <div id="Planned">
+        <OfferedPlans />
+      </div>
+      <div id="Locations">
+        <Locations />
+      </div>
+
       <footer className="footer">
         <div>
           <p>Tours & Tides</p>
           <p>Copyright © 2026 Tours & Tides</p>
         </div>
         <ul className='footerlist'>
-          <li>Planned Tours</li>
-          <li>Locations</li>
+          <li onClick={() => scrollToSection("Planned")}>Planned Tours</li>
+          <li onClick={() => scrollToSection("Locations")}>Locations</li>
           <li>Custom Plans</li>
         </ul>
       </footer>

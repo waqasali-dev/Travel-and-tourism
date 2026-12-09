@@ -23,8 +23,14 @@ const Locations = () => {
 
     return (
         <div className="offeredplans">
-            <h2 className="mainHeading">Locations Offered</h2>
-            <p className="panelDescription">Locations that you can explore. Create your plan and we will send you the pricing.</p>
+            <div className="cstom-header">
+                <div>
+                    <h2 className="mainHeading">Locations Offered</h2>
+                    <p className="panelDescription">Locations that you can explore. Create your plan and we will send you the pricing.</p>
+                </div>
+                <button className="customLocationBtn">Customize your plan</button>
+            </div>
+
             <hr className="horizonRule" />
             <div className="plans">
                 {

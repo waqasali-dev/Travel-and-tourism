@@ -1,11 +1,13 @@
 import React from "react";
 import "./offeredPlans.css";
+import { Link } from "react-router-dom";
 
 
 const OfferedPlans = () => {
 
     let plans = [
         {
+            id:1,
             src: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/16/cf/24/caption.jpg?w=500&h=500&s=1",
             planName: "Skardu Experience 2027",
             duration: "5 days",
@@ -13,6 +15,7 @@ const OfferedPlans = () => {
             price: "RS 5000"
         },
         {
+            id:2,
             src: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/16/cf/24/caption.jpg?w=500&h=500&s=1",
             planName: "Skardu Experience 2027",
             duration: "5 days",
@@ -37,7 +40,10 @@ const OfferedPlans = () => {
                             </div>
                             <h3 className="planName">{plan.planName}</h3>
                             <p className="planInfo">Information about plan, We will write maybe two lines here</p>
-                            <button className="booking-btn">View Tour → </button>
+                            <Link to="/tour-details" className="booking-btn">
+                                View Tour →
+                            </Link>
+                           
                         </div>
                     ))
                 }
