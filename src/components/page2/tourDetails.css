@@ -218,12 +218,15 @@
     padding: 2%;
 }
 
-.priceDetails {
+.priceDetailsContainer {
     width: 35%;
-    height: 50vh;
+}
+
+.priceDetails {
+    width: 100%;
     /* background-color: #111111; */
     border: 1px solid #989898;
-    padding: 2%;
+    padding: 5%;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
@@ -233,4 +236,64 @@ price {
 
 .spotsLeft {
     font-size: 1.3rem;
+}
+
+.travelersContainer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    /* align-content: center; */
+}
+
+.numberOfTravelers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.travelersBtn {
+    height: 30px;
+    font-size: 1.2rem;
+}
+
+.selectedTravelers {
+    margin: 10px;
+}
+
+.travelerName,
+.travelerEmail {
+    width: 100%;
+    height: 35px;
+    font-size: 1.1rem;
+}
+
+.travelerNameTag,
+.travelerEmailTag {
+    font-size: 1.2rem;
+    margin-bottom: 0px;
+}
+
+.totalAmountContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.totalUpfront {
+    font-size: 1.3rem;
+}
+
+.upfrontAmount {
+    font-size: 2rem;
+}
+
+.feeSubmissionButton {
+    height: 45px;
+    width: 100%;
+    background-color: #111111;
+    border: 0px;
+    border-radius: 5px;
+    color: white;
+    font-size: 1.2rem;
+    margin-top: -20px;
 }

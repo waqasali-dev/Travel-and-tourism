@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./tourDetails.css"
 
@@ -6,6 +6,7 @@ import "./tourDetails.css"
 
 const TourDetails = () => {
 
+    const [numberOfTravelers, setNumberOfTravelers] = useState(2)
     const tourPlan = [
         {
             planId: 1,
@@ -36,6 +37,11 @@ const TourDetails = () => {
             planDesc: 'Two night stay, local sight-seeing and enjoy the cold weather',
         }
     ]
+
+    const tourDetails = {
+        price: 3500,
+        spotsLeft: 4
+    }
 
     return (
         <div className="tourDetailsContainer">
@@ -111,18 +117,43 @@ const TourDetails = () => {
                         </div>
 
                     </div>
-                    <div className="priceDetails">
-                        <div>
-                            <p> Upfront Fee</p>
+                    <div className="priceDetailsContainer">
+                        <form className="priceDetails">
                             <div>
-                                <p><price className="price">3500</price> per person</p>
+                                <p> Upfront Fee</p>
+                                <div>
+                                    <p><price className="price">{tourDetails.price}</price> per person</p>
+                                </div>
                             </div>
-                        </div>
-                        <hr color="#989898" />
-                        <p>Departure Date: Date <spots className="spotsLeft">(4 spots left)</spots></p>
-                        <div>
-                            <p>travelers: <input type="number" className="travelersInput" /></p>
-                        </div>
+                            <hr color="#989898" />
+                            <p className="departureDate">
+                                Departure Date: Date
+                                <spots className="spotsLeft">
+                                    ({tourDetails.spotsLeft} spots left)
+                                </spots>
+                            </p>
+                            <div className="travelersContainer">
+                                <p>Travelers </p>
+                                <div className=" numberOfTravelers">
+                                    <button className="travelersBtn" onClick={() => setNumberOfTravelers(numberOfTravelers > 0 ? numberOfTravelers - 1 : numberOfTravelers)}> - </button>
+                                    <p className="selectedTravelers">{numberOfTravelers}</p>
+                                    <button className="travelersBtn" onClick={() => setNumberOfTravelers(numberOfTravelers + 1)}> + </button>
+                                </div>
+                            </div>
+                            <div>
+                                <p className="travelerNameTag">Lead Traveler Name:</p>
+                                <input type="text" className="travelerName" placeholder="Name" required />
+                            </div>
+                            <div>
+                                <p className="travelerEmailTag">Email Adress:</p>
+                                <input type="email" className="travelerEmail" placeholder="Email" required />
+                            </div>
+                            <div className="totalAmountContainer">
+                                <p className="totalUpfront">Total Upfront</p>
+                                <p className="upfrontAmount">{tourDetails.price * numberOfTravelers}</p>
+                            </div>
+                            <button className="feeSubmissionButton">Pay {tourDetails.price * numberOfTravelers}</button>
+                        </form>
                     </div>
                 </div>
             </div>
