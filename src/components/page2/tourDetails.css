@@ -1,0 +1,236 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    width: 100%;
+}
+
+.headerList {
+    display: flex;
+    list-style-type: none;
+    gap: 3rem;
+    font-size: 1.5rem;
+}
+
+.headerList li {
+    cursor: pointer;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+
+.headerLogo {
+    font-size: 2rem;
+    display: flex;
+    cursor: pointer;
+    margin-right: auto;
+}
+
+.logoSymbol {
+    background-color: #111111;
+    color: white;
+    padding: 0.3rem;
+    border-radius: 5px;
+    margin-top: -5px;
+    margin-right: 5px;
+}
+
+.backbtn {
+    text-decoration: none;
+    color: black;
+
+}
+
+.footer {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding: 2.5rem 2%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-top: 1px solid #c5c5c5;
+    margin-top: 40px;
+    margin-bottom: 0px;
+}
+
+.footer>div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.footer>div p {
+    margin: 0;
+}
+
+.footer>div p:first-child {
+    font-family: "Newsreader", serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.footer>div p:last-child {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1rem;
+    color: #b3b3b3;
+}
+
+.footerlist {
+    display: flex;
+    flex-wrap: wrap;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    gap: 2.5rem;
+    font-size: 1.25rem;
+}
+
+.footerlist li {
+    cursor: pointer;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    transition: opacity 0.2s ease;
+}
+
+.footerlist li:hover {
+    opacity: 0.75;
+}
+
+.detailsContainer {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    border-top: 1px solid #c6c6c6;
+}
+
+.tourDetails {
+    padding: 2%;
+}
+
+.backbtn {
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.details {
+    width: 65%;
+    /* background-color: red; */
+}
+
+.tourImg {
+    border-radius: 5px;
+}
+
+.tourDescription {
+    color: #5a5a5a;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.3rem;
+    margin-top: -20px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.tourInfo {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+    justify-content: space-around;
+    border: 1px solid #6d6d6d;
+    margin-bottom: 40px;
+}
+
+.tourImgContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infoBlock {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+
+}
+
+.infoType {
+    color: #6d6d6d;
+    margin-bottom: -20px;
+}
+
+.tourIntro {
+    display: flex;
+    flex-direction: column;
+}
+
+.daysPlan {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    border-bottom: 1px solid #a1a1a1;
+    margin-bottom: 20px;
+}
+
+.daysPlanItems {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    margin-bottom: -20px;
+}
+
+.daysDesc {
+    margin-bottom: 40px;
+}
+
+.disclaimers {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 40px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.disclaimers div {
+    width: 50%;
+    /* background-color: red; */
+    border: 1px solid #989898;
+    /* border-bottom: 0px; */
+    border-radius: 5px;
+}
+
+.Included {
+    width: 50%;
+    padding: 2%;
+}
+
+.includedList {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.notIncluded {
+    background-color: #cdcbcb;
+    padding: 2%;
+}
+
+.priceDetails {
+    width: 35%;
+    height: 50vh;
+    /* background-color: #111111; */
+    border: 1px solid #989898;
+    padding: 2%;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+price {
+    font-size: 2rem;
+}
+
+.spotsLeft {
+    font-size: 1.3rem;
+}
