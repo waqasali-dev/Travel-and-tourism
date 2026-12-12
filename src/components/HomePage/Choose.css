@@ -1,0 +1,108 @@
+.ch-container {
+    width: 100%;
+    /* height: 100vh; */
+    padding: 4rem;
+    background-color: #f6f5f2;
+}
+
+.ch-header-flex {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ch-discover {
+    color: #eb5317;
+    font-size: 1.2rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-bottom: -15px;
+    font-weight: 600;
+}
+
+.ch-p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: -10px;
+    font-size: 1.2rem;
+}
+
+.head-l {
+    color: #0b4f3c;
+}
+
+.btn-choose {
+    height: 50px;
+    width: 250px;
+    background-color: white;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: auto;
+    border: 1px solid #0b4f3c;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-choose:hover {
+    background-color: #eb5317;
+    color: white;
+    border-color: #eb5317;
+    transition: 0.2s;
+    transform: scale(1.01);
+}
+
+.ch-cards {
+    width: 100%;
+    display: flex;
+    margin-top: 25px;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.ch-img {
+    height: 400px;
+    /* background-color: #eb5317; */
+    width: 320px;
+    color: #f6f5f2;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 35px;
+
+}
+
+.ch-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding-left: 2rem;
+
+    background: linear-gradient(0deg, #242624 0%, #ffffff00 50%);
+    border-radius: 35px;
+
+}
+
+.ch {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* .locations-cards {} */
+
+.ch-card {
+    width: 25%;
+    background-color: #ffffff;
+    border-radius: 35px;
+    padding: 2rem;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid #0b4f3c;
+}
+
+.ch-card-icon {
+    padding: 1rem;
+    background-color: #0b4f3c35;
+    width: max-content;
+    color: #0b4f3c;
+    border-radius: 50%;
+}

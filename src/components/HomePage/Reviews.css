@@ -1,16 +1,16 @@
-.locations-container {
+.rev-container {
     width: 100%;
     /* height: 100vh; */
     padding: 4rem;
     background-color: #f6f5f2;
 }
 
-.loc-header-flex {
+.rev-header-flex {
     display: flex;
     justify-content: space-between;
 }
 
-.loc-discover {
+.rev-discover {
     color: #eb5317;
     font-size: 1.2rem;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -18,17 +18,17 @@
     font-weight: 600;
 }
 
-.loc-p {
+.rev-p {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     margin-top: -10px;
     font-size: 1.2rem;
 }
 
-.head-l {
+.head-r {
     color: #0b4f3c;
 }
 
-.btn-primary {
+.btn-rev {
     height: 50px;
     width: 200px;
     background-color: white;
@@ -41,7 +41,7 @@
     cursor: pointer;
 }
 
-.btn-primary:hover {
+.btn-rev:hover {
     background-color: #eb5317;
     color: white;
     border-color: #eb5317;
@@ -49,14 +49,15 @@
     transform: scale(1.01);
 }
 
-.locations-cards {
+.rev-cards {
     width: 100%;
     display: flex;
     margin-top: 25px;
     justify-content: space-between;
+    gap: 25px;
 }
 
-.location-img {
+.rev-img {
     height: 400px;
     /* background-color: #eb5317; */
     width: 320px;
@@ -67,7 +68,7 @@
 
 }
 
-.location-content {
+.rev-content {
     display: flex;
     align-items: flex-start;
     justify-content: flex-end;
@@ -81,10 +82,32 @@
 
 }
 
-.location {
+.rev {
     display: flex;
     justify-content: space-between;
     gap: 30px;
+}
+
+.rev-card {
+    width: 33%;
+    border-radius: 35px;
+    background-color: #ffffff;
+    padding: 2rem;
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.2rem;
+    /* let's make the upper border shadow hard and green */
+    border-top: 4px solid #0b4f3c;
+}
+
+.rev-name {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    color: #eb5317;
+}
+
+.rev-stars {
+    color: #eb5317;
 }
 
 /* .locations-cards {} */

@@ -1,21 +1,17 @@
 import './App.css';
 import Header from './components/Header';
-import Page1 from './components/Page1/page1';
+import Home from './components/HomePage/Home';
+import Footer from './components/Footer';
 
 
 
 function App() {
-  // function scrollToSection(id) {
-  //   const el = document.getElementById(id);
-  //   if (el) {
-  //     el.scrollIntoView({ behavior: 'smooth' });
-  //   }
-  // }
 
   return (
     <div>
       <Header />
-      <Page1 />
+      <Home />
+      <Footer />
     </div>
   );
 }

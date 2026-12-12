@@ -9,7 +9,8 @@ const Header = () => {
                 <div className="headerLogo">
                     <div className="logoSymbol">
                         T
-                    </div>Tours & Tides</div>
+                    </div>Tours & Tides
+                </div>
                 <ul className='headerList'>
                     <li>Home</li>
                     <li>About</li>

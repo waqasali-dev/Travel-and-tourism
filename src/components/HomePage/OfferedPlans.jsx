@@ -38,8 +38,8 @@ const OfferedPlans = () => {
                     <p className="tour-discover">Most Booked Departures</p>
                     <div className="tour-header-flex">
                         <div>
-                            <h1 className="head-l">Top Departure Locations</h1>
-                            <p className="tour-p">See where groups are heading next—and join the journey.</p>
+                            <h1 className="head-l">Featured & Trending Tours</h1>
+                            <p className="tour-p">Explore the most popular destinations loved by our travelers.</p>
                         </div>
                         <button className="btn-primary">Explore All Tours</button>
                     </div>
