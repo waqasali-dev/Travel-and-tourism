@@ -1,65 +1,183 @@
 .hero-container {
     display: flex;
     width: 100%;
-    height: 80vh;
-    justify-content: space-evenly;
+    min-height: 80vh;
+    /* padding-bottom: 2.5rem; */
+    /* justify-content: space-evenly; */
     border-bottom: 1px solid rgb(213, 205, 205);
+    background-image: url('https://greenpaktourism.com/_next/image?url=%2Fimages%2Flicensed%2Fgallery%2Fskardu-city%2F01-skardu-240620-04.jpg&w=1920&q=75');
+    background-size: cover;
+    background-position: center;
+
+}
+
+.hero-info-container {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background: linear-gradient(90deg, #303331 0%, #ffffff00 50%);
 }
 
 .hero-info {
-    width: 50%;
-    padding-top: 7%;
-    padding-left: 2%;
+    padding-left: 4%;
+    padding-top: 4%;
+    align-self: flex-start;
+    text-align: left;
 }
 
-.hero-image {
-    width: 50%;
-    padding: 20px;
-    height: auto;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    border-radius: 5px;
-
-}
-
-.hero-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-
-}
-
-.hero-subtitle {
-    font-size: 1.7rem;
-    margin-bottom: 1.5rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-}
-
-.hero-btn {
+.info {
+    background-color: #eb5317;
+    padding: 2%;
+    width: 90%;
     display: flex;
-    gap: 1rem;
-}
-
-.btn {
-    width: 180px;
-    height: 60px;
+    justify-content: center;
+    border-radius: 25px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 1.2rem;
-    font-weight: 400;
-    background-color: aliceblue;
-    border-radius: 5px;
-    border-style: none;
-    cursor: pointer;
+    font-weight: 600;
 }
 
-.explore-btn {
-    background-color: #111111;
+.info-head {
+    font-size: 3rem;
     color: white;
 }
 
-.custom-btn {
-    border: 1px solid #c0bebe;
-    background-color: white;
+.info-guide {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.search-container {
+    width: min(92%, 1620px);
+    background-color: #fbf8f3;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 0.8fr;
+    align-items: end;
+    gap: 1rem;
+    padding: 1.35rem 1.75rem 1.65rem;
+    border-radius: 28px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.search-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: left;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.search-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0b4f3c;
+    padding-left: 0.25rem;
+}
+
+.selectSiteContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 46px;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    background-color: #f1ede6;
+    border: 1px solid #e4dfd5;
+}
+
+.selectSiteContainer:focus-within {
+    border-color: #0b4f3c;
+}
+
+.selectSiteContainer svg,
+.search-btn svg {
+    flex-shrink: 0;
+}
+
+.selectSite {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: #1f2924;
+    outline: none;
+    cursor: pointer;
+}
+
+.search-btn {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 999px;
+    background-color: #b54414;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+    background-color: #9c380e;
+}
+
+.reiew-strip-container {
+    display: flex;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    width: 100%;
+    justify-content: space-between;
+    /* background-color: #0b4f3c; */
+    border-bottom: 1px solid #fff4f4;
+}
+
+.varrified-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.varrified-tag {
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: #0b4f3c;
+    height: 55px;
+    width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.varrified-text {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    margin-bottom: -10px;
+    font-size: 1.2rem;
+}
+
+.varrified-text-desc {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* font-weight: 600; */
+    /* margin-bottom: -10px; */
+    font-size: 1.2rem;
 }

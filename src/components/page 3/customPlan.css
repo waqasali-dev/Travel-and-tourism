@@ -1,0 +1,38 @@
+.customPlanDescription {
+    font-size: 1.3rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+}
+
+.customPLan {
+    width: 100%;
+    padding: 2%;
+}
+
+.customizePlanPanel {
+    margin-top: 40px;
+    border: 1px solid #c7c7c7;
+}
+
+.customPlanCities {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 20px;
+}
+
+.customPlanCity {
+    width: 30%;
+    min-width: 350px;
+    height: 75px;
+    border-radius: 5px;
+    border: 1px solid #c7c7c7;
+}
+
+.cityCheckBoxContainer {
+    height: 100%;
+    width: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

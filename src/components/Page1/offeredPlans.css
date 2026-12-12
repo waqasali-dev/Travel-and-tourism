@@ -1,97 +1,154 @@
-.offeredplans {
-    padding: 10px 10px 10px 10px;
-    /* justify-content: center;
-    align-items: center; */
-    display: flex;
-    flex-direction: column;
-    padding: 2%;
-    border-bottom: 1px solid rgb(213, 205, 205);
-}
-
-.offeredplans h2 {
-    font-size: 2.5rem;
-}
-
-.plans {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+.tour-container {
     width: 100%;
-    gap: 25px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-top: 25px;
+    /* height: 100vh; */
+    padding: 4rem;
+    background-color: #ebe8df;
 }
 
-.horizonRule {
-    width: 100%;
-    height: 2px;
-    color: #4e4f50;
-}
-
-.plan {
+.tour-header-flex {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 450px;
-}
-
-.plan {
-    font-size: 1.4rem;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-/* .plan div {
-    margin-top: -50px;
-    font-size: 1.3rem;
-    margin-left: 15px;
-} */
-
-.planName {
-    margin-top: -25px;
-}
-
-.planInfo {
-    margin-top: -25px;
-    font-size: 1.3rem;
-    color: #39393a;
-}
-
-.planImage {
-    border-radius: 5px;
-    width: 33%;
-    min-width: 450px;
-    height: 300px;
-}
-
-.planPrice {
-    margin-top: -10px;
-    margin-left: 15px;
-}
-
-.durationTime {
-    display: flex;
-    width: 100%;
     justify-content: space-between;
-    margin-top: -25px;
-    margin-bottom: 0px;
-    color: #4e4f50;
-    font-size: 1.3rem;
 }
 
-.booking-btn {
-    background-color: white;
-    border-style: none;
-    width: 35%;
-    font-size: 1rem;
-    text-align: left;
-    text-decoration: underline;
+.tour-discover {
+    color: #0b4f3c;
+    font-size: 1.2rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-bottom: -15px;
+    font-weight: 600;
+}
+
+.tour-p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: -10px;
+    font-size: 1.2rem;
+}
+
+.head-l {
+    color: #0b4f3c;
+}
+
+.btn-primary {
+    height: 50px;
+    width: 200px;
+    background-color: #eb5317;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: auto;
+    border: 1px solid #eb5317;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: 700;
 }
 
-.panelDescription {
-    font-size: 1.3rem;
+.btn-primary:hover {
+    background-color: #eb5317;
+    color: white;
+    border-color: #eb5317;
+    transition: 0.2s;
+    transform: scale(1.01);
+}
+
+.tours-cards {
+    width: 100%;
+    display: flex;
+    margin-top: 25px;
+    gap: 25px;
+}
+
+.tour-img {
+    height: 400px;
+    /* background-color: #eb5317; */
+    width: 100%;
+    color: #f6f5f2;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 35px 35px 0 0;
+    margin-bottom: -30px;
+}
+
+.tour-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding-left: 2rem;
+
+    background: linear-gradient(0deg, #242624 0%, #ffffff00 50%);
+    border-radius: 35px;
+
+}
+
+.tour {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 33%;
+}
+
+.tour-det {
+    width: 100%;
+    background-color: #ffffff;
+    /* padding-left: 2rem; */
+    border-radius: 0 0 35px 35px;
+    /* height: 300px; */
+}
+
+.tourdet-top {
+    padding-left: 2rem;
+    width: 100%;
+}
+
+.tourName {
+    font-size: 1.5rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+}
+
+.tourLine {
+    background-color: #0b4f3c44;
+    width: max-content;
+    border-radius: 10px;
+    padding: 00px 10px 0 10px;
+}
+
+
+/* .locations-cards {} */
+
+.tourdet-bottom {
+    background-color: #eb531715;
+    padding: 10px;
+    border-radius: 0 0 35px 35px;
+    display: flex;
+    padding: 0 2rem;
+    justify-content: space-between;
+}
+
+.tourStarting {
+    font-size: 1.1rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #eb5317;
+
+}
+
+.tourMoney {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    /* color: #eb5317; */
     margin-top: -20px;
-    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+.tourBtn {
+    height: 35px;
+    margin-top: 25px;
+    border-radius: 25px;
+    border: 0px;
+    background-color: #0b4f3c;
+    color: white;
+    width: 105px;
+    cursor: pointer;
 }

@@ -1,4 +1,4 @@
-.header {
+.tourDetailsContainer .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -7,27 +7,29 @@
     width: 100%;
 }
 
-.headerList {
+.tourDetailsContainer .headerList {
     display: flex;
     list-style-type: none;
     gap: 3rem;
     font-size: 1.5rem;
+    width: auto;
+    order: 0;
 }
 
-.headerList li {
+.tourDetailsContainer .headerList li {
     cursor: pointer;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 
 }
 
-.headerLogo {
+.tourDetailsContainer .headerLogo {
     font-size: 2rem;
     display: flex;
     cursor: pointer;
     margin-right: auto;
 }
 
-.logoSymbol {
+.tourDetailsContainer .logoSymbol {
     background-color: #111111;
     color: white;
     padding: 0.3rem;

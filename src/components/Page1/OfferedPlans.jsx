@@ -1,53 +1,50 @@
 import React from "react";
 import "./offeredPlans.css";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 
 
 const OfferedPlans = () => {
 
-    let plans = [
-        {
-            id:1,
-            src: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/16/cf/24/caption.jpg?w=500&h=500&s=1",
-            planName: "Skardu Experience 2027",
-            duration: "5 days",
-            reviewStars: "4.5",
-            price: "RS 5000"
-        },
-        {
-            id:2,
-            src: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/16/cf/24/caption.jpg?w=500&h=500&s=1",
-            planName: "Skardu Experience 2027",
-            duration: "5 days",
-            reviewStars: "4.5",
-            price: "RS 5000"
-        }
-    ]
-
     return (
-        <div className="offeredplans">
-            <h2 className="mainHeading">Planned Tours</h2>
-            <p className="panelDescription">Small departures in groups. Planned by the company</p>
-            <hr className="horizonRule" />
-            <div className="plans">
-                {
-                    plans.map((plan) => (
-                        <div className="plan" key={plan.id}>
-                            <img src={plan.src} alt={plan.planName} className="planImage" />
-                            <div className="durationTime">
-                                <p className="planDurartion">{plan.duration} - date</p>
-                                <p className="planPricing">{plan.price}</p>
-                            </div>
-                            <h3 className="planName">{plan.planName}</h3>
-                            <p className="planInfo">Information about plan, We will write maybe two lines here</p>
-                            <Link to="/tour-details" className="booking-btn">
-                                View Tour →
-                            </Link>
-                           
+        <div className="tour-container">
+            <div className="tour-wrapper">
+                <div className="tour-header">
+                    <p className="tour-discover">Most Booked Departures</p>
+                    <div className="tour-header-flex">
+                        <div>
+                            <h1 className="head-l">Top Departure Locations</h1>
+                            <p className="tour-p">See where groups are heading next—and join the journey.</p>
                         </div>
-                    ))
-                }
+                        <button className="btn-primary">Explore All Tours</button>
+                    </div>
+                </div>
+                <div className="tours-cards">
+                    <div className="tour">
+                        <div className="tour-img" style={{
+                            backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTncDDM2DtdpIKNEzOdbHwVrRmWT8aj3W7Yxo3zk_k62U6sDr5p5VJHO6uG&s=10')",
+                            backgroundSize: "cover",
+                            backgroundPosition: "center"
+                        }}>
+                        </div>
+                        <div className="tour-det">
+                            <div className="tourdet-top">
+                                <h3 className="tourName">Hunza Valley</h3>
+                                <p className="tourLine"> Islamabad ➞ Hunza ➞ Naran</p>
+                                <p className="tourDesc"> Attabad lake boating, Altit fort heritage walk.</p>
+                            </div>
+                            <div className="tourdet-bottom">
+                                <div>
+                                    <p className="tourStarting">starting from</p>
+                                    <p className="tourMoney">PKR 65,000</p>
+                                </div>
+                                <button className="tourBtn">View Tour</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
+
         </div>
     );
 }
