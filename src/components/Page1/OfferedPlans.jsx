@@ -5,6 +5,32 @@ import "./offeredPlans.css";
 
 const OfferedPlans = () => {
 
+    const tours = [
+        {
+            key: 1,
+            url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTncDDM2DtdpIKNEzOdbHwVrRmWT8aj3W7Yxo3zk_k62U6sDr5p5VJHO6uG&s=10',
+            tourName: 'Hunza Valley',
+            tourLine: 'Islamabad ➞ Hunza ➞ Naran',
+            tourDesc: 'Attabad lake boating, Altit fort heritage walk.',
+            cost: '65,000'
+        }, {
+            key: 1,
+            url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTncDDM2DtdpIKNEzOdbHwVrRmWT8aj3W7Yxo3zk_k62U6sDr5p5VJHO6uG&s=10',
+            tourName: 'Skardu, Deosai & Shigar Heritage',
+            tourLine: 'Islamabad → Skardu → Deosai Plains',
+            tourDesc: 'Cold desert dunes, Sheosar Lake on the Deosai plateau, and boutique stays near Shigar Fort.',
+            cost: '82,000'
+        }, {
+            key: 1,
+            url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTncDDM2DtdpIKNEzOdbHwVrRmWT8aj3W7Yxo3zk_k62U6sDr5p5VJHO6uG&s=10',
+            tourName: 'Fairy Meadows & Nanga Parbat',
+            tourLine: 'Islamabad → Raikot → Fairy Meadows',
+            tourDesc: 'Thrilling 4x4 jeep track from Raikot Bridge, pine-forest trek, and sunrise views of the Killer Mountain.',
+            cost: '75,000'
+        },
+
+    ]
+
     return (
         <div className="tour-container">
             <div className="tour-wrapper">
@@ -19,29 +45,32 @@ const OfferedPlans = () => {
                     </div>
                 </div>
                 <div className="tours-cards">
-                    <div className="tour">
-                        <div className="tour-img" style={{
-                            backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTncDDM2DtdpIKNEzOdbHwVrRmWT8aj3W7Yxo3zk_k62U6sDr5p5VJHO6uG&s=10')",
-                            backgroundSize: "cover",
-                            backgroundPosition: "center"
-                        }}>
-                        </div>
-                        <div className="tour-det">
-                            <div className="tourdet-top">
-                                <h3 className="tourName">Hunza Valley</h3>
-                                <p className="tourLine"> Islamabad ➞ Hunza ➞ Naran</p>
-                                <p className="tourDesc"> Attabad lake boating, Altit fort heritage walk.</p>
-                            </div>
-                            <div className="tourdet-bottom">
-                                <div>
-                                    <p className="tourStarting">starting from</p>
-                                    <p className="tourMoney">PKR 65,000</p>
+                    {
+                        tours.map((tour) => (
+                            <div className="tour">
+                                <div className="tour-img" style={{
+                                    backgroundImage: ` url(${tour.url}) `,
+                                    backgroundSize: "cover",
+                                    backgroundPosition: "center"
+                                }}>
                                 </div>
-                                <button className="tourBtn">View Tour</button>
+                                <div className="tour-det">
+                                    <div className="tourdet-top">
+                                        <h3 className="tourName">{tour.tourName}</h3>
+                                        <p className="tourLine"> {tour.tourLine}</p>
+                                        <p className="tourDesc"> {tour.tourDesc}</p>
+                                    </div>
+                                    <div className="tourdet-bottom">
+                                        <div>
+                                            <p className="tourStarting">starting from</p>
+                                            <p className="tourMoney">PKR {tour.cost}</p>
+                                        </div>
+                                        <button className="tourBtn">View Tour</button>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-
+                        ))
+                    }
                 </div>
             </div>
 

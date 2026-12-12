@@ -52,8 +52,9 @@ const Locations = () => {
                     </div>
                 </div>
                 <div className="locations-cards">
-                    <div className="location">
-                        {locations.map((loc) => (
+                    {locations.map((loc) => (
+                        <div className="location">
+
                             <div className="location-card" key={loc.lkey}>
                                 <div className="location-img" style={{
                                     backgroundImage: `url(${loc.locUrl})`,
@@ -66,19 +67,8 @@ const Locations = () => {
                                     </div>
                                 </div>
                             </div>
-                        ))}
-                        {/* <div className="location-img" style={{
-                            backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTncDDM2DtdpIKNEzOdbHwVrRmWT8aj3W7Yxo3zk_k62U6sDr5p5VJHO6uG&s=10')",
-                            backgroundSize: "cover",
-                            backgroundPosition: "center"
-                        }}>
-                            <div className="location-content">
-                                <h1 className="loc-h">Hunza</h1>
-                                <p className="loc-p">Attabad, Altit & Passu</p>
-                            </div>
-                        </div> */}
-                    </div>
-
+                        </div>
+                    ))}
                 </div>
             </div>
 

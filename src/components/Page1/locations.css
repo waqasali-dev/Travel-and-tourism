@@ -53,12 +53,13 @@
     width: 100%;
     display: flex;
     margin-top: 25px;
+    justify-content: space-between;
 }
 
 .location-img {
     height: 400px;
     /* background-color: #eb5317; */
-    width: 300px;
+    width: 320px;
     color: #f6f5f2;
     display: flex;
     align-items: flex-end;
