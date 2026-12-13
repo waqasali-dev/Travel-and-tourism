@@ -82,3 +82,45 @@
 .footerItem {
     width: 25%;
 }
+
+@media (max-width: 1000px) {
+    .header {
+        grid-template-columns: 1fr auto;
+        row-gap: 1rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .headerList {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        font-size: 1.15rem;
+    }
+
+    .footer-container { flex-wrap: wrap; }
+    .footerItem { width: calc(50% - 20px); }
+}
+
+@media (max-width: 650px) {
+    .header { padding: 1rem; }
+    .headerLogo { font-size: 1.35rem; }
+    .planTripBtn { width: auto; height: 40px; padding: 0 1rem; }
+    .headerList {
+        justify-self: stretch;
+        justify-content: center;
+        gap: 0.6rem 1rem;
+        font-size: 1rem;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .footerItem { width: 100%; }
+    .contact-pages { flex-wrap: wrap; }
+}

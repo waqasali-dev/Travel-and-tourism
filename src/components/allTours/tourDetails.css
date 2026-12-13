@@ -1,301 +1,88 @@
-.tourDetailsContainer .header {
+.locations-container {
+    width: 100%;
+    /* height: 100vh; */
+    padding: 4rem;
+    background-color: #f6f5f2;
+}
+
+.loc-header-flex {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    width: 100%;
 }
 
-.tourDetailsContainer .headerList {
-    display: flex;
-    list-style-type: none;
-    gap: 3rem;
-    font-size: 1.5rem;
-    width: auto;
-    order: 0;
-}
-
-.tourDetailsContainer .headerList li {
-    cursor: pointer;
+.loc-discover {
+    color: #eb5317;
+    font-size: 1.2rem;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-
+    margin-bottom: -15px;
+    font-weight: 600;
 }
 
-.tourDetailsContainer .headerLogo {
-    font-size: 2rem;
-    display: flex;
+.loc-p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: -10px;
+    font-size: 1.2rem;
+}
+
+.head-l {
+    color: #0b4f3c;
+}
+
+.btn-primary {
+    height: 50px;
+    width: 200px;
+    background-color: white;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: auto;
+    border: 1px solid #0b4f3c;
+    font-weight: 600;
     cursor: pointer;
-    margin-right: auto;
 }
 
-.tourDetailsContainer .logoSymbol {
-    background-color: #111111;
+.btn-primary:hover {
+    background-color: #eb5317;
     color: white;
-    padding: 0.3rem;
-    border-radius: 5px;
-    margin-top: -5px;
-    margin-right: 5px;
+    border-color: #eb5317;
+    transition: 0.2s;
+    transform: scale(1.01);
 }
 
-.backbtn {
-    text-decoration: none;
-    color: black;
-
-}
-
-.footer {
-    background-color: #ffffff;
-    color: rgb(0, 0, 0);
+.locations-cards {
     width: 100%;
-    padding: 2.5rem 2%;
     display: flex;
+    margin-top: 25px;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    border-top: 1px solid #c5c5c5;
-    margin-top: 40px;
-    margin-bottom: 0px;
 }
 
-.footer>div {
+.location-img {
+    height: 400px;
+    /* background-color: #eb5317; */
+    width: 320px;
+    color: #f6f5f2;
     display: flex;
+    align-items: flex-end;
+    border-radius: 35px;
+
+}
+
+.location-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
     flex-direction: column;
-    gap: 0.4rem;
-}
-
-.footer>div p {
-    margin: 0;
-}
-
-.footer>div p:first-child {
-    font-family: "Newsreader", serif;
-    font-size: 1.75rem;
-    font-weight: 600;
-}
-
-.footer>div p:last-child {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 1rem;
-    color: #b3b3b3;
-}
-
-.footerlist {
-    display: flex;
-    flex-wrap: wrap;
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    gap: 2.5rem;
-    font-size: 1.25rem;
-}
-
-.footerlist li {
-    cursor: pointer;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    transition: opacity 0.2s ease;
-}
-
-.footerlist li:hover {
-    opacity: 0.75;
-}
-
-.detailsContainer {
-    display: flex;
+    height: 100%;
     width: 100%;
-    gap: 20px;
-    border-top: 1px solid #c6c6c6;
-}
+    padding-left: 2rem;
 
-.tourDetails {
-    padding: 2%;
-}
-
-.backbtn {
-    font-size: 1.3rem;
-    font-weight: 400;
-}
-
-.details {
-    width: 65%;
-    /* background-color: red; */
-}
-
-.tourImg {
-    border-radius: 5px;
-}
-
-.tourDescription {
-    color: #5a5a5a;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 1.3rem;
-    margin-top: -20px;
-    margin-bottom: 25px;
-    font-weight: 600;
-}
-
-.tourInfo {
-    display: flex;
-    gap: 50px;
-    margin-top: 40px;
-    justify-content: space-around;
-    border: 1px solid #6d6d6d;
-    margin-bottom: 40px;
-}
-
-.tourImgContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.infoBlock {
-    display: flex;
-    flex-direction: column;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 700;
+    background: linear-gradient(0deg, #242624 0%, #ffffff00 50%);
+    border-radius: 35px;
 
 }
 
-.infoType {
-    color: #6d6d6d;
-    margin-bottom: -20px;
-}
-
-.tourIntro {
-    display: flex;
-    flex-direction: column;
-}
-
-.daysPlan {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 600;
-    font-size: 1.3rem;
-    border-bottom: 1px solid #a1a1a1;
-    margin-bottom: 20px;
-}
-
-.daysPlanItems {
+.location {
     display: flex;
     justify-content: space-between;
-    font-size: 1.1rem;
-    margin-bottom: -20px;
-}
-
-.daysDesc {
-    margin-bottom: 40px;
-}
-
-.disclaimers {
-    display: flex;
-    gap: 20px;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 40px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-}
-
-.disclaimers div {
-    width: 50%;
-    /* background-color: red; */
-    border: 1px solid #989898;
-    /* border-bottom: 0px; */
-    border-radius: 5px;
-}
-
-.Included {
-    width: 50%;
-    padding: 2%;
-}
-
-.includedList {
-    font-size: 1.3rem;
-    font-weight: 600;
-}
-
-.notIncluded {
-    background-color: #cdcbcb;
-    padding: 2%;
-}
-
-.priceDetailsContainer {
-    width: 35%;
-}
-
-.priceDetails {
-    width: 100%;
-    /* background-color: #111111; */
-    border: 1px solid #989898;
-    padding: 5%;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-}
-
-price {
-    font-size: 2rem;
-}
-
-.spotsLeft {
-    font-size: 1.3rem;
-}
-
-.travelersContainer {
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.3rem;
-    /* align-content: center; */
-}
-
-.numberOfTravelers {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.travelersBtn {
-    height: 30px;
-    font-size: 1.2rem;
-}
-
-.selectedTravelers {
-    margin: 10px;
-}
-
-.travelerName,
-.travelerEmail {
-    width: 100%;
-    height: 35px;
-    font-size: 1.1rem;
-}
-
-.travelerNameTag,
-.travelerEmailTag {
-    font-size: 1.2rem;
-    margin-bottom: 0px;
-}
-
-.totalAmountContainer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.totalUpfront {
-    font-size: 1.3rem;
-}
-
-.upfrontAmount {
-    font-size: 2rem;
-}
-
-.feeSubmissionButton {
-    height: 45px;
-    width: 100%;
-    background-color: #111111;
-    border: 0px;
-    border-radius: 5px;
-    color: white;
-    font-size: 1.2rem;
-    margin-top: -20px;
+    gap: 30px;
 }
