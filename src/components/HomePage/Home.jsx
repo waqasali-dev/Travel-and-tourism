@@ -9,7 +9,7 @@ import Reviews from "./Reviews";
 const Home = () => {
     return (
         <div>
-            <HeroSection />
+            <HeroSection activeTab="home" />
             <Locations />
             <OfferedPlans />
             <Choose />

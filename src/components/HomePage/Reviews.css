@@ -113,19 +113,43 @@
 /* .locations-cards {} */
 
 @media (max-width: 1000px) {
-    .rev-container { padding: 3rem 2rem; }
+    .rev-container {
+        padding: 3rem 2rem;
+    }
+
     .rev-cards {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
     }
-    .rev-card { width: 100%; min-width: 0; }
+
+    .rev-card {
+        width: 100%;
+        min-width: 0;
+    }
 }
 
 @media (max-width: 650px) {
-    .rev-container { padding: 2.25rem 1rem; }
-    .rev-header h1 { font-size: clamp(1.7rem, 7vw, 2.25rem); }
-    .rev-p { margin-top: 0; font-size: 1rem; line-height: 1.5; }
-    .rev-cards { grid-template-columns: 1fr; gap: 1rem; }
-    .rev-card { padding: 1.5rem; }
+    .rev-container {
+        padding: 2.25rem 1rem;
+    }
+
+    .rev-header h1 {
+        font-size: clamp(1.7rem, 7vw, 2.25rem);
+    }
+
+    .rev-p {
+        margin-top: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .rev-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .rev-card {
+        padding: 1.5rem;
+    }
 }

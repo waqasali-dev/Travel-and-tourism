@@ -1,179 +1,262 @@
-.tour-container {
+/* ========================================================
+   FEATURED TOURS SECTION (2rem side alignment)
+   ======================================================== */
+.tours-section {
     width: 100%;
-    /* height: 100vh; */
-    padding: 4rem;
-    background-color: #ebe8df;
+    background-color: #edf2ef;
+    padding: 4.5rem var(--site-side-padding, 2rem);
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
-.tour-header-flex {
+.tours-wrapper {
+    width: 100%;
+}
+
+/* ---------- Header ---------- */
+.tours-header {
     display: flex;
     justify-content: space-between;
-}
-
-.tour-discover {
-    color: #0b4f3c;
-    font-size: 1.2rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-bottom: -15px;
-    font-weight: 600;
-}
-
-.tour-p {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-top: -10px;
-    font-size: 1.2rem;
-}
-
-.head-l {
-    color: #0b4f3c;
-}
-
-.btn-primary {
-    height: 50px;
-    width: 200px;
-    background-color: #eb5317;
-    font-size: 1.2rem;
-    border-radius: 25px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-top: auto;
-    border: 1px solid #eb5317;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.btn-primary:hover {
-    background-color: #eb5317;
-    color: white;
-    border-color: #eb5317;
-    transition: 0.2s;
-    transform: scale(1.01);
-}
-
-.tours-cards {
-    width: 100%;
-    display: flex;
-    margin-top: 25px;
-    gap: 25px;
-}
-
-.tour-img {
-    height: 400px;
-    /* background-color: #eb5317; */
-    width: 100%;
-    color: #f6f5f2;
-    display: flex;
     align-items: flex-end;
-    border-radius: 35px 35px 0 0;
-    margin-bottom: -30px;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
 }
 
-.tour-content {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
-    padding-left: 2rem;
-
-    background: linear-gradient(0deg, #242624 0%, #ffffff00 50%);
-    border-radius: 35px;
-
+.tours-header-left {
+    max-width: 650px;
 }
 
-.tour {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    width: 33%;
+.tours-subtitle {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #d84e1b;
+    margin-bottom: 0.4rem;
 }
 
-.tour-det {
-    width: 100%;
-    background-color: #ffffff;
-    /* padding-left: 2rem; */
-    border-radius: 0 0 35px 35px;
-    /* height: 300px; */
-}
-
-.tourdet-top {
-    padding-left: 2rem;
-    width: 100%;
-}
-
-.tourName {
-    font-size: 1.5rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+.tours-title {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 2.3rem;
     font-weight: 600;
+    color: #083c30;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
 }
 
-.tourLine {
-    background-color: #0b4f3c44;
-    width: max-content;
-    border-radius: 10px;
-    padding: 00px 10px 0 10px;
+.tours-description {
+    font-size: 1rem;
+    color: #587167;
+    margin: 0;
+    line-height: 1.5;
 }
 
-
-/* .locations-cards {} */
-
-.tourdet-bottom {
-    background-color: #eb531715;
-    padding: 10px;
-    border-radius: 0 0 35px 35px;
-    display: flex;
-    padding: 0 2rem;
-    justify-content: space-between;
+/* Explore All button (styled Link) */
+.tours-btn-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #d84e1b;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 28px;
+    padding: 0.7rem 1.6rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(216, 78, 27, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.tourStarting {
+.tours-btn-all:hover {
+    background-color: #be3f11;
+    transform: translateY(-2px);
+}
+
+.tours-btn-arrow {
     font-size: 1.1rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: #eb5317;
-
+    transition: transform 0.2s ease;
 }
 
-.tourMoney {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 1.2rem;
+.tours-btn-all:hover .tours-btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ---------- Grid ---------- */
+.tours-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* ---------- Card ---------- */
+.tour-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(8, 60, 48, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tour-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(8, 60, 48, 0.16);
+}
+
+.tour-card-media {
+    height: 260px;
+    overflow: hidden;
+}
+
+.tour-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.tour-card:hover .tour-card-img {
+    transform: scale(1.06);
+}
+
+.tour-card-body {
+    flex: 1;
+    /* pushes the footer to the bottom on every card */
+    padding: 1.4rem 1.6rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.tour-card-route {
+    background-color: rgba(8, 60, 48, 0.08);
+    color: #0b4f3c;
+    font-size: 0.75rem;
     font-weight: 600;
-    /* color: #eb5317; */
-    margin-top: -20px;
-    font-size: 1.5rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.85rem;
 }
 
-.tourBtn {
-    height: 35px;
-    margin-top: 25px;
-    border-radius: 25px;
-    border: 0px;
-    background-color: #0b4f3c;
-    color: white;
-    width: 105px;
-    cursor: pointer;
+.tour-card-name {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #083c30;
+    line-height: 1.25;
+    margin: 0 0 0.5rem 0;
 }
 
+.tour-card-desc {
+    font-size: 0.92rem;
+    color: #587167;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ---------- Card Footer ---------- */
+.tour-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.6rem;
+    background-color: rgba(216, 78, 27, 0.07);
+    border-top: 1px solid rgba(216, 78, 27, 0.12);
+}
+
+.tour-card-price {
+    display: flex;
+    flex-direction: column;
+}
+
+.tour-card-from {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d84e1b;
+}
+
+.tour-card-cost {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #083c30;
+}
+
+.tour-card-btn {
+    background-color: #083c30;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.6rem 1.3rem;
+    border-radius: 24px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.tour-card-btn:hover {
+    background-color: #d84e1b;
+}
+
+/* ========================================================
+   RESPONSIVE
+   ======================================================== */
 @media (max-width: 1000px) {
-    .tour-container { padding: 3rem 2rem; }
-    .tours-cards {
-        display: grid;
+    .tours-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
     }
-    .tour { width: 100%; min-width: 0; }
+
+    .tour-card-media {
+        height: 230px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tours-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 @media (max-width: 650px) {
-    .tour-container { padding: 2.25rem 1rem; }
-    .tour-header-flex { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .tour-header h1 { font-size: clamp(1.7rem, 7vw, 2.25rem); }
-    .tour-p { margin-top: 0; font-size: 1rem; line-height: 1.5; }
-    .btn-primary { width: 100%; max-width: 300px; margin-top: 0; }
-    .tours-cards { grid-template-columns: 1fr; gap: 1rem; }
-    .tour-img { height: 260px; }
-    .tourdet-top { padding: 0 1rem; }
-    .tourLine { max-width: 100%; white-space: normal; }
-    .tourdet-bottom { padding: 0.5rem 1rem; gap: 0.5rem; align-items: center; }
-    .tourMoney { font-size: 1.2rem; margin-top: 0; }
-    .tourBtn { flex: 0 0 auto; margin-top: 0; }
+    .tours-section {
+        padding: 3.5rem var(--site-side-padding, 1.5rem);
+    }
+
+    .tours-title {
+        font-size: 1.85rem;
+    }
+
+    .tours-description {
+        font-size: 0.92rem;
+    }
+
+    .tours-btn-all {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .tours-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .tour-card-media {
+        height: 220px;
+    }
+
+    .tour-card-body {
+        padding: 1.2rem 1.25rem 1rem;
+    }
+
+    .tour-card-footer {
+        padding: 1rem 1.25rem;
+    }
 }

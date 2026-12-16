@@ -10,3 +10,5 @@ const AllTours = () => {
         </div>
     )
 }
+
+export default AllTours;

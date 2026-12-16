@@ -1,112 +1,255 @@
-.locations-container {
+/* ========================================================
+   LOCATIONS SECTION (Strict 2rem Side Alignment)
+   ======================================================== */
+.locations-section {
     width: 100%;
-    /* height: 100vh; */
-    padding: 4rem;
-    background-color: #f6f5f2;
+    background-color: #f7f9f8;
+    /* Exactly 2rem horizontal padding matching Header & Footer */
+    padding: 4.5rem;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
-.loc-header-flex {
+.locations-wrapper {
+    width: 100%;
+    margin: 0;
+}
+
+/* Header Flex Layout */
+.locations-header {
     display: flex;
     justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.25rem;
+    gap: 1.5rem;
 }
 
-.loc-discover {
-    color: #eb5317;
-    font-size: 1.2rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-bottom: -15px;
+.locations-header-left {
+    max-width: 650px;
+}
+
+.loc-subtitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #d84e1b;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.loc-main-title {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 2.3rem;
     font-weight: 600;
+    color: #083c30;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
 }
 
-.loc-p {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-top: -10px;
-    font-size: 1.2rem;
+.loc-description {
+    font-size: 1rem;
+    color: #587167;
+    margin: 0;
+    line-height: 1.5;
 }
 
-.head-l {
-    color: #0b4f3c;
-}
-
-.btn-primary {
-    height: 50px;
-    width: 200px;
-    background-color: white;
-    font-size: 1.2rem;
-    border-radius: 25px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin-top: auto;
-    border: 1px solid #0b4f3c;
+/* Discover All Button */
+.btn-discover-all {
+    background-color: transparent;
+    color: #083c30;
+    border: 1.5px solid #083c30;
+    border-radius: 28px;
+    padding: 0.7rem 1.6rem;
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    transition: all 0.25s ease;
 }
 
-.btn-primary:hover {
-    background-color: #eb5317;
-    color: white;
-    border-color: #eb5317;
-    transition: 0.2s;
-    transform: scale(1.01);
+.btn-discover-all:hover {
+    background-color: #d84e1b;
+    border-color: #d84e1b;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(216, 78, 27, 0.25);
 }
 
-.locations-cards {
+.btn-discover-all .btn-arrow {
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-discover-all:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ========================================================
+   CARDS GRID (5 Equal Columns on Desktop)
+   ======================================================== */
+.locations-grid {
     width: 100%;
-    display: flex;
-    margin-top: 25px;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
 }
 
-.location-img {
-    height: 400px;
-    /* background-color: #eb5317; */
-    width: 320px;
-    color: #f6f5f2;
-    display: flex;
-    align-items: flex-end;
-    border-radius: 35px;
-
+/* Single Card */
+.location-card {
+    position: relative;
+    height: 390px;
+    border-radius: 22px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(8, 60, 48, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.location-content {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    flex-direction: column;
+.location-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(8, 60, 48, 0.18);
+}
+
+/* Background Image with Zoom on Hover */
+.location-card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.location-card:hover .location-card-bg {
+    transform: scale(1.08);
+}
+
+/* Gradient Overlay for Legibility */
+.location-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(8, 60, 48, 0.1) 0%,
+            rgba(8, 60, 48, 0.3) 40%,
+            rgba(5, 35, 28, 0.88) 85%,
+            rgba(4, 25, 20, 0.98) 100%);
+    z-index: 1;
+}
+
+/* Card Content */
+.location-card-content {
+    position: relative;
+    z-index: 2;
     height: 100%;
-    width: 100%;
-    padding-left: 2rem;
-
-    background: linear-gradient(0deg, #242624 0%, #ffffff00 50%);
-    border-radius: 35px;
-
-}
-
-.location {
+    padding: 1.35rem;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 30px;
+    box-sizing: border-box;
 }
 
-/* .locations-cards {} */
+/* Top Pill Badge */
+.location-pill-tag {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.28rem 0.65rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
 
-@media (max-width: 1000px) {
-    .locations-container { padding: 3rem 2rem; }
-    .locations-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+/* Bottom Text Group */
+.location-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.location-name {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.location-places {
+    font-size: 0.82rem;
+    color: #c0ded4;
+    margin: 0;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ======================================================== */
+
+/* Laptops & Tablets (Landscape) */
+@media (max-width: 1100px) {
+    .locations-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
     }
-    .location { min-width: 0; }
-    .location-card, .location-img { width: 100%; }
-    .location-img { height: 320px; }
+
+    .location-card {
+        height: 340px;
+    }
 }
 
+/* Tablets (Portrait) */
+@media (max-width: 768px) {
+    .locations-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .locations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btn-discover-all {
+        align-self: flex-start;
+    }
+}
+
+/* Mobile Devices */
 @media (max-width: 650px) {
-    .locations-container { padding: 2.25rem 1rem; }
-    .loc-header-flex { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .locations-header h1 { font-size: clamp(1.7rem, 7vw, 2.25rem); }
-    .loc-p { margin-top: 0; font-size: 1rem; line-height: 1.5; }
-    .btn-primary { width: 100%; max-width: 300px; margin-top: 0; }
-    .locations-cards { grid-template-columns: 1fr; gap: 1rem; }
-    .location-img { height: 280px; }
+    .locations-section {
+        padding: 3.5rem 1.5rem;
+        /* Aligns with mobile 1.5rem breakpoint */
+    }
+
+    .loc-main-title {
+        font-size: 1.85rem;
+    }
+
+    .loc-description {
+        font-size: 0.92rem;
+    }
+
+    .locations-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .location-card {
+        height: 280px;
+    }
+
+    .btn-discover-all {
+        width: 100%;
+        justify-content: center;
+    }
 }
