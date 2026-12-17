@@ -90,12 +90,10 @@ const Header = () => {
                     })}
                 </ul>
                 <div className="mobile-drawer-cta">
-                    <Link to="/custom-trips" style={{ textDecoration: "none" }} onClick={closeMobileMenu}>
                         <button className="header-plan-btn full-width">
                             <span>Plan My Trip</span>
                             <span className="btn-arrow">&rarr;</span>
                         </button>
-                    </Link>
                 </div>
             </div>
 

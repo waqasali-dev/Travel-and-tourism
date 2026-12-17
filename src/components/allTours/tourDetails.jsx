@@ -5,6 +5,7 @@ import PeopleIcon from "@mui/icons-material/People";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 import DriveEtaIcon from "@mui/icons-material/DriveEta";
 import TuneIcon from '@mui/icons-material/Tune';
+import StarIcon from '@mui/icons-material/Star';
 
 const TOURS_PER_PAGE = 5;
 
@@ -178,16 +179,12 @@ const TourDetails = () => {
                     <span className="td-eyebrow">2027 SEASON DEPARTURES</span>
                     <h1 className="td-title">Explore All Tours</h1>
                     <p className="td-sub">
-                        Showing {showingFrom}–{showingTo} of {filtered.length} curated departures
+                        Showing {showingFrom}-{showingTo} of {filtered.length} curated departures
                     </p>
                 </div>
 
                 <div className="td-controls-bar">
-                    <button
-                        className={`td-mobile-filter-btn ${isFilterOpen ? "active" : ""}`}
-                        onClick={() => setIsFilterOpen(!isFilterOpen)}
-                        aria-expanded={isFilterOpen}
-                    >
+                    <button className={`td-mobile-filter-btn ${isFilterOpen ? "active" : ""}`} onClick={() => setIsFilterOpen(!isFilterOpen)} aria-expanded={isFilterOpen}>
                         <TuneIcon fontSize="small" />
                         <span>Filters</span>
                     </button>
@@ -195,11 +192,7 @@ const TourDetails = () => {
                     <div className="td-sort-group">
                         <span className="td-sort-label">Sort By:</span>
                         <div className="td-select-wrapper">
-                            <select
-                                className="td-sort-select"
-                                value={sort}
-                                onChange={(e) => setSort(e.target.value)}
-                            >
+                            <select className="td-sort-select" value={sort} onChange={(e) => setSort(e.target.value)}>
                                 <option value="popularity">Popularity</option>
                                 <option value="price">Price</option>
                                 <option value="duration">Duration</option>
@@ -214,16 +207,8 @@ const TourDetails = () => {
                     <div className="td-filter-head">
                         <h2>Filter Tours</h2>
                         <div className="td-filter-head-actions">
-                            <button className="td-reset" onClick={resetAll}>
-                                Reset All
-                            </button>
-                            <button
-                                className="td-close-filter-btn"
-                                onClick={() => setIsFilterOpen(false)}
-                                aria-label="Close Filters"
-                            >
-                                ✕
-                            </button>
+                            <button className="td-reset" onClick={resetAll}>Reset All</button>
+                            <button className="td-close-filter-btn" onClick={() => setIsFilterOpen(false)} aria-label="Close Filters">✕</button>
                         </div>
                     </div>
 
@@ -231,12 +216,7 @@ const TourDetails = () => {
                         <h3>Destination</h3>
                         {destinations.map((d) => (
                             <label className="td-option" key={d}>
-                                <input
-                                    type="radio"
-                                    name="destination"
-                                    checked={destination === d}
-                                    onChange={() => setDestination(d)}
-                                />
+                                <input type="radio" name="destination" checked={destination === d} onChange={() => setDestination(d)} />
                                 {d}
                             </label>
                         ))}
@@ -246,12 +226,7 @@ const TourDetails = () => {
                         <h3>Duration</h3>
                         {durations.map((d) => (
                             <label className="td-option" key={d.value}>
-                                <input
-                                    type="radio"
-                                    name="duration"
-                                    checked={duration === d.value}
-                                    onChange={() => setDuration(d.value)}
-                                />
+                                <input type="radio" name="duration" checked={duration === d.value} onChange={() => setDuration(d.value)} />
                                 {d.label}
                             </label>
                         ))}
@@ -261,12 +236,7 @@ const TourDetails = () => {
                         <h3>Trip Style</h3>
                         {styles.map((s) => (
                             <label className="td-option" key={s}>
-                                <input
-                                    type="radio"
-                                    name="style"
-                                    checked={style === s}
-                                    onChange={() => setStyle(s)}
-                                />
+                                <input type="radio" name="style" checked={style === s} onChange={() => setStyle(s)} />
                                 {s}
                             </label>
                         ))}
@@ -277,25 +247,14 @@ const TourDetails = () => {
                             Max Budget{" "}
                             <span className="td-budget">PKR {budget.toLocaleString()}</span>
                         </h3>
-                        <input
-                            type="range"
-                            min="25000"
-                            max="150000"
-                            step="1000"
-                            value={budget}
-                            onChange={(e) => setBudget(Number(e.target.value))}
-                            className="td-range"
-                        />
+                        <input type="range" min="25000" max="150000" step="1000" value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="td-range" />
                         <div className="td-range-labels">
                             <span>PKR 25k</span>
                             <span>PKR 150k</span>
                         </div>
                     </div>
 
-                    <button
-                        className="td-apply-mobile-btn"
-                        onClick={() => setIsFilterOpen(false)}
-                    >
+                    <button className="td-apply-mobile-btn" onClick={() => setIsFilterOpen(false)}>
                         Apply Filters ({filtered.length} found)
                     </button>
                 </aside>
@@ -309,10 +268,7 @@ const TourDetails = () => {
 
                     {visibleTours.map((tour) => (
                         <article className="td-card" key={tour.id}>
-                            <div
-                                className="td-card-img"
-                                style={{ backgroundImage: `url(${tour.img})` }}
-                            >
+                            <div className="td-card-img" style={{ backgroundImage: `url(${tour.img})` }}>
                                 <span className="td-card-badge">{tour.badge}</span>
                             </div>
 
@@ -320,7 +276,7 @@ const TourDetails = () => {
                                 <div className="td-card-top">
                                     <h3 className="td-card-name">{tour.name}</h3>
                                     <span className="td-rating">
-                                        {tour.rating} ({tour.reviews})
+                                        <StarIcon fontSize="small" className="starIcon"/> {tour.rating} ({tour.reviews})
                                     </span>
                                 </div>
 
@@ -368,32 +324,13 @@ const TourDetails = () => {
                             </span>
 
                             <div className="td-page-controls">
-                                <button
-                                    className="td-page-btn"
-                                    onClick={() => goToPage(currentPage - 1)}
-                                    disabled={currentPage === 1}
-                                >
-                                    ‹ Prev
-                                </button>
+                                <button className="td-page-btn" onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}>‹ Prev</button>
 
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                                    <button
-                                        key={p}
-                                        className={`td-page-btn td-page-num ${p === currentPage ? "active" : ""
-                                            }`}
-                                        onClick={() => goToPage(p)}
-                                    >
-                                        {p}
-                                    </button>
+                                    <button key={p} className={`td-page-btn td-page-num ${p === currentPage ? "active" : ""}`} onClick={() => goToPage(p)}>{p}</button>
                                 ))}
 
-                                <button
-                                    className="td-page-btn"
-                                    onClick={() => goToPage(currentPage + 1)}
-                                    disabled={currentPage === totalPages}
-                                >
-                                    Next ›
-                                </button>
+                                <button className="td-page-btn" onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages}>Next ›</button>
                             </div>
                         </div>
                     )}
