@@ -1,82 +1,501 @@
-.custom-form-container {
-    background-color: rgb(237, 233, 227);
+/* ========================================================
+   CUSTOM FORM SECTION
+   ======================================================== */
+
+.cf-page-section {
     width: 100%;
+    padding: 0 2rem 5rem;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 3rem;
+    box-sizing: border-box;
+    background: linear-gradient(180deg,
+            #f7eee3 0%,
+            #f9f3ea 25%,
+            #f4ece0 70%,
+            #eee4d4 100%);
+    color: #1a2f26;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
 }
 
-.custom-form-inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: max(70%);
-    background-color: #ffffff;
-    border-radius: 35px;
-    border: 1px solid #0000001a;
-    padding: 0 2rem;
+.cf-page-section *,
+.cf-page-section *::before,
+.cf-page-section *::after {
+    box-sizing: border-box;
 }
 
-.basic-detail-section {
+.cf-container-wrap {
     width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
 }
 
-.custom-heading {
+/* Main card */
+
+.cf-main-card {
+    width: 100%;
+    padding: 3rem 3.25rem;
+    background-color: #fbfaf6;
+    border: 1.5px solid #0d483b;
+    border-radius: 32px;
+    box-shadow: 0 12px 32px rgba(8, 60, 48, 0.05);
+}
+
+/* Step headings */
+
+.cf-step-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.cf-step-header {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid #cdc9c9c0;
+    gap: 1rem;
+    margin-bottom: 0.2rem;
 }
 
-.custom-heading-icon {
+.cf-step-badge {
     width: 48px;
     height: 48px;
-    background-color: #0b3b30;
-    color: #ffffff;
-    font-size: 1.05em;
-    font-weight: 600;
+    flex-shrink: 0;
     display: flex;
-    justify-content: center;
     align-items: center;
-    margin-right: 15px;
+    justify-content: center;
     border-radius: 50%;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
 }
 
-.custom-heading-title {
-    font-size: 2.15rem;
+.cf-step-badge.green {
+    background-color: #0b3b30;
 }
 
-.custom-heading-desc {
-    margin-top: -25px;
-    font-size: 1.05rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+.cf-step-badge.orange {
+    background-color: #b84518;
 }
 
-.destination-options {
+.cf-step-header-text {
     display: flex;
-    gap: 10px;
+    flex-direction: column;
+}
+
+.cf-step-title {
+    margin: 0;
+    color: #0b3b30;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.cf-step-desc {
+    margin: 0.25rem 0 0;
+    color: #557266;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.cf-section-divider {
+    height: 1px;
+    margin: 2.25rem 0;
+    background-color: rgba(8, 60, 48, 0.1);
+}
+
+/* Shared fields */
+
+.cf-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.cf-field-label {
+    color: #0b3b30;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.cf-input-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.cf-input-field {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    background-color: #f1ede5;
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    outline: none;
+    color: #1a2f26;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cf-input-field:hover {
+    background-color: #ece7dc;
+}
+
+.cf-input-field:focus {
+    background-color: #ffffff;
+    border-color: #0d483b;
+}
+
+.cf-input-field::placeholder {
+    color: #8fa097;
+}
+
+.cf-textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Grids */
+
+.cf-grid-4 {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.cf-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* ========================================================
+   DESTINATION CHECKBOX PILLS
+   ======================================================== */
+
+.cf-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.cf-dest-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1.15rem;
+    background-color: #f1ede5;
+    border: 1.5px solid transparent;
+    border-radius: 24px;
+    color: #1a2f26;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cf-dest-pill:hover {
+    background-color: #e6e0d4;
+}
+
+.cf-dest-pill.active {
+    background-color: #e1eee8;
+    border-color: #0d483b;
+    color: #0b3b30;
+}
+
+.cf-dest-pill:focus-within {
+    outline: 2px solid rgba(13, 72, 59, 0.3);
+    outline-offset: 2px;
+}
+
+.cf-dest-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cf-pill-checkbox {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1.5px solid rgba(8, 60, 48, 0.3);
+    border-radius: 50%;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cf-dest-pill.active .cf-pill-checkbox {
+    background-color: #0d483b;
+    border-color: #0d483b;
+}
+
+.cf-pill-checkbox .MuiSvgIcon-root {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+/* ========================================================
+   MONTH DROPDOWN
+   ======================================================== */
+
+.cf-select-box {
+    position: relative;
+    width: 100%;
+}
+
+.cf-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+.cf-select-icon.MuiSvgIcon-root {
+    position: absolute;
+    top: 50%;
+    right: 0.8rem;
+    transform: translateY(-50%);
+    color: #0b3b30;
+    font-size: 1.25rem;
+    pointer-events: none;
+}
+
+/* ========================================================
+   HOTEL AND TRANSPORT RADIO CARDS
+   ======================================================== */
+
+.cf-choice-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.05rem 1.15rem;
+    background-color: #f1ede5;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cf-choice-card:hover {
+    background-color: #e6e0d4;
+}
+
+.cf-choice-card.selected {
+    background-color: #e1eee8;
+    border-color: #0d483b;
+}
+
+.cf-choice-card:focus-within {
+    outline: 2px solid rgba(13, 72, 59, 0.3);
+    outline-offset: 2px;
+}
+
+.cf-choice-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cf-radio-circle {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    background-color: #ffffff;
+    border: 1.5px solid rgba(8, 60, 48, 0.35);
+    border-radius: 50%;
+}
+
+.cf-choice-card.selected .cf-radio-circle {
+    border-color: #0d483b;
+}
+
+.cf-radio-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #0d483b;
+    border-radius: 50%;
+}
+
+.cf-choice-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cf-choice-title {
+    color: #0b3b30;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.cf-choice-desc {
+    color: #557266;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+/* ========================================================
+   FORM FOOTER
+   ======================================================== */
+
+.cf-form-footer {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
 }
 
-.destination-option {
-    display: flex;
+.cf-info-pill {
+    min-width: 260px;
+    flex: 1;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background-color: #4db19a39;
-    border: 1px solid #0b3b30;
-    border-radius: 20px;
-    width: 25%;
-    /* min-width: 180px; */
+    gap: 0.6rem;
+    padding: 0.65rem 1.15rem;
+    background-color: #f1ede5;
+    border-radius: 24px;
+    color: #2b3e37;
+    font-size: 0.82rem;
+    line-height: 1.45;
 }
+
+.cf-info-icon.MuiSvgIcon-root {
+    flex-shrink: 0;
+    color: #b84518;
+    font-size: 1.05rem;
+}
+
+.cf-submit-button {
+    padding: 0.85rem 1.85rem;
+    background-color: #b84518;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 4px 12px rgba(184, 69, 24, 0.2);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.cf-submit-button:hover {
+    background-color: #9e3a13;
+    transform: translateY(-1px);
+}
+
+.cf-submit-button:focus-visible {
+    outline: 3px solid rgba(184, 69, 24, 0.28);
+    outline-offset: 3px;
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN
+   ======================================================== */
 
 @media (max-width: 900px) {
-    .custom-form-inner {
-        width: max(100%);
+    .cf-main-card {
+        padding: 2.25rem 1.75rem;
+    }
+
+    .cf-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cf-grid-3 {
+        grid-template-columns: 1fr;
     }
 }
 
-.destination-option-input{
-    
+@media (max-width: 600px) {
+    .cf-page-section {
+        padding: 0 1.25rem 3.5rem;
+    }
+
+    .cf-main-card {
+        padding: 1.75rem 1.25rem;
+        border-radius: 22px;
+    }
+
+    .cf-step-header {
+        align-items: flex-start;
+    }
+
+    .cf-step-title {
+        font-size: 1.4rem;
+    }
+
+    .cf-step-desc {
+        font-size: 0.8rem;
+    }
+
+    .cf-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .cf-pills-row {
+        gap: 0.55rem;
+    }
+
+    .cf-dest-pill {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.84rem;
+    }
+
+    .cf-section-divider {
+        margin: 1.75rem 0;
+    }
+
+    .cf-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cf-info-pill {
+        min-width: 0;
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .cf-submit-button {
+        width: 100%;
+        white-space: normal;
+    }
 }
