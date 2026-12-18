@@ -225,12 +225,7 @@ function AvailableTours({ regionId = 'hunza' }) {
                 {region.tours.map((tour) => (
                     <article className="departure-card" key={tour.id}>
                         <div className="departure-media">
-                            <img
-                                src={tour.image}
-                                alt={tour.name}
-                                className="departure-img"
-                                loading="lazy"
-                            />
+                            <img src={tour.image} alt={tour.name} className="departure-img" loading="lazy" />
                             <span className={`departure-badge ${tour.badgeTone}`}>{tour.badge}</span>
                         </div>
 

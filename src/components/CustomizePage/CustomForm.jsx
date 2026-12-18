@@ -151,8 +151,7 @@ const CustomForm = () => {
 
                                     return (
                                         <label key={destination.id} className={`cf-dest-pill ${isChecked ? "active" : ""}`}>
-                                            <input type="checkbox" className="cf-dest-input" value={destination.id}
-                                                checked={isChecked}
+                                            <input type="checkbox" className="cf-dest-input" value={destination.id} checked={isChecked}
                                                 onChange={() =>
                                                     handleDestinationToggle(destination.id)
                                                 }

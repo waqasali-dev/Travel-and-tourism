@@ -201,15 +201,11 @@ function TopPlaces({ regionId = 'hunza' }) {
                 {region.places.map((place) => (
                     <article className="place-card" key={place.id}>
                         <div className="place-media">
-                            <img
-                                src={place.image}
-                                alt={place.name}
-                                className="place-img"
+                            <img src={place.image} alt={place.name} className="place-img"
                                 loading="lazy"
                             />
                         </div>
-                        <div className="place-body">
-                            <h3 className="place-name">{place.name}</h3>
+                        <div className="place-body"> <h3 className="place-name">{place.name}</h3>
                             <p className="place-desc">{place.description}</p>
                         </div>
                     </article>

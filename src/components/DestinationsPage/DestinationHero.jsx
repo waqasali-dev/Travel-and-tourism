@@ -114,12 +114,8 @@ function DestinationHero({ activeId, onChange }) {
                 >
                     <span className="dest-loc-label">REGIONS:</span>
                     {REGIONS.map((region) => (
-                        <button
-                            key={region.id}
-                            type="button"
-                            className={`dest-loc-name ${region.id === activeId ? 'active' : ''}`}
-                            aria-pressed={region.id === activeId}
-                            onClick={() => onChange(region.id)}
+                        <button key={region.id} type="button" className={`dest-loc-name ${region.id === activeId ? 'active' : ''}`}
+                            aria-pressed={region.id === activeId} onClick={() => onChange(region.id)}
                         >
                             {region.tabName}
                         </button>
@@ -130,13 +126,8 @@ function DestinationHero({ activeId, onChange }) {
             <section>
                 <div className="hero-container" ref={heroRef}>
                     {REGIONS.map((region) => (
-                        <img
-                            key={region.id}
-                            src={region.image}
-                            alt=""
-                            aria-hidden="true"
-                            className={`hero-bg ${region.id === activeId ? 'active' : ''}`}
-                        />
+                        <img key={region.id} src={region.image} alt="" aria-hidden="true"
+                            className={`hero-bg ${region.id === activeId ? 'active' : ''}`} />
                     ))}
 
                     <div className="hero-info-container">
