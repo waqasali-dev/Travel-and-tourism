@@ -91,7 +91,7 @@ const ContactForm = () => {
 
                     <span className="contact-form-reply">
                         <AccessTimeIcon />
-                        Replies within 2 hours (9 AM – 9 PM PKT)
+                        Replies within 2 hours (9 AM - 9 PM PKT)
                     </span>
                 </div>
 

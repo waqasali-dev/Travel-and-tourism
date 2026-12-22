@@ -16,7 +16,6 @@ const Choose = () => {
                             <h1 className="head-l">Why Travelers Choose Tours & Tides</h1>
                             <p className="loc-p">Every northern route is backed by our own Islamabad and Gilgit operations—no outsourced guesswork.</p>
                         </div>
-                        <button className="btn-choose">Meet Our Ground Team</button>
                     </div>
                 </div>
                 <div className="ch-cards">
