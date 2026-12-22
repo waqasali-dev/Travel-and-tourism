@@ -10,7 +10,7 @@ const Header = () => {
         { id: "home", label: "Home", path: "/" },
         { id: "about", label: "About", path: "/about" },
         { id: "destinations", label: "Destinations", path: "/destinations" },
-        { id: "tours", label: "Tours", path: "/tour-details" },
+        { id: "tours", label: "Tours", path: "/tours" },
         { id: "trips", label: "Custom Trips", path: "/custom-trips" },
     ];
 
@@ -23,7 +23,7 @@ const Header = () => {
             <div className="header-inner">
                 <Link to="/" className="header-logo-wrap" onClick={closeMobileMenu}>
                     <div className="header-logo-circle">
-                        <img src="logo192.png" alt="" className="companyLogo" />
+                        <img src="/logo192.png" alt="" className="companyLogo" />
 
                     </div>
                     <div className="header-logo-text">

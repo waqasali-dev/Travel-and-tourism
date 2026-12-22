@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
 
 .about-hero {
-    font-family: "Lato", sans-serif;
+    /* font-family: "Lato", sans-serif; */
     background: linear-gradient(90deg, #e9f0ec, #f8ebe2);
 }
 
@@ -29,7 +29,7 @@
 }
 
 .hero-text h1 {
-    font-family: "Cormorant Garamond", serif;
+    /* font-family: "Cormorant Garamond", serif; */
     font-size: 40px;
     font-weight: 600;
     color: #12261d;

@@ -6,6 +6,8 @@ import RestaurantIcon from "@mui/icons-material/Restaurant";
 import DriveEtaIcon from "@mui/icons-material/DriveEta";
 import TuneIcon from '@mui/icons-material/Tune';
 import StarIcon from '@mui/icons-material/Star';
+import { Link } from "react-router-dom";
+
 
 const TOURS_PER_PAGE = 5;
 
@@ -276,7 +278,7 @@ const TourDetails = () => {
                                 <div className="td-card-top">
                                     <h3 className="td-card-name">{tour.name}</h3>
                                     <span className="td-rating">
-                                        <StarIcon fontSize="small" className="starIcon"/> {tour.rating} ({tour.reviews})
+                                        <StarIcon fontSize="small" className="starIcon" /> {tour.rating} ({tour.reviews})
                                     </span>
                                 </div>
 
@@ -310,7 +312,9 @@ const TourDetails = () => {
                                             <span> / person</span>
                                         </p>
                                     </div>
-                                    <button className="td-btn">View Itinerary</button>
+                                    <Link to="/tours/tour-detail" style={{ textDecoration: "none" }}>
+                                        <button className="td-btn">View Itinerary</button>
+                                    </Link>
                                 </div>
                             </div>
                         </article>

@@ -5,6 +5,7 @@ import AboutHero from "./AboutHero"
 import AboutGaurantee from "./AboutGaurantee";
 import AboutGuides from "./AboutGuides";
 import AboutMoments from "./AboutMoments";
+import "./About.css"
 
 
 const About = () => {

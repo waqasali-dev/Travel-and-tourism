@@ -35,7 +35,6 @@ const OfferedPlans = () => {
     return (
         <section className="tours-section">
             <div className="tours-wrapper">
-                {/* Section Header */}
                 <div className="tours-header">
                     <div className="tours-header-left">
                         <span className="tours-subtitle">MOST BOOKED DEPARTURES</span>
@@ -45,13 +44,12 @@ const OfferedPlans = () => {
                         </p>
                     </div>
 
-                    <Link to="/tour-details" className="tours-btn-all">
+                    <Link to="/tours/tour-detail" className="tours-btn-all">
                         <span>Explore All Tours</span>
                         <span className="tours-btn-arrow">&rarr;</span>
                     </Link>
                 </div>
 
-                {/* Cards Grid */}
                 <div className="tours-grid">
                     {tours.map((tour) => (
                         <article className="tour-card" key={tour.id}>
@@ -75,7 +73,7 @@ const OfferedPlans = () => {
                                     <span className="tour-card-from">Starting from</span>
                                     <span className="tour-card-cost">PKR {tour.cost}</span>
                                 </div>
-                                <Link to="/tour-details" className="tour-card-btn">
+                                <Link to="/tours/tour-detail" className="tour-card-btn">
                                     View Tour
                                 </Link>
                             </div>

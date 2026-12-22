@@ -5,13 +5,11 @@ const Footer = () => {
     return (
         <footer className="footer-container">
             <div className="footer-inner">
-                {/* Top Section */}
                 <div className="footer-top-section">
-                    {/* Left: Brand Column */}
                     <div className="footer-brand-column">
                         <div className="footer-brand-header">
                             <div className="footer-logo-circle">
-                                <img src="logo192.png" alt="" className="companyLogo" />
+                                <img src="/logo192.png" alt="" className="companyLogo" />
                             </div>
                             <div className="footer-brand-title-wrap">
                                 <h2 className="footer-brand-title">Tour &amp; Rides</h2>

@@ -7,6 +7,7 @@ import CustomizePage from './components/CustomizePage/CustomizePage';
 import AllTours from './components/allTours/AllTours'
 import Destinations from './components/DestinationsPage/Destinations';
 import About from './components/About/About';
+import TourDetails from './components/TourDetails/TourDetails';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -16,10 +17,11 @@ root.render(
         <React.StrictMode>
             <Routes>
                 <Route path='/' element={<App />} />
-                <Route path='/tour-details' element={<AllTours />} />
+                <Route path='/tours' element={<AllTours />} />
                 <Route path='/custom-trips' element={<CustomizePage />} />
                 <Route path='/destinations' element={<Destinations />} />
                 <Route path='/about' element={<About />} />
+                <Route path='/tours/tour-detail' element={<TourDetails />} />
             </Routes>
         </React.StrictMode>
     </BrowserRouter>
