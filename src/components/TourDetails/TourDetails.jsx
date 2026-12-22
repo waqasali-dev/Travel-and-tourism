@@ -3,6 +3,8 @@ import Header from '../Header'
 import Footer from '../Footer';
 import TourHero from './TourHero';
 import TourBooking from './TourBooking';
+import TourOverview from './TourOverview';
+import TourItinerary from './TourItinerary';
 
 
 
@@ -12,6 +14,8 @@ const TourDetails = () => {
             <Header />
             <TourHero />
             <TourBooking />
+            <TourOverview />
+            <TourItinerary />
             <Footer />
         </div>
     );

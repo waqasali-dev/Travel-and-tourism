@@ -12,6 +12,7 @@ const Header = () => {
         { id: "destinations", label: "Destinations", path: "/destinations" },
         { id: "tours", label: "Tours", path: "/tours" },
         { id: "trips", label: "Custom Trips", path: "/custom-trips" },
+        { id: "contact", label: "Contact", path: "/contact" }
     ];
 
     const closeMobileMenu = () => {
@@ -27,7 +28,7 @@ const Header = () => {
 
                     </div>
                     <div className="header-logo-text">
-                        <span className="logo-title">Tours &amp; Tides</span>
+                        <span className="logo-title">Tours &amp; Rides</span>
                         <span className="logo-sub">EXPEDITIONS</span>
                     </div>
                 </Link>

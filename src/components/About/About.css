@@ -1,3 +1,259 @@
-h1 {
-    color: #083c30;
+.about-page {
+    --about-green: #0d4a35;
+}
+
+.about-page .hero-badge {
+    font-size: 13px;
+    padding: 6px 16px;
+}
+
+.about-page .hero-text h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    max-width: 620px;
+    color: var(--about-green);
+}
+
+.about-page .hero-text p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.about-page .hero-text .small-text {
+    font-size: 15px;
+}
+
+.about-page .hero-image img {
+    height: 340px;
+}
+
+.about-page .stat h2 {
+    font-size: 40px;
+}
+
+.about-page .stat p {
+    font-size: 15px;
+}
+
+.about-page .small-label {
+    font-size: 13px;
+}
+
+.about-page .section-title {
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--about-green);
+}
+
+.about-page .section-subtitle {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.about-page .card {
+    padding: 24px;
+}
+
+.about-page .icon-circle {
+    width: 44px;
+    height: 44px;
+}
+
+.about-page .icon-circle svg {
+    font-size: 22px;
+}
+
+.about-page .card h3 {
+    font-size: 18px;
+    color: var(--about-green);
+}
+
+.about-page .card p {
+    font-size: 15px;
+}
+
+.about-page .license-card {
+    padding: 16px 20px;
+}
+
+.about-page .license-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.about-page .license-icon svg {
+    font-size: 22px;
+}
+
+.about-page .license-card h4 {
+    font-size: 16px;
+    color: var(--about-green);
+}
+
+.about-page .license-card code {
+    font-size: 13px;
+}
+
+.about-page .testimonial-card {
+    padding: 20px;
+}
+
+.about-page .stars svg {
+    font-size: 18px;
+}
+
+.about-page .quote {
+    font-size: 15px;
+}
+
+.about-page .person h4 {
+    font-size: 15px;
+    color: var(--about-green);
+}
+
+.about-page .person p {
+    font-size: 13px;
+}
+
+.about-page .about-guides-label {
+    font-size: 13px;
+}
+
+.about-page .about-guides-title {
+    font-size: 40px;
+    color: var(--about-green);
+}
+
+.about-page .about-guides-description {
+    font-size: 15px;
+    max-width: 520px;
+}
+
+.about-page .about-guides-button {
+    font-size: 14px;
+    padding: 10px 20px;
+}
+
+.about-page .about-guides-button svg {
+    font-size: 18px;
+}
+
+.about-page .about-guides-tag {
+    font-size: 12px;
+    padding: 5px 12px;
+}
+
+.about-page .about-guides-body {
+    padding: 18px 20px;
+}
+
+.about-page .about-guides-meta {
+    font-size: 13px;
+}
+
+.about-page .about-guides-card-title {
+    font-size: 18px;
+    color: var(--about-green);
+}
+
+.about-page .about-guides-card-text {
+    font-size: 15px;
+}
+
+.about-page .about-guides-footer {
+    font-size: 13px;
+    padding: 14px 20px;
+}
+
+.about-page .about-guides-link svg {
+    font-size: 16px;
+}
+
+.about-page .about-moments-label {
+    font-size: 13px;
+}
+
+.about-page .about-moments-title {
+    font-size: 40px;
+    color: var(--about-green);
+}
+
+.about-page .about-moments-description {
+    font-size: 15px;
+    max-width: 620px;
+}
+
+.about-page .about-moments-button {
+    font-size: 14px;
+    padding: 10px 20px;
+}
+
+.about-page .about-moments-button svg {
+    font-size: 18px;
+}
+
+.about-page .about-moments-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+}
+
+.about-page .about-moments-name {
+    font-size: 16px;
+}
+
+.about-page .about-moments-play {
+    width: 52px;
+    height: 52px;
+}
+
+.about-page .about-moments-play svg {
+    font-size: 28px;
+}
+
+.about-page .about-moments-tour {
+    font-size: 14px;
+    padding: 12px 16px;
+}
+
+.about-page .about-moments-tour svg {
+    font-size: 18px;
+}
+
+@media (min-width: 901px) {
+    .about-page .about-moments-grid {
+        grid-template-rows: repeat(2, 230px);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-page .hero-text h1 {
+        font-size: 38px;
+        max-width: none;
+    }
+
+    .about-page .hero-image img {
+        height: 260px;
+    }
+
+    .about-page .about-guides-title,
+    .about-page .about-moments-title {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 650px) {
+    .about-page .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .about-page .section-title,
+    .about-page .about-guides-title,
+    .about-page .about-moments-title {
+        font-size: 32px;
+    }
+
+    .about-page .stat h2 {
+        font-size: 32px;
+    }
 }

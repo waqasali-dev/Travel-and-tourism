@@ -124,9 +124,7 @@ const TourBooking = () => {
                     <div className="tour-booking-field">
                         <label htmlFor="tour-booking-travelers">Number of Travelers</label>
                         <div className="tour-booking-select-box">
-                            <select
-                                id="tour-booking-travelers"
-                                value={travelers}
+                            <select id="tour-booking-travelers" value={travelers}
                                 onChange={(event) => setTravelers(Number(event.target.value))}
                             >
                                 {travelerOptions.map((num) => (

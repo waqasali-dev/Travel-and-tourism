@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
+
+.contact-faqs-section {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ecebe4;
+    padding: 1.25rem 4rem 2.5rem;
+    font-family: "Lato", sans-serif;
+    color: #12261d;
+}
+
+.contact-faqs-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #0d4a35;
+    margin: 0 0 16px;
+}
+
+.contact-faqs-list {
+    background: #faf8f1;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-faqs-item {
+    border-bottom: 1px solid #e5e0d5;
+}
+
+.contact-faqs-item:last-child {
+    border-bottom: none;
+}
+
+.contact-faqs-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 24px;
+    background: transparent;
+    border: none;
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #12261d;
+    text-align: left;
+    cursor: pointer;
+}
+
+.contact-faqs-question svg {
+    flex-shrink: 0;
+    font-size: 22px;
+    color: #0d4a35;
+}
+
+.contact-faqs-answer {
+    margin: 0;
+    padding: 16px 24px;
+    background: #f3ebe1;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3d4a44;
+}
+
+@media (max-width: 650px) {
+    .contact-faqs-section {
+        padding: 1.25rem 1.5rem 2rem;
+    }
+
+    .contact-faqs-title {
+        font-size: 32px;
+    }
+
+    .contact-faqs-question {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .contact-faqs-answer {
+        padding: 14px 16px;
+    }
+}

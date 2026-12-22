@@ -1,0 +1,175 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
+
+.tour-itinerary-section {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ecebe4;
+    padding: 1.25rem 4rem;
+    font-family: "Lato", sans-serif;
+    color: #12261d;
+}
+
+.tour-itinerary-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 16px;
+}
+
+.tour-itinerary-title-second {
+    margin-top: 2.5rem;
+}
+
+.tour-itinerary-list {
+    background: #faf8f1;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tour-itinerary-item {
+    border-bottom: 1px solid #e5e0d5;
+}
+
+.tour-itinerary-item:last-child {
+    border-bottom: none;
+}
+
+.tour-itinerary-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 22px;
+    background: transparent;
+    border: none;
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    color: #12261d;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tour-itinerary-day {
+    flex-shrink: 0;
+    background: #0d4a35;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+}
+
+.tour-itinerary-day-title {
+    flex: 1;
+    font-weight: 700;
+}
+
+.tour-itinerary-header svg {
+    flex-shrink: 0;
+    font-size: 22px;
+    color: #3d4a44;
+}
+
+.tour-itinerary-content {
+    margin: 0;
+    padding: 16px 22px;
+    background: #f3ebe1;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3d4a44;
+}
+
+.tour-itinerary-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.tour-itinerary-box {
+    padding: 24px 28px;
+    border-radius: 24px;
+}
+
+.tour-itinerary-box-green {
+    background: #e3ebe6;
+    border: 1px solid #cfe0d8;
+}
+
+.tour-itinerary-box-orange {
+    background: #f7ebe0;
+    border: 1px solid #f0cbb8;
+}
+
+.tour-itinerary-box-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+.tour-itinerary-box-green .tour-itinerary-box-title {
+    color: #0d4a35;
+}
+
+.tour-itinerary-box-orange .tour-itinerary-box-title {
+    color: #c0451a;
+}
+
+.tour-itinerary-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tour-itinerary-box li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.tour-itinerary-box li:last-child {
+    margin-bottom: 0;
+}
+
+.tour-itinerary-box li svg {
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.tour-itinerary-box-green li svg {
+    color: #0d4a35;
+}
+
+.tour-itinerary-box-orange li svg {
+    color: #c0451a;
+}
+
+@media (max-width: 768px) {
+    .tour-itinerary-boxes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .tour-itinerary-section {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .tour-itinerary-title {
+        font-size: 32px;
+    }
+
+    .tour-itinerary-header {
+        padding: 14px 16px;
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .tour-itinerary-content {
+        padding: 14px 16px;
+    }
+}

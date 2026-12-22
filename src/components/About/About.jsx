@@ -7,18 +7,17 @@ import AboutGuides from "./AboutGuides";
 import AboutMoments from "./AboutMoments";
 import "./About.css"
 
-
 const About = () => {
     return (
 
-        <>
+        <div className="about-page">
             <Header />
             <AboutHero />
             <AboutGaurantee />
             <AboutGuides />
             <AboutMoments />
             <Footer />
-        </>
+        </div>
     )
 }
 

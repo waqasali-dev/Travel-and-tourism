@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
+
+.tour-overview-section {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ecebe4;
+    padding: 1.25rem 4rem;
+    font-family: "Lato", sans-serif;
+    color: #12261d;
+}
+
+.tour-overview-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.tour-overview-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #3d4a44;
+    max-width: 640px;
+    margin: 0 0 22px;
+}
+
+.tour-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.tour-overview-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #faf8f1;
+    padding: 16px 20px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.4;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.tour-overview-item svg {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #0d4a35;
+}
+
+@media (max-width: 900px) {
+    .tour-overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .tour-overview-section {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .tour-overview-title {
+        font-size: 32px;
+    }
+
+    .tour-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}

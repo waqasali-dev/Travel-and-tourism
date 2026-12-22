@@ -43,10 +43,7 @@ const TourHero = () => {
 
             <div className="tour-hero-gallery">
                 {photos.map((photo, index) => (
-                    <img
-                        key={photo.pkey}
-                        src={photo.pImage}
-                        alt={photo.pAlt}
+                    <img key={photo.pkey} src={photo.pImage} alt={photo.pAlt}
                         className={`tour-hero-photo ${index === 0 ? "tour-hero-photo-main" : index === 1 ? "tour-hero-photo-wide" : ""}`}
                     />
                 ))}

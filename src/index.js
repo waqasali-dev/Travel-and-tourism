@@ -8,6 +8,7 @@ import AllTours from './components/allTours/AllTours'
 import Destinations from './components/DestinationsPage/Destinations';
 import About from './components/About/About';
 import TourDetails from './components/TourDetails/TourDetails';
+import Contact from './components/Contact/Contact';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -22,6 +23,7 @@ root.render(
                 <Route path='/destinations' element={<Destinations />} />
                 <Route path='/about' element={<About />} />
                 <Route path='/tours/tour-detail' element={<TourDetails />} />
+                <Route path='/contact' element={<Contact />} />
             </Routes>
         </React.StrictMode>
     </BrowserRouter>
