@@ -1,0 +1,191 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
+
+.guarantee {
+    font-family: "Lato", sans-serif;
+    color: #12261d;
+}
+
+.section-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    color: #3d4a44;
+    line-height: 1.5;
+    margin: 0 0 25px;
+}
+
+.guarantee-top {
+    background: #ecebe4;
+    padding: 1.25rem 4rem;
+}
+
+.small-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c0451a;
+    margin: 0 0 6px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #faf8f1;
+    padding: 20px;
+    border-radius: 24px;
+    border-top: 3px solid #0d4a35;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card.orange {
+    border-top-color: #c0451a;
+}
+
+.icon-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e0e9e4;
+    color: #0d4a35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.card.orange .icon-circle {
+    background: #fbe5d9;
+    color: #c0451a;
+}
+
+.card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.card p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #3d4a44;
+    margin: 0;
+}
+
+.guarantee-bottom {
+    background: #f5ebe0;
+    padding: 1.25rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 30px;
+}
+
+.license-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #faf8f1;
+    padding: 14px 18px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.license-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #0d4a35;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.license-card h4 {
+    font-size: 12px;
+    margin: 0 0 4px;
+}
+
+.license-card code {
+    font-family: monospace;
+    font-size: 10px;
+    color: #3d4a44;
+}
+
+.testimonial-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.testimonial-card {
+    background: #faf8f1;
+    padding: 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+    color: #c0451a;
+    margin-bottom: 8px;
+}
+
+.stars svg {
+    font-size: 14px;
+}
+
+.quote {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.person {
+    border-top: 1px solid #e5e0d5;
+    padding-top: 10px;
+}
+
+.person h4 {
+    font-size: 12px;
+    margin: 0 0 4px;
+}
+
+.person p {
+    font-size: 10px;
+    color: #4d5a54;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+
+    .cards,
+    .guarantee-bottom,
+    .guarantee-top,
+    .testimonial-list {
+        grid-template-columns: 1fr;
+        /* padding: 1.25rem 1.5rem; */
+    }
+
+    .guarantee-bottom,
+    .guarantee-top {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+}
