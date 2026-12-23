@@ -10,10 +10,18 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 const ContactForm = () => {
     const [name, setName] = useState("");
     const [contact, setContact] = useState("");
+    const [issue, setIssue] = useState("General inquiry");
     const [message, setMessage] = useState("");
     const [copied, setCopied] = useState(false);
 
     const email = "hello@safarnorth.pk";
+
+    const issueOptions = [
+        { okey: 1, oText: "General inquiry" },
+        { okey: 2, oText: "Quote request" },
+        { okey: 3, oText: "Feedback" },
+        { okey: 4, oText: "Other" },
+    ];
 
     const handleCopy = () => {
         navigator.clipboard.writeText(email);
@@ -23,7 +31,7 @@ const ContactForm = () => {
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        console.log({ name, contact, message });
+        console.log({ name, contact, issue, message });
     };
 
     return (
@@ -91,7 +99,7 @@ const ContactForm = () => {
 
                     <span className="contact-form-reply">
                         <AccessTimeIcon />
-                        Replies within 2 hours (9 AM - 9 PM PKT)
+                        Replies within 2 hours (9 AM – 9 PM PKT)
                     </span>
                 </div>
 
@@ -118,6 +126,28 @@ const ContactForm = () => {
                             onChange={(event) => setContact(event.target.value)}
                             required
                         />
+                    </div>
+                </div>
+
+                <div className="contact-form-issue">
+                    <p className="contact-form-issue-label">Issue</p>
+                    <div className="contact-form-issue-grid" role="radiogroup">
+                        {issueOptions.map((option) => (
+                            <label
+                                key={option.okey}
+                                className={`contact-form-option ${issue === option.oText ? "contact-form-option-active" : ""
+                                    }`}
+                            >
+                                <input
+                                    type="radio"
+                                    name="contact-form-issue"
+                                    value={option.oText}
+                                    checked={issue === option.oText}
+                                    onChange={(event) => setIssue(event.target.value)}
+                                />
+                                <span>{option.oText}</span>
+                            </label>
+                        ))}
                     </div>
                 </div>
 

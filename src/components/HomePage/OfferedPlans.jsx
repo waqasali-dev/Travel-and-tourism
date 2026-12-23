@@ -54,12 +54,7 @@ const OfferedPlans = () => {
                     {tours.map((tour) => (
                         <article className="tour-card" key={tour.id}>
                             <div className="tour-card-media">
-                                <img
-                                    src={tour.url}
-                                    alt={tour.tourName}
-                                    className="tour-card-img"
-                                    loading="lazy"
-                                />
+                                <img src={tour.url} alt={tour.tourName} className="tour-card-img" loading="lazy" />
                             </div>
 
                             <div className="tour-card-body">

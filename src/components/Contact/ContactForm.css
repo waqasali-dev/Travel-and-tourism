@@ -229,6 +229,51 @@
     border-color: #0d4a35;
 }
 
+.contact-form-issue {
+    margin-bottom: 18px;
+}
+
+.contact-form-issue-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0d4a35;
+    margin: 0 0 8px;
+}
+
+.contact-form-issue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+.contact-form-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 18px;
+    font-size: 15px;
+    color: #12261d;
+    background: #f3ebe1;
+    border: 1px solid #e5e0d5;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.contact-form-option input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #0d4a35;
+    cursor: pointer;
+}
+
+.contact-form-option-active {
+    background: #e8f0eb;
+    border-color: #0d4a35;
+}
+
 .contact-form-bottom {
     display: flex;
     justify-content: space-between;
@@ -278,7 +323,8 @@
         font-size: 32px;
     }
 
-    .contact-form-fields {
+    .contact-form-fields,
+    .contact-form-issue-grid {
         grid-template-columns: 1fr;
     }
 

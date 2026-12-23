@@ -1,0 +1,208 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
+
+.tour-plan {
+    font-family: "Lato", sans-serif;
+    color: #12261d;
+}
+
+.tour-plan-block {
+    margin-top: 2.5rem;
+}
+
+.tour-plan-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.tour-plan-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #0d4a35;
+    margin: 0 0 16px;
+}
+
+.tour-plan-top .tour-plan-title {
+    margin: 0;
+}
+
+.tour-plan-expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e0e9e4;
+    color: #0d4a35;
+    border: 1px solid #0d4a35;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.tour-plan-expand svg {
+    font-size: 18px;
+}
+
+.tour-plan-card {
+    background: #faf8f1;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tour-plan-day {
+    border-bottom: 1px solid #e5e0d5;
+}
+
+.tour-plan-day:last-child {
+    border-bottom: none;
+}
+
+.tour-plan-day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 22px;
+    background: transparent;
+    border: none;
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    color: #12261d;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tour-plan-day-badge {
+    flex-shrink: 0;
+    background: #0d4a35;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+}
+
+.tour-plan-day-title {
+    flex: 1;
+    font-weight: 700;
+}
+
+.tour-plan-day-header svg {
+    flex-shrink: 0;
+    font-size: 22px;
+    color: #0d4a35;
+}
+
+.tour-plan-day-body {
+    padding: 16px 22px;
+    background: #f3ebe1;
+}
+
+.tour-plan-day-body p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3d4a44;
+    margin: 0 0 12px;
+}
+
+.tour-plan-day-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.tour-plan-day-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.tour-plan-day-meta svg {
+    font-size: 17px;
+}
+
+.tour-plan-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5e0d5;
+}
+
+.tour-plan-row:last-child {
+    border-bottom: none;
+}
+
+.tour-plan-row-orange {
+    background: #f7ebe0;
+}
+
+.tour-plan-row-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e0e9e4;
+    color: #0d4a35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tour-plan-row-icon svg {
+    font-size: 21px;
+}
+
+.tour-plan-row-icon-orange {
+    background: #fbe5d9;
+    color: #c0451a;
+}
+
+.tour-plan-row h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0d4a35;
+    margin: 0 0 4px;
+}
+
+.tour-plan-row-orange h3 {
+    color: #c0451a;
+}
+
+.tour-plan-row p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3d4a44;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .tour-plan-title {
+        font-size: 32px;
+    }
+
+    .tour-plan-day-header {
+        padding: 14px 16px;
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .tour-plan-day-body {
+        padding: 14px 16px;
+    }
+
+    .tour-plan-row {
+        padding: 16px;
+    }
+}

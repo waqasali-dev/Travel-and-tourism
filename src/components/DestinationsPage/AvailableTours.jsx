@@ -236,7 +236,7 @@ function AvailableTours({ regionId = 'hunza' }) {
 
                         <div className="departure-footer">
                             <span className="departure-price">PKR {tour.price}</span>
-                            <Link to="/tour-details" className="departure-btn">
+                            <Link to="/tours/tour-detail" className="departure-btn">
                                 View Tour
                             </Link>
                         </div>

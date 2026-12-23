@@ -11,7 +11,6 @@ const Header = () => {
         { id: "about", label: "About", path: "/about" },
         { id: "destinations", label: "Destinations", path: "/destinations" },
         { id: "tours", label: "Tours", path: "/tours" },
-        { id: "trips", label: "Custom Trips", path: "/custom-trips" },
         { id: "contact", label: "Contact", path: "/contact" }
     ];
 
