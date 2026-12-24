@@ -1,0 +1,372 @@
+.cr-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cr-detail-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cr-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(13, 74, 53, 0.06);
+}
+
+.cr-detail-name {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.cr-detail-contact {
+    margin: -0.6rem 0 0;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    color: #3d4a44;
+}
+
+.cr-detail-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e5e0d5;
+}
+
+.cr-detail-info-label {
+    margin: 0 0 0.3rem;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3d4a44;
+}
+
+.cr-detail-info-value {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #12261d;
+}
+
+.cr-detail-notes {
+    padding: 0.9rem 1.1rem;
+    background: #fbeee6;
+    border: 1px solid #f0cbb8;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #12261d;
+}
+
+.cr-detail-notes strong {
+    color: #c0451a;
+}
+
+.cr-detail-plan-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: -0.6rem;
+}
+
+.cr-detail-plan-head .cr-detail-info-label {
+    margin: 0;
+}
+
+.cr-detail-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.cr-detail-plan-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.1rem;
+    background: #f3ebe1;
+    border: 1px solid #e5e0d5;
+    border-radius: 18px;
+}
+
+.cr-detail-day-badge {
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cr-detail-day-badge.green {
+    background: #dfe9e4;
+    color: #0d4a35;
+}
+
+.cr-detail-day-badge.orange {
+    background: #fbeee6;
+    color: #c0451a;
+}
+
+.cr-detail-plan-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.cr-detail-plan-text {
+    margin: 0;
+    font-size: 15px;
+    color: #3d4a44;
+}
+
+.cr-detail-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cr-detail-section-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.cr-detail-section-desc {
+    margin: 0.2rem 0 0;
+    font-size: 15px;
+    color: #3d4a44;
+}
+
+.cr-detail-small-note {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.cr-detail-price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.cr-detail-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.cr-detail-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    background: #f3ebe1;
+    border: 1px solid #e5e0d5;
+    border-radius: 14px;
+    font-family: "Lato", sans-serif;
+    font-size: 18px;
+    color: #12261d;
+}
+
+.cr-detail-box {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cr-detail-box.green {
+    background: #e0e9e4;
+    color: #0d4a35;
+}
+
+.cr-detail-box.orange {
+    background: #fbeee6;
+    border: 1px solid #f0cbb8;
+    color: #c0451a;
+}
+
+.cr-detail-add-button {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 1.1rem;
+    background: #e0e9e4;
+    border: 1px solid #b9d0c4;
+    border-radius: 999px;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d4a35;
+    cursor: pointer;
+}
+
+.cr-detail-add-button:hover {
+    background: #cfe0d6;
+}
+
+.cr-detail-add-button svg {
+    font-size: 20px;
+}
+
+.cr-detail-empty {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    font-size: 15px;
+    color: #3d4a44;
+    background: #f3ebe1;
+    border: 1px dashed #e5e0d5;
+    border-radius: 14px;
+}
+
+.cr-detail-stay {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.1rem;
+    background: #f3ebe1;
+    border: 1px solid #e5e0d5;
+    border-radius: 18px;
+}
+
+.cr-detail-stay-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cr-detail-stay-top-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cr-detail-day-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 14px;
+    color: #3d4a44;
+}
+
+.cr-detail-day-input {
+    width: 60px;
+    box-sizing: border-box;
+    padding: 0.35rem 0.5rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 8px;
+    font-family: "Lato", sans-serif;
+    font-size: 15px;
+    color: #12261d;
+}
+
+.cr-detail-remove-button {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    background: #ffffff;
+    border: 1px solid #f0cbb8;
+    border-radius: 10px;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0451a;
+    cursor: pointer;
+}
+
+.cr-detail-remove-button:hover {
+    background: #fbeee6;
+}
+
+.cr-detail-remove-button svg {
+    font-size: 20px;
+}
+
+.cr-detail-stay-title {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 1rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 14px;
+    font-family: "Lato", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #12261d;
+}
+
+.cr-detail-stay-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 1rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 14px;
+    font-family: "Lato", sans-serif;
+    font-size: 15px;
+    color: #12261d;
+    resize: vertical;
+}
+
+.cr-detail-stay-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.cr-detail-input:focus,
+.cr-detail-day-input:focus,
+.cr-detail-stay-title:focus,
+.cr-detail-stay-input:focus {
+    outline: none;
+    border-color: #0d4a35;
+    box-shadow: 0 0 0 1px #0d4a35;
+}
+
+@media (max-width: 900px) {
+    .cr-detail-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .cr-detail-card {
+        padding: 1.25rem;
+    }
+
+    .cr-detail-name {
+        font-size: 28px;
+    }
+
+    .cr-detail-section-title {
+        font-size: 26px;
+    }
+
+    .cr-detail-plan-grid,
+    .cr-detail-price-grid,
+    .cr-detail-stay-row {
+        grid-template-columns: 1fr;
+    }
+}

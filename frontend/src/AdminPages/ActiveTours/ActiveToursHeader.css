@@ -1,0 +1,35 @@
+.at-header-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.at-header-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.at-header-badge {
+    padding: 0.3rem 0.9rem;
+    background: #dfe9e4;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.at-header-desc {
+    margin: 0.3rem 0 0;
+    font-size: 16px;
+    color: #3d4a44;
+}
+
+@media (max-width: 650px) {
+    .at-header-title {
+        font-size: 32px;
+    }
+}

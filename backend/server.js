@@ -12,6 +12,9 @@ const db = new Pool({
     port: 5432,
 });
 
+app.get("/", (req, res) => {
+    res.send("Hello World!");
+});
 
 
 app.listen(3001, () => {

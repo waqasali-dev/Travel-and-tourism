@@ -9,6 +9,9 @@ import Destinations from './components/DestinationsPage/Destinations';
 import About from './components/About/About';
 import TourDetails from './components/TourDetails/TourDetails';
 import Contact from './components/Contact/Contact';
+import ActiveTours from './AdminPages/ActiveTours/ActiveTours';
+import AdminLayout from './AdminPages/AdminLayout';
+import CustomRequests from './AdminPages/CustomRequests/CustomRequests';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -24,6 +27,9 @@ root.render(
                 <Route path='/about' element={<About />} />
                 <Route path='/tours/tour-detail' element={<TourDetails />} />
                 <Route path='/contact' element={<Contact />} />
+                <Route path='/admin' element={<AdminLayout />} />
+                <Route path='/admin/active-tours' element={<ActiveTours />} />
+                <Route path='/admin/custom-requests' element={<CustomRequests />} />
             </Routes>
         </React.StrictMode>
     </BrowserRouter>

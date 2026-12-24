@@ -1,0 +1,77 @@
+.cr-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.cr-header-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cr-header-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.cr-header-badge {
+    padding: 0.3rem 0.9rem;
+    background: #fbeee6;
+    border: 1px solid #f0cbb8;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0451a;
+}
+
+.cr-header-desc {
+    margin: 0.3rem 0 0;
+    font-size: 16px;
+    color: #3d4a44;
+}
+
+.cr-header-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.6rem;
+    background: #c0451a;
+    border: none;
+    border-radius: 999px;
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.cr-header-button:hover {
+    background: #a63a15;
+}
+
+.cr-header-button:disabled {
+    background: #b9b3a6;
+    cursor: not-allowed;
+}
+
+.cr-header-button svg {
+    font-size: 20px;
+}
+
+@media (max-width: 650px) {
+    .cr-header-title {
+        font-size: 32px;
+    }
+
+    .cr-header-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
