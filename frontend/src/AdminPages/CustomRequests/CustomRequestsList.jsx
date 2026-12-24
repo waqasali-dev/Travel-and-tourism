@@ -6,6 +6,10 @@ const CustomRequestsList = ({ requests, selectedId, onSelect }) => {
         <div className="cr-list">
             <h2 className="cr-list-title">Incoming Requests ({requests.length})</h2>
 
+            {requests.length === 0 && (
+                <p className="cr-list-empty">No requests in this category.</p>
+            )}
+
             {requests.map((request) => {
                 const isSelected = request.id === selectedId;
                 let statusClass = "sent";

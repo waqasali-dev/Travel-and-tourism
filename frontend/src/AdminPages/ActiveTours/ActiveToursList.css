@@ -145,10 +145,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    background-color: #dfe9e4;
     width: max-content;
-    padding: 0 15px;
-    border-radius: 50px;
     gap: 0.35rem;
     margin-top: 0.35rem;
     font-family: "Courier New", monospace;

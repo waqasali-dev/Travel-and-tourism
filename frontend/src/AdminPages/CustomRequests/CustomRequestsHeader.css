@@ -1,12 +1,18 @@
 .cr-header {
     display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.cr-header-top {
+    display: flex;
     align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
-.cr-header-top {
+.cr-header-title-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -63,6 +69,34 @@
 
 .cr-header-button svg {
     font-size: 20px;
+}
+
+.cr-header-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.cr-header-tab {
+    padding: 0.55rem 1.2rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 999px;
+    font-family: "Lato", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #12261d;
+    cursor: pointer;
+}
+
+.cr-header-tab:hover {
+    border-color: #c0451a;
+}
+
+.cr-header-tab.selected {
+    background: #c0451a;
+    border-color: #c0451a;
+    color: #ffffff;
 }
 
 @media (max-width: 650px) {

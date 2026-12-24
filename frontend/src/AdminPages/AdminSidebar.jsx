@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import "./AdminSidebar.css";
 
-import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
@@ -57,7 +56,7 @@ const AdminSidebar = () => {
             <aside className={`admin-sidebar ${isOpen ? "open" : ""}`}>
                 <div className="admin-sidebar-brand">
                     <span className="admin-sidebar-logo">
-                        <FlightTakeoffIcon />
+                        <img src="/logo192.png" alt="" className="companyLogo" />
                     </span>
 
                     <div>

@@ -75,6 +75,17 @@
     color: #12261d;
 }
 
+.cr-list-empty {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    font-size: 15px;
+    color: #3d4a44;
+    background: #faf8f1;
+    border: 1px dashed #e5e0d5;
+    border-radius: 16px;
+}
+
 .cr-list-meta {
     font-size: 14px;
     color: #3d4a44;
