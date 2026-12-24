@@ -4,6 +4,7 @@ import AdminLayout from "../AdminLayout";
 import CustomerQueriesHeader from "./CustomerQueriesHeader";
 import CustomerQueriesList from "./CustomerQueriesList";
 import CustomerQueriesDetails from "./CustomerQueriesDetails";
+import { useEffect } from "react";
 
 const queriesData = [
     {
@@ -67,6 +68,9 @@ const queriesData = [
 const filterNames = ["All", "General Inquiry", "Quote Request", "Feedback", "Other"];
 
 const CustomerQueries = () => {
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
     const [queries, setQueries] = useState(queriesData);
     const [selectedId, setSelectedId] = useState(queriesData[0].id);
     const [filter, setFilter] = useState("All");

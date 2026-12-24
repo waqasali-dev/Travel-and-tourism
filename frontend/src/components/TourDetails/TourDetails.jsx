@@ -6,10 +6,14 @@ import Footer from '../Footer';
 // import TourOverview from './TourOverview';
 // import TourItinerary from './TourItinerary';
 import TourPage from './TourPage';
+import { useEffect } from "react";
 
 
 
 const TourDetails = () => {
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
     return (
         <div>
             <Header />

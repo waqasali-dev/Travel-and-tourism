@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./ActiveToursList.css";
+import { Link } from "react-router-dom";
 
 import SearchIcon from "@mui/icons-material/Search";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -212,9 +213,12 @@ const ActiveToursList = () => {
                                 </div>
 
                                 <div className="at-list-actions">
-                                    <button type="button" className="at-list-btn view">
-                                        View Page
-                                    </button>
+                                    <Link to="/tours/tour-detail" style={{ textDecoration: "none" }}>
+
+                                        <button type="button" className="at-list-btn view">
+                                            View Page
+                                        </button>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

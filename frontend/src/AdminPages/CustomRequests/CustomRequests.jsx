@@ -4,6 +4,7 @@ import AdminLayout from "../AdminLayout";
 import CustomRequestsHeader from "./CustomRequestsHeader";
 import CustomRequestsList from "./CustomRequestsList";
 import CustomRequestsDetails from "./CustomRequestsDetails";
+import { useEffect } from "react";
 
 const requestsData = [
     {
@@ -161,6 +162,9 @@ const requestsData = [
 const filterNames = ["All", "Pending Quote", "Quote Sent"];
 
 const CustomRequests = () => {
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
     const [requests, setRequests] = useState(requestsData);
     const [selectedId, setSelectedId] = useState(requestsData[0].id);
     const [filter, setFilter] = useState("All");
