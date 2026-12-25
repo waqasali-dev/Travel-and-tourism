@@ -1,0 +1,26 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import ActiveTours from './AdminPages/ActiveTours/ActiveTours';
+import CustomRequests from './AdminPages/CustomRequests/CustomRequests';
+import CustomerQueries from './AdminPages/CustomerQueries/CustomerQueries';
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+
+root.render(
+    <BrowserRouter>
+        <React.StrictMode>
+            <Routes>
+                <Route path='/' element={<Navigate to="/admin" />} />
+                <Route path='/admin' element={<Navigate to="/admin/active-tours" />} />
+                <Route path='/admin/active-tours' element={<ActiveTours />} />
+                <Route path='/admin/custom-requests' element={<CustomRequests />} />
+                <Route path='/admin/customer-queries' element={<CustomerQueries />} />
+
+            </Routes>
+        </React.StrictMode>
+    </BrowserRouter>
+);

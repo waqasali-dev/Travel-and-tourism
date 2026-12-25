@@ -2,27 +2,35 @@ import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import "./AdminSidebar.css";
 
+// import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
+import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 
-const inventoryLinks = [
+const operationsLinks = [
     {
         nkey: 1,
+        label: "Dashboard",
+        to: "/admin",
+        icon: <DashboardOutlinedIcon />,
+    },
+    {
+        nkey: 2,
         label: "Active Tours",
         to: "/admin/active-tours",
         icon: <Inventory2OutlinedIcon />,
     },
     {
-        nkey: 2,
+        nkey: 3,
         label: "Custom Requests",
         to: "/admin/custom-requests",
         icon: <DescriptionOutlinedIcon />,
     },
     {
-        nkey: 3,
+        nkey: 4,
         label: "Customer Queries",
         to: "/admin/customer-queries",
         icon: <ForumOutlinedIcon />,
@@ -75,12 +83,13 @@ const AdminSidebar = () => {
                 </div>
 
                 <nav className="admin-sidebar-nav">
-                    <p className="admin-sidebar-label">Inventory</p>
+                    <p className="admin-sidebar-label">Operations</p>
 
-                    {inventoryLinks.map((link) => (
+                    {operationsLinks.map((link) => (
                         <NavLink
                             key={link.nkey}
                             to={link.to}
+                            end
                             className="admin-sidebar-link"
                             onClick={closeMenu}
                         >

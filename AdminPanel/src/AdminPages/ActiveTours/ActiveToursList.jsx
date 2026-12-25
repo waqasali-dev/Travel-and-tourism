@@ -1,112 +1,11 @@
 import React, { useState } from "react";
 import "./ActiveToursList.css";
 import { Link } from "react-router-dom";
+import { tours, isFillingFast } from "../adminData";
 
 import SearchIcon from "@mui/icons-material/Search";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-const tours = [
-    {
-        id: 1,
-        img: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=600&q=80",
-        badge: "Group Tour",
-        name: "Hunza & Khunjerab Pass Explorer",
-        rating: 4.9,
-        reviews: 128,
-        route: "Islamabad → Gilgit → Karimabad → Khunjerab",
-        days: 6,
-        meals: "Breakfast & Dinner",
-        maxPeople: 14,
-        spots: 4,
-        price: 68500,
-        destination: "Hunza",
-        style: "Group Tour",
-    },
-    {
-        id: 2,
-        img: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Shangrila_resort_skardu.jpg",
-        badge: "Private Family",
-        name: "Skardu, Deosai & Shigar Heritage",
-        rating: 4.8,
-        reviews: 94,
-        route: "Islamabad → Skardu → Shigar → Deosai Plains",
-        days: 7,
-        meals: "Deluxe Lodges",
-        maxPeople: 6,
-        spots: 3,
-        price: 82000,
-        destination: "Skardu",
-        style: "Private Family",
-    },
-    {
-        id: 3,
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Nanga_Parbat_The_Killer_Mountain.jpg/1280px-Nanga_Parbat_The_Killer_Mountain.jpg",
-        badge: "Trekking",
-        name: "Fairy Meadows & Beyal Camp Trek",
-        rating: 4.9,
-        reviews: 74,
-        route: "Islamabad → Raikot Bridge → Fairy Meadows",
-        days: 5,
-        meals: "4x4 Jeep Included",
-        maxPeople: 12,
-        spots: 2,
-        price: 54000,
-        destination: "Fairy Meadows",
-        style: "Trekking",
-    },
-    {
-        id: 4,
-        img: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=600&q=80",
-        badge: "Private Family",
-        name: "Swat, Malam Jabba & Kalam Retreat",
-        rating: 4.7,
-        reviews: 112,
-        route: "Islamabad → Mingora → Kalam",
-        days: 3,
-        meals: "Family Car / Cabin",
-        maxPeople: 6,
-        spots: 5,
-        price: 36500,
-        destination: "Swat",
-        style: "Private Family",
-    },
-    {
-        id: 5,
-        img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/de/45/a9/naran-is-a-small-town.jpg?w=600&h=-1&s=1",
-        badge: "Group Tour",
-        name: "Naran, Shogran & Saif ul Malook",
-        rating: 4.8,
-        reviews: 89,
-        route: "Islamabad → Shogran → Naran Top",
-        days: 4,
-        meals: "Late Jeeps Included",
-        maxPeople: 12,
-        spots: 6,
-        price: 32000,
-        destination: "Naran",
-        style: "Group Tour",
-    },
-    {
-        id: 6,
-        img: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=600&q=80",
-        badge: "Honeymoon",
-        name: "Hunza Honeymoon Escape",
-        rating: 4.9,
-        reviews: 61,
-        route: "Islamabad → Karimabad → Attabad Lake",
-        days: 5,
-        meals: "All Meals Included",
-        maxPeople: 2,
-        spots: 3,
-        price: 95000,
-        destination: "Hunza",
-        style: "Honeymoon",
-    },
-];
-
-const isFillingFast = (tour) => {
-    return tour.spots <= 3;
-};
 
 const ActiveToursList = () => {
     const [search, setSearch] = useState("");
@@ -213,7 +112,7 @@ const ActiveToursList = () => {
                                 </div>
 
                                 <div className="at-list-actions">
-                                    <Link to="/tours/tour-detail" style={{ textDecoration: "none" }}>
+                                    <Link to="http://localhost:3000/tours/tour-detail" style={{ textDecoration: "none" }}>
 
                                         <button type="button" className="at-list-btn view">
                                             View Page

@@ -1,0 +1,29 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.companyLogo {
+    width: 140%;
+}
+
+
+.newsreader-heading {
+    font-family: "Newsreader", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    /* Any value from 200 to 800 */
+    font-style: normal;
+    /* Or italic */
+}
+
+body {
+    margin: 0;
+}
+
+Link {
+    text-decoration: none;
+    color: black;
+
+}
