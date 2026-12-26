@@ -1,0 +1,224 @@
+.dash-tours {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.dash-tours-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(13, 74, 53, 0.06);
+}
+
+.dash-tours-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-tours-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.dash-tours-desc {
+    margin: 0.2rem 0 0;
+    font-size: 15px;
+    color: #3d4a44;
+}
+
+.dash-tours-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 15px;
+    font-weight: 700;
+    color: #12261d;
+    text-decoration: none;
+}
+
+.dash-tours-link:hover {
+    color: #c0451a;
+}
+
+.dash-tours-link svg {
+    font-size: 18px;
+}
+
+.dash-tours-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-tours-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 0;
+    border-top: 1px solid #e5e0d5;
+}
+
+.dash-tours-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-tours-name-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-tours-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #12261d;
+}
+
+.dash-tours-status {
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dash-tours-status.filling {
+    background: #fbeee6;
+    color: #c0451a;
+}
+
+.dash-tours-status.active {
+    background: #dfe9e4;
+    color: #0d4a35;
+}
+
+.dash-tours-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #12261d;
+    white-space: nowrap;
+}
+
+.dash-tours-row-middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 14px;
+    color: #3d4a44;
+}
+
+.dash-tours-booked {
+    font-weight: 700;
+    color: #12261d;
+}
+
+.dash-tours-booked.low {
+    color: #c0451a;
+}
+
+.dash-tours-bar {
+    height: 6px;
+    background: #e5e0d5;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.dash-tours-fill {
+    height: 100%;
+    background: #0d4a35;
+    border-radius: 999px;
+}
+
+.dash-tours-fill.low {
+    background: #c0451a;
+}
+
+.dash-tours-requests {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.dash-tours-request {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem;
+    background: #f3ebe1;
+    border: 1px solid #e5e0d5;
+    border-radius: 18px;
+}
+
+.dash-tours-request-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.dash-tours-request-id {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3d4a44;
+}
+
+.dash-tours-request-status {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dash-tours-request-status.pending {
+    color: #c0451a;
+}
+
+.dash-tours-request-status.sent {
+    color: #0d4a35;
+}
+
+.dash-tours-request-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #12261d;
+}
+
+.dash-tours-request-meta {
+    margin: 0;
+    font-size: 14px;
+    color: #3d4a44;
+}
+
+@media (max-width: 1000px) {
+    .dash-tours {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .dash-tours-card {
+        padding: 1.25rem;
+    }
+
+    .dash-tours-title {
+        font-size: 26px;
+    }
+}

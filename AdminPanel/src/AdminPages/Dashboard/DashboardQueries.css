@@ -1,0 +1,250 @@
+.dash-queries {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.dash-queries-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: #faf8f1;
+    border: 1px solid #e5e0d5;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(13, 74, 53, 0.06);
+}
+
+.dash-queries-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-queries-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #0d4a35;
+}
+
+.dash-queries-desc {
+    margin: 0.2rem 0 0;
+    font-size: 15px;
+    color: #3d4a44;
+}
+
+.dash-queries-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 15px;
+    font-weight: 700;
+    color: #12261d;
+    text-decoration: none;
+}
+
+.dash-queries-link:hover {
+    color: #c0451a;
+}
+
+.dash-queries-link svg {
+    font-size: 18px;
+}
+
+.dash-queries-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.dash-queries-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.1rem;
+    background: #f3ebe1;
+    border: 1px solid #e5e0d5;
+    border-radius: 18px;
+}
+
+.dash-queries-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.dash-queries-id {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3d4a44;
+}
+
+.dash-queries-status {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dash-queries-status.open {
+    color: #c0451a;
+}
+
+.dash-queries-status.replied {
+    color: #0d4a35;
+}
+
+.dash-queries-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #12261d;
+}
+
+.dash-queries-preview {
+    display: -webkit-box;
+    /* -webkit-line-clamp: 2; */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #3d4a44;
+}
+
+.dash-queries-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+}
+
+.dash-queries-category {
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dash-queries-category.green {
+    background: #dfe9e4;
+    color: #0d4a35;
+}
+
+.dash-queries-category.orange {
+    background: #fbeee6;
+    color: #c0451a;
+}
+
+.dash-queries-category.gray {
+    background: #ece7dc;
+    color: #3d4a44;
+}
+
+.dash-queries-time {
+    font-size: 13px;
+    color: #3d4a44;
+}
+
+.dash-queries-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.dash-queries-group.top-border {
+    padding-top: 1.1rem;
+    border-top: 1px solid #e5e0d5;
+}
+
+.dash-queries-label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #3d4a44;
+}
+
+.dash-queries-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 15px;
+    color: #12261d;
+}
+
+.dash-queries-number {
+    font-weight: 700;
+    color: #c0451a;
+}
+
+.dash-queries-count {
+    min-width: 28px;
+    padding: 0.1rem 0.6rem;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dash-queries-count.orange {
+    background: #fbeee6;
+    color: #c0451a;
+}
+
+.dash-queries-count.green {
+    background: #dfe9e4;
+    color: #0d4a35;
+}
+
+.dash-queries-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #dfe9e4;
+    border: 1px solid #b9d0c4;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0d4a35;
+    text-decoration: none;
+}
+
+.dash-queries-button:hover {
+    background: #cfe0d6;
+}
+
+.dash-queries-button svg {
+    font-size: 20px;
+}
+
+@media (max-width: 1000px) {
+    .dash-queries {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .dash-queries-card {
+        padding: 1.25rem;
+    }
+
+    .dash-queries-title {
+        font-size: 26px;
+    }
+
+    .dash-queries-grid {
+        grid-template-columns: 1fr;
+    }
+}

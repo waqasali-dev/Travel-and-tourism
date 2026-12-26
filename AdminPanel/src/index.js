@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import ActiveTours from './AdminPages/ActiveTours/ActiveTours';
 import CustomRequests from './AdminPages/CustomRequests/CustomRequests';
 import CustomerQueries from './AdminPages/CustomerQueries/CustomerQueries';
+import Dashboard from './AdminPages/Dashboard/Dashboard';
 
 
 
@@ -14,7 +15,7 @@ root.render(
     <BrowserRouter>
         <React.StrictMode>
             <Routes>
-                <Route path='/' element={<Navigate to="/admin" />} />
+                <Route path='/' element={<Dashboard />} />
                 <Route path='/admin' element={<Navigate to="/admin/active-tours" />} />
                 <Route path='/admin/active-tours' element={<ActiveTours />} />
                 <Route path='/admin/custom-requests' element={<CustomRequests />} />

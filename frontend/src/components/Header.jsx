@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./headfoot.css";
+import AuthModal from "./AuthModal";
 
 const navLinks = [
     { id: "home", label: "Home", path: "/" },
@@ -42,21 +43,32 @@ const Header = () => {
         setIsMobileMenuOpen(false);
     };
 
+    const [isAuthOpen, setIsAuthOpen] = useState(false);
+
     const renderAuthButton = (extraClass = "") =>
         userName ? (
-            <Link to="/profile" className={`header-auth-btn logged-in ${extraClass}`}
-                onClick={closeMobileMenu} aria-label={`My account: ${userName}`}
+            <Link
+                to="/profile"
+                className={`header-auth-btn logged-in ${extraClass}`}
+                onClick={closeMobileMenu}
+                aria-label={`My account: ${userName}`}
             >
                 <span className="header-avatar">{getInitials(userName)}</span>
                 <span className="header-auth-text">{userName}</span>
             </Link>
         ) : (
-            <Link to="/login" className={`header-auth-btn ${extraClass}`}
-                onClick={closeMobileMenu} aria-label="Log In"
+            <button
+                type="button"
+                className={`header-auth-btn ${extraClass}`}
+                onClick={() => {
+                    closeMobileMenu();
+                    setIsAuthOpen(true);
+                }}
+                aria-label="Log In"
             >
                 <UserIcon />
                 <span className="header-auth-text">Log In</span>
-            </Link>
+            </button>
         );
 
     return (
@@ -128,6 +140,7 @@ const Header = () => {
             {isMobileMenuOpen && (
                 <div className="mobile-backdrop" onClick={closeMobileMenu} />
             )}
+            {isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
         </header>
     );
 };
