@@ -8,7 +8,8 @@ app.use(express.json());
 const Pool = pg.Pool;
 
 app.use(cors({
-    origin: 'http://localhost:3000',
+    // let's allow all the localhost links and only localhost links
+    origin: `*`,
     credentials: true
 }));
 

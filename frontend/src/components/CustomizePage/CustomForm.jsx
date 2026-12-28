@@ -65,6 +65,19 @@ const getStayDays = (stay) => {
     const total = Number(stay.to) - Number(stay.from) + 1;
     return total > 0 ? total : 0;
 };
+// Each stay starts the day after the previous one and keeps its own length
+const recalculateStays = (list) => {
+    let nextDay = 1;
+
+    return list.map((stay) => {
+        const length = Math.max(getStayDays(stay), 1);
+        const from = nextDay;
+        const to = from + length - 1;
+        nextDay = to + 1;
+
+        return { ...stay, from, to };
+    });
+};
 
 const CustomForm = () => {
     const [form, setForm] = useState(initialForm);
@@ -102,7 +115,24 @@ const CustomForm = () => {
     };
 
     const handleRemoveStay = (id) => {
-        setField("stays", stays.filter((stay) => stay.id !== id));
+        setField("stays", recalculateStays(stays.filter((stay) => stay.id !== id)));
+    };
+
+    const handleToDayChange = (id, value) => {
+        const updated = stays.map((stay) =>
+            stay.id === id ? { ...stay, to: value } : stay
+        );
+        const edited = updated.find((stay) => stay.id === id);
+
+        // While the user is still typing (empty or too small), don't shift anything yet
+        const isValid = value !== "" && Number(value) >= Number(edited.from);
+
+        setField("stays", isValid ? recalculateStays(updated) : updated);
+    };
+
+    // When the user leaves the box, fix an empty or too small value
+    const handleToDayBlur = () => {
+        setField("stays", recalculateStays(stays));
     };
 
     const handleStayChange = (id, field, value) => {
@@ -276,13 +306,8 @@ const CustomForm = () => {
 
                                     return (
                                         <label key={tier.id} className={`cf-choice-card ${isSelected ? "selected" : ""}`}>
-                                            <input
-                                                type="radio"
-                                                name="hotelTier"
-                                                value={tier.id}
-                                                className="cf-choice-input"
-                                                checked={isSelected}
-                                                onChange={() => setField("hotelTier", tier.id)}
+                                            <input type="radio" name="hotelTier" value={tier.id} className="cf-choice-input"
+                                                checked={isSelected} onChange={() => setField("hotelTier", tier.id)}
                                             />
                                             <span className="cf-radio-circle">
                                                 {isSelected && <span className="cf-radio-dot" />}
@@ -305,13 +330,8 @@ const CustomForm = () => {
 
                                     return (
                                         <label key={transport.id} className={`cf-choice-card ${isSelected ? "selected" : ""}`}>
-                                            <input
-                                                type="radio"
-                                                name="transportType"
-                                                value={transport.id}
-                                                className="cf-choice-input"
-                                                checked={isSelected}
-                                                onChange={() => setField("transportType", transport.id)}
+                                            <input type="radio" name="transportType" value={transport.id} className="cf-choice-input"
+                                                checked={isSelected} onChange={() => setField("transportType", transport.id)}
                                             />
                                             <span className="cf-radio-circle">
                                                 {isSelected && <span className="cf-radio-dot" />}
@@ -371,27 +391,16 @@ const CustomForm = () => {
 
                                                 <label className="cf-day-label">
                                                     <span>From Day</span>
-                                                    <input
-                                                        type="number"
-                                                        min="1"
-                                                        max="30"
-                                                        className="cf-day-input"
-                                                        value={stay.from}
-                                                        onChange={(event) => handleStayChange(stay.id, "from", event.target.value)}
-                                                        required
+                                                    <input type="number" className="cf-day-input" value={stay.from} readOnly
+                                                        tabIndex={-1} style={{ cursor: "not-allowed", opacity: 0.7 }}
                                                     />
                                                 </label>
 
                                                 <label className="cf-day-label">
                                                     <span>To Day</span>
-                                                    <input
-                                                        type="number"
-                                                        min={stay.from || 1}
-                                                        max="30"
-                                                        className="cf-day-input"
-                                                        value={stay.to}
-                                                        onChange={(event) => handleStayChange(stay.id, "to", event.target.value)}
-                                                        required
+                                                    <input type="number" min={stay.from} max={days || 30} className="cf-day-input"
+                                                        value={stay.to} onChange={(event) => handleToDayChange(stay.id, event.target.value)}
+                                                        onBlur={handleToDayBlur} required
                                                     />
                                                 </label>
                                             </div>
@@ -406,9 +415,7 @@ const CustomForm = () => {
                                             <div className="cf-stay-location">
                                                 <label className="cf-small-label">Location / Valley</label>
                                                 <div className="cf-select-box">
-                                                    <select
-                                                        className="cf-stay-input cf-stay-select"
-                                                        value={stay.location}
+                                                    <select className="cf-stay-input cf-stay-select" value={stay.location}
                                                         onChange={(event) => handleStayChange(stay.id, "location", event.target.value)}
                                                         required
                                                     >
@@ -425,11 +432,8 @@ const CustomForm = () => {
 
                                             <div className="cf-stay-notes">
                                                 <label className="cf-small-label">What You Want to Do / Stay Notes</label>
-                                                <input
-                                                    type="text"
-                                                    placeholder="Key spots, pace, or hotel preference..."
-                                                    className="cf-stay-input"
-                                                    value={stay.notes}
+                                                <input type="text" placeholder="Key spots, pace, or hotel preference..."
+                                                    className="cf-stay-input" value={stay.notes}
                                                     onChange={(event) => handleStayChange(stay.id, "notes", event.target.value)}
                                                     maxLength={1000}
                                                 />
@@ -457,43 +461,25 @@ const CustomForm = () => {
                         <div className="cf-grid-3">
                             <div className="cf-input-wrap">
                                 <label className="cf-field-label" htmlFor="full-name">Full Name</label>
-                                <input
-                                    id="full-name"
-                                    type="text"
-                                    placeholder="e.g., Ayesha Siddiqui"
-                                    className="cf-input-field"
-                                    value={fullName}
-                                    onChange={(event) => setField("fullName", event.target.value)}
-                                    maxLength={140}
-                                    required
+                                <input id="full-name" type="text" placeholder="e.g., Ayesha Siddiqui" className="cf-input-field"
+                                    value={fullName} onChange={(event) => setField("fullName", event.target.value)}
+                                    maxLength={140} required
                                 />
                             </div>
 
                             <div className="cf-input-wrap">
                                 <label className="cf-field-label" htmlFor="whatsapp-number">WhatsApp Number</label>
-                                <input
-                                    id="whatsapp-number"
-                                    type="tel"
-                                    placeholder="+92 300 000 0000"
-                                    className="cf-input-field"
-                                    value={whatsapp}
-                                    onChange={(event) => setField("whatsapp", event.target.value)}
-                                    maxLength={30}
-                                    required
+                                <input id="whatsapp-number" type="tel" placeholder="+92 300 000 0000" className="cf-input-field"
+                                    value={whatsapp} onChange={(event) => setField("whatsapp", event.target.value)}
+                                    maxLength={30} required
                                 />
                             </div>
 
                             <div className="cf-input-wrap">
                                 <label className="cf-field-label" htmlFor="email-address">Email Address</label>
-                                <input
-                                    id="email-address"
-                                    type="email"
-                                    placeholder="you@example.com"
-                                    className="cf-input-field"
-                                    value={email}
-                                    onChange={(event) => setField("email", event.target.value)}
-                                    maxLength={180}
-                                    required
+                                <input id="email-address" type="email" placeholder="you@example.com" className="cf-input-field"
+                                    value={email} onChange={(event) => setField("email", event.target.value)}
+                                    maxLength={180} required
                                 />
                             </div>
                         </div>
@@ -502,15 +488,9 @@ const CustomForm = () => {
                             <label className="cf-field-label" htmlFor="special-requests">
                                 Special Requests or Notes (Optional)
                             </label>
-                            <textarea
-                                id="special-requests"
-                                rows="3"
-                                placeholder="Elderly travelers, flight preferences to Gilgit/Skardu, honeymoon setup, or dietary needs..."
-                                className="cf-input-field cf-textarea"
-                                value={notes}
-                                onChange={(event) => setField("notes", event.target.value)}
-                                maxLength={3000}
-                            />
+                            <textarea id="special-requests" rows="3" placeholder="Elderly travelers, flight preferences to Gilgit/Skardu, honeymoon setup, or dietary needs..."
+                                className="cf-input-field cf-textarea" value={notes} onChange={(event) => setField("notes", event.target.value)}
+                                maxLength={3000} />
                         </div>
 
                         <div className="cf-form-footer">
