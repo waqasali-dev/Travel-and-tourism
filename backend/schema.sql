@@ -6,7 +6,6 @@ CREATE TABLE tours (
   route_summary          TEXT NOT NULL,
   duration_days          SMALLINT NOT NULL CHECK (duration_days > 0),
   duration_nights        SMALLINT NOT NULL CHECK (duration_nights >= 0),
-  max_group_size         SMALLINT NOT NULL DEFAULT 14,
   guide_languages        VARCHAR(100) NOT NULL DEFAULT 'English & Urdu',
   start_end_city         VARCHAR(100) NOT NULL DEFAULT 'Islamabad',
   accommodation_tier     VARCHAR(100) NOT NULL DEFAULT 'Deluxe Lodges',
@@ -21,7 +20,6 @@ CREATE TABLE tours (
   highlights_json        JSONB NOT NULL DEFAULT '[]'::jsonb,
   included_json          JSONB NOT NULL DEFAULT '[]'::jsonb,
   excluded_json          JSONB NOT NULL DEFAULT '[]'::jsonb,
-  -- faqs_json              JSONB NOT NULL DEFAULT '[]'::jsonb,
   is_active              BOOLEAN NOT NULL DEFAULT TRUE,
   created_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at             TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -141,3 +139,9 @@ CREATE TABLE customer_queries (
 );
 
 CREATE INDEX idx_customer_queries_status ON customer_queries (status, created_at DESC);
+
+ALTER TABLE customer_queries ALTER COLUMN sender_email DROP NOT NULL;
+
+ALTER TABLE customer_queries
+    ADD CONSTRAINT chk_query_contact
+    CHECK (sender_email IS NOT NULL OR sender_whatsapp IS NOT NULL);
