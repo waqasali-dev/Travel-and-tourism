@@ -5,9 +5,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import AddLocationAltIcon from "@mui/icons-material/AddLocationAlt";
-// import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-// import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import DeleteIcon from '@mui/icons-material/Delete';
+import DeleteIcon from "@mui/icons-material/Delete";
 
 const getMonthOptions = () => {
     const options = [];
@@ -19,10 +17,7 @@ const getMonthOptions = () => {
 
         options.push({
             value: `${date.getFullYear()}-${monthNumber}`,
-            label: date.toLocaleString("en-US", {
-                month: "long",
-                year: "numeric",
-            }),
+            label: date.toLocaleString("en-US", { month: "long", year: "numeric" }),
         });
     }
 
@@ -40,154 +35,118 @@ const destinationsList = [
 ];
 
 const hotelTiers = [
-    {
-        id: "standard",
-        label: "Standard",
-        desc: "Clean, family-run guesthouses & lodges",
-    },
-    {
-        id: "deluxe",
-        label: "Deluxe",
-        desc: "3–4 star scenic valley-view retreats",
-    },
-    {
-        id: "luxury",
-        label: "Luxury",
-        desc: "Serena, Luxus Attabad & heritage forts",
-    },
+    { id: "standard", label: "Standard", desc: "Clean, family-run guesthouses & lodges" },
+    { id: "deluxe", label: "Deluxe", desc: "3–4 star scenic valley-view retreats" },
+    { id: "luxury", label: "Luxury", desc: "Serena, Luxus Attabad & heritage forts" },
 ];
 
 const transportTypes = [
-    {
-        id: "sedan",
-        label: "Sedan / 4x4 Prado",
-        desc: "Ideal for 2–4 travelers",
-    },
-    {
-        id: "grand-cabin",
-        label: "Toyota Grand Cabin",
-        desc: "High-roof comfort for 6–10 guests",
-    },
-    {
-        id: "coaster",
-        label: "Saloon Coaster",
-        desc: "Corporate & large groups (12–24)",
-    },
+    { id: "sedan", label: "Sedan / 4x4 Prado", desc: "Ideal for 2–4 travelers" },
+    { id: "grand-cabin", label: "Toyota Grand Cabin", desc: "High-roof comfort for 6–10 guests" },
+    { id: "coaster", label: "Saloon Coaster", desc: "Corporate & large groups (12–24)" },
 ];
 
-const startingStays = [
-    {
-        id: 1,
-        from: 1,
-        to: 4,
-        location: "hunza",
-        notes: "Altit Fort heritage walk, Attabad Lake boating, and Passu Cones day trip.",
-    },
-    {
-        id: 2,
-        from: 5,
-        to: 9,
-        location: "skardu",
-        notes: "Shangrila Resort, Upper Kachura Lake, Shigar Fort, and Deosai Plains 4x4 safari.",
-    },
-];
+const initialForm = {
+    selectedDestinations: ["hunza"],
+    month: monthOptions[0].value,
+    days: 6,
+    adults: 4,
+    kids: 2,
+    hotelTier: "deluxe",
+    transportType: "grand-cabin",
+    stays: [],
+    fullName: "",
+    whatsapp: "",
+    email: "",
+    notes: "",
+};
 
 const getStayDays = (stay) => {
     const total = Number(stay.to) - Number(stay.from) + 1;
-
-    if (total > 0) {
-        return total;
-    }
-
-    return 0;
+    return total > 0 ? total : 0;
 };
 
 const CustomForm = () => {
-    const [selectedDestinations, setSelectedDestinations] = useState(["hunza"]);
+    const [form, setForm] = useState(initialForm);
+    const [sending, setSending] = useState(false);
+    const [feedback, setFeedback] = useState(null); // { type, text }
 
-    const [month, setMonth] = useState(monthOptions[0].value);
-    const [days, setDays] = useState(6);
-    const [adults, setAdults] = useState(4);
-    const [kids, setKids] = useState(2);
+    const {
+        selectedDestinations, month, days, adults, kids,
+        hotelTier, transportType, stays, fullName, whatsapp, email, notes,
+    } = form;
 
-    const [hotelTier, setHotelTier] = useState("deluxe");
-    const [transportType, setTransportType] = useState("grand-cabin");
-
-    const [stays, setStays] = useState(startingStays);
-
-    const [fullName, setFullName] = useState("");
-    const [whatsapp, setWhatsapp] = useState("");
-    const [email, setEmail] = useState("");
-    const [notes, setNotes] = useState("");
-
-    const [submitted, setSubmitted] = useState(false);
+    const setField = (field, value) => {
+        setForm((previous) => ({ ...previous, [field]: value }));
+        setFeedback(null);
+    };
 
     const plannedDays = stays.reduce((sum, stay) => sum + getStayDays(stay), 0);
 
     const handleDestinationToggle = (id) => {
-        setSelectedDestinations((previous) => {
-            if (previous.includes(id)) {
-                return previous.filter((destinationId) => destinationId !== id);
-            }
-
-            return [...previous, id];
-        });
-    };
-
-    const handleAddStay = () => {
-        let nextDay = 1;
-
-        if (stays.length > 0) {
-            nextDay = Number(stays[stays.length - 1].to) + 1;
-        }
-
-        const newStay = {
-            id: Date.now(),
-            from: nextDay,
-            to: nextDay,
-            location: "",
-            notes: "",
-        };
-
-        setStays([...stays, newStay]);
-    };
-
-    const handleRemoveStay = (id) => {
-        setStays(stays.filter((stay) => stay.id !== id));
-    };
-
-    const handleStayChange = (id, field, value) => {
-        setStays(
-            stays.map((stay) => {
-                if (stay.id === id) {
-                    return { ...stay, [field]: value };
-                }
-
-                return stay;
-            })
+        setField(
+            "selectedDestinations",
+            selectedDestinations.includes(id)
+                ? selectedDestinations.filter((destinationId) => destinationId !== id)
+                : [...selectedDestinations, id]
         );
     };
 
-    const handleSubmit = (event) => {
+    const handleAddStay = () => {
+        const nextDay = stays.length > 0 ? Number(stays[stays.length - 1].to) + 1 : 1;
+
+        setField("stays", [
+            ...stays,
+            { id: Date.now(), from: nextDay, to: nextDay, location: "", notes: "" },
+        ]);
+    };
+
+    const handleRemoveStay = (id) => {
+        setField("stays", stays.filter((stay) => stay.id !== id));
+    };
+
+    const handleStayChange = (id, field, value) => {
+        setField(
+            "stays",
+            stays.map((stay) => (stay.id === id ? { ...stay, [field]: value } : stay))
+        );
+    };
+
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        const formData = {
-            destinations: selectedDestinations,
-            month,
-            days,
-            adults,
-            kids,
-            hotelTier,
-            transportType,
-            stays,
-            fullName,
-            whatsapp,
-            email,
-            notes,
-        };
+        if (selectedDestinations.length === 0) {
+            setFeedback({ type: "error", text: "Please select at least one destination." });
+            return;
+        }
 
-        console.log("Custom Trip Request:", formData);
-        setSubmitted(true);
+        setSending(true);
+        setFeedback(null);
+
+        try {
+            const response = await fetch("http://localhost:5000/api/custom-requests", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(form),
+            });
+            const result = await response.json();
+
+            if (!response.ok) {
+                setFeedback({ type: "error", text: result.message || "Could not send your request." });
+                return;
+            }
+
+            setForm(initialForm);
+            setFeedback({
+                type: "success",
+                text: `Thank you! Your custom trip brief has been assigned to a senior planner in Islamabad. Expect your tailored PDF itinerary within 24 hours. Reference: ${result.data.request_code}`,
+            });
+        } catch (error) {
+            console.error(error);
+            setFeedback({ type: "error", text: "Could not reach the server. Please try again." });
+        } finally {
+            setSending(false);
+        }
     };
 
     return (
@@ -198,7 +157,6 @@ const CustomForm = () => {
                         <div className="cf-step-header">
                             <div className="cf-step-header-left">
                                 <span className="cf-step-badge green">1</span>
-
                                 <div className="cf-step-header-text">
                                     <h2 className="cf-step-title">Trip Basics</h2>
                                     <p className="cf-step-desc">
@@ -209,19 +167,14 @@ const CustomForm = () => {
                         </div>
 
                         <div className="cf-field-group">
-                            <span className="cf-field-label">
-                                Preferred Destinations (Multi-select)
-                            </span>
+                            <span className="cf-field-label">Preferred Destinations (Multi-select)</span>
 
                             <div className="cf-pills-row">
                                 {destinationsList.map((destination) => {
                                     const isChecked = selectedDestinations.includes(destination.id);
 
                                     return (
-                                        <label
-                                            key={destination.id}
-                                            className={`cf-dest-pill ${isChecked ? "active" : ""}`}
-                                        >
+                                        <label key={destination.id} className={`cf-dest-pill ${isChecked ? "active" : ""}`}>
                                             <input
                                                 type="checkbox"
                                                 className="cf-dest-input"
@@ -229,11 +182,9 @@ const CustomForm = () => {
                                                 checked={isChecked}
                                                 onChange={() => handleDestinationToggle(destination.id)}
                                             />
-
                                             <span className="cf-pill-checkbox">
                                                 {isChecked && <CheckIcon />}
                                             </span>
-
                                             <span>{destination.label}</span>
                                         </label>
                                     );
@@ -243,16 +194,13 @@ const CustomForm = () => {
 
                         <div className="cf-grid-4">
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="tentative-month">
-                                    Tentative Month
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="tentative-month">Tentative Month</label>
                                 <div className="cf-select-box">
                                     <select
                                         id="tentative-month"
                                         className="cf-input-field cf-select"
                                         value={month}
-                                        onChange={(event) => setMonth(event.target.value)}
+                                        onChange={(event) => setField("month", event.target.value)}
                                     >
                                         {monthOptions.map((option) => (
                                             <option key={option.value} value={option.value}>
@@ -260,53 +208,48 @@ const CustomForm = () => {
                                             </option>
                                         ))}
                                     </select>
-
                                     <ExpandMoreIcon className="cf-select-icon" />
                                 </div>
                             </div>
 
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="trip-days">
-                                    Number of Days
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="trip-days">Number of Days</label>
                                 <input
                                     id="trip-days"
                                     type="number"
                                     min="1"
+                                    max="30"
                                     className="cf-input-field"
                                     value={days}
-                                    onChange={(event) => setDays(event.target.value)}
+                                    onChange={(event) => setField("days", event.target.value)}
+                                    required
                                 />
                             </div>
 
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="trip-adults">
-                                    Adults
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="trip-adults">Adults</label>
                                 <input
                                     id="trip-adults"
                                     type="number"
                                     min="1"
+                                    max="50"
                                     className="cf-input-field"
                                     value={adults}
-                                    onChange={(event) => setAdults(event.target.value)}
+                                    onChange={(event) => setField("adults", event.target.value)}
+                                    required
                                 />
                             </div>
 
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="trip-kids">
-                                    Kids (Under 12)
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="trip-kids">Kids (Under 12)</label>
                                 <input
                                     id="trip-kids"
                                     type="number"
                                     min="0"
+                                    max="50"
                                     className="cf-input-field"
                                     value={kids}
-                                    onChange={(event) => setKids(event.target.value)}
+                                    onChange={(event) => setField("kids", event.target.value)}
                                 />
                             </div>
                         </div>
@@ -316,7 +259,6 @@ const CustomForm = () => {
                         <div className="cf-step-header">
                             <div className="cf-step-header-left">
                                 <span className="cf-step-badge green">2</span>
-
                                 <div className="cf-step-header-text">
                                     <h2 className="cf-step-title">Stay &amp; Transport Preferences</h2>
                                     <p className="cf-step-desc">
@@ -328,29 +270,23 @@ const CustomForm = () => {
 
                         <div className="cf-field-group">
                             <span className="cf-field-label">Hotel Tier</span>
-
                             <div className="cf-grid-3">
                                 {hotelTiers.map((tier) => {
                                     const isSelected = hotelTier === tier.id;
 
                                     return (
-                                        <label
-                                            key={tier.id}
-                                            className={`cf-choice-card ${isSelected ? "selected" : ""}`}
-                                        >
+                                        <label key={tier.id} className={`cf-choice-card ${isSelected ? "selected" : ""}`}>
                                             <input
                                                 type="radio"
                                                 name="hotelTier"
                                                 value={tier.id}
                                                 className="cf-choice-input"
                                                 checked={isSelected}
-                                                onChange={() => setHotelTier(tier.id)}
+                                                onChange={() => setField("hotelTier", tier.id)}
                                             />
-
                                             <span className="cf-radio-circle">
                                                 {isSelected && <span className="cf-radio-dot" />}
                                             </span>
-
                                             <span className="cf-choice-info">
                                                 <span className="cf-choice-title">{tier.label}</span>
                                                 <span className="cf-choice-desc">{tier.desc}</span>
@@ -363,29 +299,23 @@ const CustomForm = () => {
 
                         <div className="cf-field-group">
                             <span className="cf-field-label">Transport Type</span>
-
                             <div className="cf-grid-3">
                                 {transportTypes.map((transport) => {
                                     const isSelected = transportType === transport.id;
 
                                     return (
-                                        <label
-                                            key={transport.id}
-                                            className={`cf-choice-card ${isSelected ? "selected" : ""}`}
-                                        >
+                                        <label key={transport.id} className={`cf-choice-card ${isSelected ? "selected" : ""}`}>
                                             <input
                                                 type="radio"
                                                 name="transportType"
                                                 value={transport.id}
                                                 className="cf-choice-input"
                                                 checked={isSelected}
-                                                onChange={() => setTransportType(transport.id)}
+                                                onChange={() => setField("transportType", transport.id)}
                                             />
-
                                             <span className="cf-radio-circle">
                                                 {isSelected && <span className="cf-radio-dot" />}
                                             </span>
-
                                             <span className="cf-choice-info">
                                                 <span className="cf-choice-title">{transport.label}</span>
                                                 <span className="cf-choice-desc">{transport.desc}</span>
@@ -401,7 +331,6 @@ const CustomForm = () => {
                         <div className="cf-step-header">
                             <div className="cf-step-header-left">
                                 <span className="cf-step-badge green">3</span>
-
                                 <div className="cf-step-header-text">
                                     <h2 className="cf-step-title">Plan Your Own Itinerary (Optional)</h2>
                                     <p className="cf-step-desc">
@@ -413,7 +342,6 @@ const CustomForm = () => {
 
                             <div className="cf-step-header-right">
                                 <span className="cf-planned-badge">{plannedDays} Days Planned</span>
-
                                 <button type="button" className="cf-add-button" onClick={handleAddStay}>
                                     <AddLocationAltIcon />
                                     <span>Add Location Stay</span>
@@ -430,11 +358,7 @@ const CustomForm = () => {
 
                             {stays.map((stay, index) => {
                                 const stayDays = getStayDays(stay);
-                                let badgeColor = "green";
-
-                                if (index % 2 === 1) {
-                                    badgeColor = "orange";
-                                }
+                                const badgeColor = index % 2 === 1 ? "orange" : "green";
 
                                 return (
                                     <div key={stay.id} className="cf-stay-block">
@@ -453,9 +377,8 @@ const CustomForm = () => {
                                                         max="30"
                                                         className="cf-day-input"
                                                         value={stay.from}
-                                                        onChange={(event) =>
-                                                            handleStayChange(stay.id, "from", event.target.value)
-                                                        }
+                                                        onChange={(event) => handleStayChange(stay.id, "from", event.target.value)}
+                                                        required
                                                     />
                                                 </label>
 
@@ -463,22 +386,17 @@ const CustomForm = () => {
                                                     <span>To Day</span>
                                                     <input
                                                         type="number"
-                                                        min="1"
+                                                        min={stay.from || 1}
                                                         max="30"
                                                         className="cf-day-input"
                                                         value={stay.to}
-                                                        onChange={(event) =>
-                                                            handleStayChange(stay.id, "to", event.target.value)
-                                                        }
+                                                        onChange={(event) => handleStayChange(stay.id, "to", event.target.value)}
+                                                        required
                                                     />
                                                 </label>
                                             </div>
 
-                                            <button
-                                                type="button"
-                                                className="cf-remove-button"
-                                                onClick={() => handleRemoveStay(stay.id)}
-                                            >
+                                            <button type="button" className="cf-remove-button" onClick={() => handleRemoveStay(stay.id)}>
                                                 <DeleteIcon sx={{ width: "14px", height: "14px" }} />
                                                 <span>Remove</span>
                                             </button>
@@ -487,40 +405,33 @@ const CustomForm = () => {
                                         <div className="cf-stay-fields">
                                             <div className="cf-stay-location">
                                                 <label className="cf-small-label">Location / Valley</label>
-
                                                 <div className="cf-select-box">
                                                     <select
                                                         className="cf-stay-input cf-stay-select"
                                                         value={stay.location}
-                                                        onChange={(event) =>
-                                                            handleStayChange(stay.id, "location", event.target.value)
-                                                        }
+                                                        onChange={(event) => handleStayChange(stay.id, "location", event.target.value)}
+                                                        required
                                                     >
                                                         <option value="">Select a location</option>
-
                                                         {destinationsList.map((destination) => (
                                                             <option key={destination.id} value={destination.id}>
                                                                 {destination.label}
                                                             </option>
                                                         ))}
                                                     </select>
-
                                                     <ExpandMoreIcon className="cf-select-icon" />
                                                 </div>
                                             </div>
 
                                             <div className="cf-stay-notes">
-                                                <label className="cf-small-label">
-                                                    What You Want to Do / Stay Notes
-                                                </label>
+                                                <label className="cf-small-label">What You Want to Do / Stay Notes</label>
                                                 <input
                                                     type="text"
                                                     placeholder="Key spots, pace, or hotel preference..."
                                                     className="cf-stay-input"
                                                     value={stay.notes}
-                                                    onChange={(event) =>
-                                                        handleStayChange(stay.id, "notes", event.target.value)
-                                                    }
+                                                    onChange={(event) => handleStayChange(stay.id, "notes", event.target.value)}
+                                                    maxLength={1000}
                                                 />
                                             </div>
                                         </div>
@@ -534,7 +445,6 @@ const CustomForm = () => {
                         <div className="cf-step-header">
                             <div className="cf-step-header-left">
                                 <span className="cf-step-badge orange">4</span>
-
                                 <div className="cf-step-header-text">
                                     <h2 className="cf-step-title">Your Contact Details</h2>
                                     <p className="cf-step-desc">
@@ -546,49 +456,43 @@ const CustomForm = () => {
 
                         <div className="cf-grid-3">
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="full-name">
-                                    Full Name
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="full-name">Full Name</label>
                                 <input
                                     id="full-name"
                                     type="text"
                                     placeholder="e.g., Ayesha Siddiqui"
                                     className="cf-input-field"
                                     value={fullName}
-                                    onChange={(event) => setFullName(event.target.value)}
+                                    onChange={(event) => setField("fullName", event.target.value)}
+                                    maxLength={140}
                                     required
                                 />
                             </div>
 
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="whatsapp-number">
-                                    WhatsApp Number
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="whatsapp-number">WhatsApp Number</label>
                                 <input
                                     id="whatsapp-number"
                                     type="tel"
                                     placeholder="+92 300 000 0000"
                                     className="cf-input-field"
                                     value={whatsapp}
-                                    onChange={(event) => setWhatsapp(event.target.value)}
+                                    onChange={(event) => setField("whatsapp", event.target.value)}
+                                    maxLength={30}
                                     required
                                 />
                             </div>
 
                             <div className="cf-input-wrap">
-                                <label className="cf-field-label" htmlFor="email-address">
-                                    Email Address
-                                </label>
-
+                                <label className="cf-field-label" htmlFor="email-address">Email Address</label>
                                 <input
                                     id="email-address"
                                     type="email"
                                     placeholder="you@example.com"
                                     className="cf-input-field"
                                     value={email}
-                                    onChange={(event) => setEmail(event.target.value)}
+                                    onChange={(event) => setField("email", event.target.value)}
+                                    maxLength={180}
                                     required
                                 />
                             </div>
@@ -598,39 +502,41 @@ const CustomForm = () => {
                             <label className="cf-field-label" htmlFor="special-requests">
                                 Special Requests or Notes (Optional)
                             </label>
-
                             <textarea
                                 id="special-requests"
                                 rows="3"
                                 placeholder="Elderly travelers, flight preferences to Gilgit/Skardu, honeymoon setup, or dietary needs..."
                                 className="cf-input-field cf-textarea"
                                 value={notes}
-                                onChange={(event) => setNotes(event.target.value)}
+                                onChange={(event) => setField("notes", event.target.value)}
+                                maxLength={3000}
                             />
                         </div>
 
                         <div className="cf-form-footer">
                             <div className="cf-info-pill">
                                 <InfoOutlinedIcon className="cf-info-icon" />
-
                                 <span>
                                     No advance payment required to receive a custom quote within 24 hours.
                                 </span>
                             </div>
 
-                            <button type="submit" className="cf-submit-button">
-                                Request Custom Itinerary
+                            <button type="submit" className="cf-submit-button" disabled={sending}>
+                                {sending ? "Sending..." : "Request Custom Itinerary"}
                             </button>
                         </div>
 
-                        {submitted && (
-                            <div className="cf-feedback">
-                                {/* <CheckCircleOutlineIcon /> */}
-
-                                <span>
-                                    Thank you! Your custom trip brief has been assigned to a senior planner in
-                                    Islamabad. Expect your tailored PDF itinerary within 24 hours.
-                                </span>
+                        {feedback && (
+                            <div
+                                className="cf-feedback"
+                                role="status"
+                                style={
+                                    feedback.type === "error"
+                                        ? { background: "#fbeee6", borderColor: "#c0451a", color: "#c0451a" }
+                                        : undefined
+                                }
+                            >
+                                <span>{feedback.text}</span>
                             </div>
                         )}
                     </div>
