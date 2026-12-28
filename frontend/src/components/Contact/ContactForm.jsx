@@ -7,21 +7,32 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 
+const email = "hello@safarnorth.pk";
+
+const issueOptions = [
+    { okey: 1, oText: "General inquiry" },
+    { okey: 2, oText: "Quote request" },
+    { okey: 3, oText: "Feedback" },
+    { okey: 4, oText: "Other" },
+];
+
+const initialForm = {
+    name: "",
+    contact: "",
+    issue: "General inquiry",
+    message: "",
+};
+
 const ContactForm = () => {
-    const [name, setName] = useState("");
-    const [contact, setContact] = useState("");
-    const [issue, setIssue] = useState("General inquiry");
-    const [message, setMessage] = useState("");
+    const [form, setForm] = useState(initialForm);
     const [copied, setCopied] = useState(false);
+    const [sending, setSending] = useState(false);
+    const [status, setStatus] = useState("");
 
-    const email = "hello@safarnorth.pk";
-
-    const issueOptions = [
-        { okey: 1, oText: "General inquiry" },
-        { okey: 2, oText: "Quote request" },
-        { okey: 3, oText: "Feedback" },
-        { okey: 4, oText: "Other" },
-    ];
+    const handleChange = (field) => (event) => {
+        setForm((prev) => ({ ...prev, [field]: event.target.value }));
+        setStatus("");
+    };
 
     const handleCopy = () => {
         navigator.clipboard.writeText(email);
@@ -29,9 +40,32 @@ const ContactForm = () => {
         setTimeout(() => setCopied(false), 2000);
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        console.log({ name, contact, issue, message });
+        setSending(true);
+        setStatus("");
+
+        try {
+            const response = await fetch("http://localhost:5000/api/queries", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(form),
+            });
+            const result = await response.json();
+
+            if (!response.ok) {
+                setStatus(result.message || "Could not send your inquiry.");
+                return;
+            }
+
+            setStatus(`Inquiry sent! Your reference code is ${result.data.query_code}.`);
+            setForm(initialForm);
+        } catch (error) {
+            console.error(error);
+            setStatus("Could not reach the server. Please try again.");
+        } finally {
+            setSending(false);
+        }
     };
 
     return (
@@ -62,11 +96,7 @@ const ContactForm = () => {
                         inquiries.
                     </p>
                     <code className="contact-form-code">{email}</code>
-                    <button
-                        type="button"
-                        className="contact-form-btn-outline"
-                        onClick={handleCopy}
-                    >
+                    <button type="button" className="contact-form-btn-outline" onClick={handleCopy}>
                         {copied ? <CheckIcon /> : <ContentCopyIcon />}
                         {copied ? "Copied!" : "Copy Email Address"}
                     </button>
@@ -110,8 +140,9 @@ const ContactForm = () => {
                             id="contact-form-name"
                             type="text"
                             placeholder="e.g., Usman Tariq"
-                            value={name}
-                            onChange={(event) => setName(event.target.value)}
+                            value={form.name}
+                            onChange={handleChange("name")}
+                            maxLength={140}
                             required
                         />
                     </div>
@@ -122,8 +153,9 @@ const ContactForm = () => {
                             id="contact-form-contact"
                             type="text"
                             placeholder="+92 300 ... or email"
-                            value={contact}
-                            onChange={(event) => setContact(event.target.value)}
+                            value={form.contact}
+                            onChange={handleChange("contact")}
+                            maxLength={180}
                             required
                         />
                     </div>
@@ -135,15 +167,14 @@ const ContactForm = () => {
                         {issueOptions.map((option) => (
                             <label
                                 key={option.okey}
-                                className={`contact-form-option ${issue === option.oText ? "contact-form-option-active" : ""
-                                    }`}
+                                className={`contact-form-option ${form.issue === option.oText ? "contact-form-option-active" : ""}`}
                             >
                                 <input
                                     type="radio"
                                     name="contact-form-issue"
                                     value={option.oText}
-                                    checked={issue === option.oText}
-                                    onChange={(event) => setIssue(event.target.value)}
+                                    checked={form.issue === option.oText}
+                                    onChange={handleChange("issue")}
                                 />
                                 <span>{option.oText}</span>
                             </label>
@@ -157,18 +188,19 @@ const ContactForm = () => {
                         id="contact-form-message"
                         rows="4"
                         placeholder="Tell us your preferred region, travel month, or group size..."
-                        value={message}
-                        onChange={(event) => setMessage(event.target.value)}
+                        value={form.message}
+                        onChange={handleChange("message")}
+                        maxLength={3000}
                         required
                     />
                 </div>
 
                 <div className="contact-form-bottom">
-                    <span className="contact-form-note">
-                        Direct response from our Islamabad trip desk—no automated bots.
+                    <span className="contact-form-note" role="status">
+                        {status || "Direct response from our Islamabad trip desk—no automated bots."}
                     </span>
-                    <button type="submit" className="contact-form-btn-orange">
-                        Send Inquiry
+                    <button type="submit" className="contact-form-btn-orange" disabled={sending}>
+                        {sending ? "Sending..." : "Send Inquiry"}
                     </button>
                 </div>
             </form>

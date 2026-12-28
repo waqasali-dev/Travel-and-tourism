@@ -37,7 +37,6 @@ const UserIcon = () => (
 const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const location = useLocation();
-    // let's get the user name from sessionStorage, if it exists, and trim it to remove any leading or trailing whitespace
     const userName = getStoredUser()?.name?.trim();
 
     const closeMobileMenu = () => {
