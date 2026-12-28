@@ -50,6 +50,7 @@ const AuthModal = ({ onClose }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        console.log("Form submitted:", form);
         runAuth(() => (isLogin ? loginUser(form) : registerUser(form)));
     };
 
