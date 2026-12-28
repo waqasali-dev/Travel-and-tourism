@@ -145,6 +145,23 @@
     color: #b9d6c8;
 }
 
+.logout-button {
+    cursor: pointer;
+    height: 42px;
+    width: 100%;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0ece5;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #cf4d21;
+    border-color: #ffffff17;
+    color: #ffffff;
+}
+
 @media (max-width: 900px) {
     .admin-sidebar-topbar {
         position: sticky;

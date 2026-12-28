@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Navigate } from "react-router-dom";
 import "./AdminSidebar.css";
 
 // import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
@@ -31,12 +31,14 @@ const operationsLinks = [
     },
     {
         nkey: 4,
-        label: "Customer Queries",
+        label: "Queries",
         to: "/admin/customer-queries",
         icon: <ForumOutlinedIcon />,
     },
 ];
-
+function handleLogOut() {
+    // Navigate("/login");
+}
 const AdminSidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -98,6 +100,9 @@ const AdminSidebar = () => {
                         </NavLink>
                     ))}
                 </nav>
+                <button onClick={handleLogOut()} className="logout-button">
+                    Log out
+                </button>
 
                 <div className="admin-sidebar-user">
                     <span className="admin-sidebar-avatar">IK</span>

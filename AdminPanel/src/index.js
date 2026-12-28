@@ -6,6 +6,7 @@ import ActiveTours from './AdminPages/ActiveTours/ActiveTours';
 import CustomRequests from './AdminPages/CustomRequests/CustomRequests';
 import CustomerQueries from './AdminPages/CustomerQueries/CustomerQueries';
 import Dashboard from './AdminPages/Dashboard/Dashboard';
+import AdminLogin from './AdminPages/AdminLogin';
 
 
 
@@ -16,6 +17,7 @@ root.render(
         <React.StrictMode>
             <Routes>
                 <Route path='/' element={<Dashboard />} />
+                <Route path='/admin-login' element={<AdminLogin />} />
                 <Route path='/admin' element={<Navigate to="/admin/active-tours" />} />
                 <Route path='/admin/active-tours' element={<ActiveTours />} />
                 <Route path='/admin/custom-requests' element={<CustomRequests />} />
