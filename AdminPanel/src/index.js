@@ -9,8 +9,6 @@ import Dashboard from './AdminPages/Dashboard/Dashboard';
 import AdminLogin from './AdminPages/AdminLogin';
 import ProtectedRoute from './AdminPages/ProtectedRoute';
 
-
-
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
