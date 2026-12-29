@@ -25,8 +25,8 @@ const mailer = nodemailer.createTransport({
 
 app.use("/api/users/login", limiter);
 app.use("/api/users/signup", limiter);
-app.use("/api/forgot-password", limiter);
-app.use("/api/reset-password", limiter);
+app.use("/api/admin/send-otp", limiter);
+app.use("/api/admin/reset-password", limiter);
 
 app.use(cors({
     origin: `*`,
@@ -370,7 +370,13 @@ app.post("/api/admin/send-otp", limiter, async (req, res) => {
     const otp = String(crypto.randomInt(100000, 1000000)); // 6 digits
 
     try {
-        const result = await db.query(
+        const admin = await db.query("SELECT id FROM admins WHERE email = $1", [email]);
+
+        if (admin.rows.length === 0) {
+            return res.status(400).json({ message: "Invalid email." });
+        }
+
+        const saved = await db.query(
             `UPDATE admins
              SET otp_hash = crypt($1, gen_salt('bf')),
                  otp_expires_at = NOW() + INTERVAL '10 minutes',
@@ -381,21 +387,21 @@ app.post("/api/admin/send-otp", limiter, async (req, res) => {
             [otp, email]
         );
 
-        if (result.rows.length > 0) {
-            mailer
-                .sendMail({
-                    from: process.env.EMAIL_USER,
-                    to: email,
-                    subject: "Your password reset code",
-                    text: `Your code is ${otp}. It expires in 10 minutes.`,
-                })
-                .catch((error) => console.error("Email failed:", error));
+        if (saved.rows.length === 0) {
+            return res.status(429).json({ message: "Please wait 1 minute before asking for a new code." });
         }
 
-        res.json({ message: "If this email belongs to an admin, a code has been sent." });
+        await mailer.sendMail({
+            from: process.env.EMAIL_USER,
+            to: email,
+            subject: "Your password reset code",
+            text: `Your code is ${otp}. It expires in 10 minutes.`,
+        });
+
+        res.json({ message: "A code has been sent to your email." });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ message: "Server error." });
+        res.status(500).json({ message: "Could not send the code." });
     }
 });
 

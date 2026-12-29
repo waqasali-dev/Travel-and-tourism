@@ -9,12 +9,12 @@ const API = "http://localhost:5000/api/admin";
 const AdminLogin = () => {
     const navigate = useNavigate();
 
-    const [screen, setScreen] = useState("login"); // "login", "email" or "reset"
+    const [screen, setScreen] = useState("login");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [otp, setOtp] = useState("");
     const [newPassword, setNewPassword] = useState("");
-    const [showPassword, setShowPassword] = useState(false); // true = text is visible
+    const [showPassword, setShowPassword] = useState(false);
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -24,7 +24,7 @@ const AdminLogin = () => {
         setPassword("");
         setOtp("");
         setNewPassword("");
-        setShowPassword(false); // hide the password again
+        setShowPassword(false);
     };
 
     const handleSubmit = async (event) => {
@@ -32,7 +32,6 @@ const AdminLogin = () => {
         setLoading(true);
         setMessage("");
 
-        // Pick the server address and data for the current screen
         let url = `${API}/login`;
         let body = { email, password };
 
@@ -84,7 +83,6 @@ const AdminLogin = () => {
         buttonText = "Change Password";
     }
 
-    // Used by both password boxes
     const passwordType = showPassword ? "text" : "password";
 
     const eyeButton = (
@@ -173,7 +171,11 @@ const AdminLogin = () => {
                                 </>
                             )}
 
-                            {message && <p role="status">{message}</p>}
+                            {message && (
+                                <p role="status" className={message.includes("code has been sent") || message.includes("Password changed") ? "admin-login-success" : "admin-login-error"}>
+                                    {message}
+                                </p>
+                            )}
 
                             <button type="submit" className="admin-login-submit" disabled={loading}>
                                 {loading ? "Please wait..." : buttonText}

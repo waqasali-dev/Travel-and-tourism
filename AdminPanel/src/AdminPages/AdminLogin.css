@@ -87,7 +87,7 @@
 }
 
 .admin-login-forgot {
-    align-self: flex-end;
+    align-self: center;
     padding: 0;
     background: none;
     border: none;
@@ -133,6 +133,22 @@
 .admin-login-submit:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.admin-login-error,
+.admin-login-success {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-login-error {
+    color: #c0451a;
+}
+
+.admin-login-success {
+    color: #0d4a35;
 }
 
 @media (max-width: 650px) {
