@@ -5,9 +5,9 @@ import AuthModal from "./AuthModal";
 
 const navLinks = [
     { id: "home", label: "Home", path: "/" },
-    { id: "about", label: "About", path: "/about" },
-    { id: "destinations", label: "Destinations", path: "/destinations" },
     { id: "tours", label: "Tours", path: "/tours" },
+    { id: "destinations", label: "Destinations", path: "/destinations" },
+    { id: "about", label: "About", path: "/about" },
     { id: "contact", label: "Contact", path: "/contact" }
 ];
 
