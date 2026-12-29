@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import "./AdminLogin.css";
 
 const API = "http://localhost:5000/api/admin";
@@ -12,6 +14,7 @@ const AdminLogin = () => {
     const [password, setPassword] = useState("");
     const [otp, setOtp] = useState("");
     const [newPassword, setNewPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false); // true = text is visible
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -21,6 +24,7 @@ const AdminLogin = () => {
         setPassword("");
         setOtp("");
         setNewPassword("");
+        setShowPassword(false); // hide the password again
     };
 
     const handleSubmit = async (event) => {
@@ -80,6 +84,20 @@ const AdminLogin = () => {
         buttonText = "Change Password";
     }
 
+    // Used by both password boxes
+    const passwordType = showPassword ? "text" : "password";
+
+    const eyeButton = (
+        <button
+            type="button"
+            className="admin-login-eye"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+        >
+            {showPassword ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
+        </button>
+    );
+
     return (
         <section>
             <div className="admin-login-container">
@@ -97,7 +115,7 @@ const AdminLogin = () => {
                                     id="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    readOnly={screen === "reset"}
+                                    disabled={screen === "reset"}
                                     required
                                 />
                             </div>
@@ -105,13 +123,16 @@ const AdminLogin = () => {
                             {screen === "login" && (
                                 <div className="admin-login-form-group">
                                     <label htmlFor="password">Password</label>
-                                    <input
-                                        type="password"
-                                        id="password"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        required
-                                    />
+                                    <div className="admin-login-password">
+                                        <input
+                                            type={passwordType}
+                                            id="password"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            required
+                                        />
+                                        {eyeButton}
+                                    </div>
                                     <button type="button" className="admin-login-forgot" onClick={() => changeScreen("email")}>
                                         Forgot password?
                                     </button>
@@ -126,6 +147,7 @@ const AdminLogin = () => {
                                             type="text"
                                             id="otp"
                                             inputMode="numeric"
+                                            autoComplete="one-time-code"
                                             maxLength={6}
                                             value={otp}
                                             onChange={(e) => setOtp(e.target.value)}
@@ -134,15 +156,19 @@ const AdminLogin = () => {
                                     </div>
                                     <div className="admin-login-form-group">
                                         <label htmlFor="newPassword">New Password</label>
-                                        <input
-                                            type="password"
-                                            id="newPassword"
-                                            minLength={8}
-                                            maxLength={72}
-                                            value={newPassword}
-                                            onChange={(e) => setNewPassword(e.target.value)}
-                                            required
-                                        />
+                                        <div className="admin-login-password">
+                                            <input
+                                                type={passwordType}
+                                                id="newPassword"
+                                                autoComplete="new-password"
+                                                minLength={8}
+                                                maxLength={72}
+                                                value={newPassword}
+                                                onChange={(e) => setNewPassword(e.target.value)}
+                                                required
+                                            />
+                                            {eyeButton}
+                                        </div>
                                     </div>
                                 </>
                             )}
