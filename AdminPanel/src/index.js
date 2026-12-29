@@ -16,13 +16,12 @@ root.render(
     <BrowserRouter>
         <React.StrictMode>
             <Routes>
-                <Route path='/' element={<Dashboard />} />
-                <Route path='/admin-login' element={<AdminLogin />} />
+                <Route path='/dashboard' element={<Dashboard />} />
+                <Route path='/' element={<AdminLogin />} />
                 <Route path='/admin' element={<Navigate to="/admin/active-tours" />} />
                 <Route path='/admin/active-tours' element={<ActiveTours />} />
                 <Route path='/admin/custom-requests' element={<CustomRequests />} />
                 <Route path='/admin/customer-queries' element={<CustomerQueries />} />
-
             </Routes>
         </React.StrictMode>
     </BrowserRouter>

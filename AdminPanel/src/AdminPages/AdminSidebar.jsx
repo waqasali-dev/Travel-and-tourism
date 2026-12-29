@@ -14,7 +14,7 @@ const operationsLinks = [
     {
         nkey: 1,
         label: "Dashboard",
-        to: "/",
+        to: "/dashboard",
         icon: <DashboardOutlinedIcon />,
     },
     {

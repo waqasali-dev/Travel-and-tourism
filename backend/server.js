@@ -136,11 +136,6 @@ app.get("/api/tours", async (req, res) => {
     }
 });
 
-app.get("api/admin/customer_queries", (req, res) => {
-    const query = `select *  from customer_queries`
-    console.log(query);
-})
-
 app.post("/api/queries", async (req, res) => {
     const clean = (value) => (typeof value === "string" ? value.trim() : "");
 

@@ -145,3 +145,5 @@ ALTER TABLE customer_queries ALTER COLUMN sender_email DROP NOT NULL;
 ALTER TABLE customer_queries
     ADD CONSTRAINT chk_query_contact
     CHECK (sender_email IS NOT NULL OR sender_whatsapp IS NOT NULL);
+
+ALTER TABLE users ADD COLUMN role VARCHAR(56) NOT NULL DEFAULT 'user' CHECK (role IN ('admin', 'user'));
