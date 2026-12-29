@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { NavLink, Navigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./AdminSidebar.css";
 
-// import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
@@ -11,39 +10,23 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 
 const operationsLinks = [
-    {
-        nkey: 1,
-        label: "Dashboard",
-        to: "/dashboard",
-        icon: <DashboardOutlinedIcon />,
-    },
-    {
-        nkey: 2,
-        label: "Active Tours",
-        to: "/admin/active-tours",
-        icon: <Inventory2OutlinedIcon />,
-    },
-    {
-        nkey: 3,
-        label: "Custom Requests",
-        to: "/admin/custom-requests",
-        icon: <DescriptionOutlinedIcon />,
-    },
-    {
-        nkey: 4,
-        label: "Queries",
-        to: "/admin/customer-queries",
-        icon: <ForumOutlinedIcon />,
-    },
+    { nkey: 1, label: "Dashboard", to: "/dashboard", icon: <DashboardOutlinedIcon /> },
+    { nkey: 2, label: "Active Tours", to: "/admin/active-tours", icon: <Inventory2OutlinedIcon /> },
+    { nkey: 3, label: "Custom Requests", to: "/admin/custom-requests", icon: <DescriptionOutlinedIcon /> },
+    { nkey: 4, label: "Queries", to: "/admin/customer-queries", icon: <ForumOutlinedIcon /> },
 ];
-function handleLogOut() {
-    // Navigate("/login");
-}
+
 const AdminSidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const navigate = useNavigate();
 
     const closeMenu = () => {
         setIsOpen(false);
+    };
+
+    const handleLogOut = () => {
+        localStorage.removeItem("adminToken"); // throw away the entry pass
+        navigate("/"); // go to the login page
     };
 
     return (
@@ -100,7 +83,8 @@ const AdminSidebar = () => {
                         </NavLink>
                     ))}
                 </nav>
-                <button onClick={handleLogOut()} className="logout-button">
+
+                <button type="button" onClick={handleLogOut} className="logout-button">
                     Log out
                 </button>
 

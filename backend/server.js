@@ -2,13 +2,33 @@ import express from 'express';
 import pg from 'pg';
 import bcrypt from 'bcrypt';
 import cors from 'cors';
+import "dotenv/config";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
+import nodemailer from "nodemailer";
+import rateLimit from "express-rate-limit";
 
 const app = express();
 app.use(express.json());
 const Pool = pg.Pool;
 
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+    message: "Too many requests from this IP, please try again after an hour",
+});
+
+const mailer = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+});
+
+app.use("/api/users/login", limiter);
+app.use("/api/users/signup", limiter);
+app.use("/api/forgot-password", limiter);
+app.use("/api/reset-password", limiter);
+
 app.use(cors({
-    // let's allow all the localhost links and only localhost links
     origin: `*`,
     credentials: true
 }));
@@ -317,6 +337,105 @@ app.post("/api/custom-requests", async (req, res) => {
         res.status(500).json({ message: "Could not save your request." });
     }
 });
+
+app.post("/api/admin/login", limiter, async (req, res) => {
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const password = String(req.body.password || "");
+
+    try {
+        const result = await db.query(
+            "SELECT id FROM admins WHERE email = $1 AND password_hash = crypt($2, password_hash)",
+            [email, password]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(401).json({ message: "Wrong email or password." });
+        }
+
+        const token = jwt.sign(
+            { adminId: result.rows[0].id },
+            process.env.JWT_SECRET,
+            { expiresIn: "8h" }
+        );
+
+        res.json({ token });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Server error." });
+    }
+});
+
+app.post("/api/admin/send-otp", limiter, async (req, res) => {
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const otp = String(crypto.randomInt(100000, 1000000)); // 6 digits
+
+    try {
+        const result = await db.query(
+            `UPDATE admins
+             SET otp_hash = crypt($1, gen_salt('bf')),
+                 otp_expires_at = NOW() + INTERVAL '10 minutes',
+                 otp_attempts = 0
+             WHERE email = $2
+               AND (otp_expires_at IS NULL OR otp_expires_at < NOW() + INTERVAL '9 minutes')
+             RETURNING id`,
+            [otp, email]
+        );
+
+        if (result.rows.length > 0) {
+            mailer
+                .sendMail({
+                    from: process.env.EMAIL_USER,
+                    to: email,
+                    subject: "Your password reset code",
+                    text: `Your code is ${otp}. It expires in 10 minutes.`,
+                })
+                .catch((error) => console.error("Email failed:", error));
+        }
+
+        res.json({ message: "If this email belongs to an admin, a code has been sent." });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Server error." });
+    }
+});
+
+app.post("/api/admin/reset-password", limiter, async (req, res) => {
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const otp = String(req.body.otp || "").trim();
+    const newPassword = String(req.body.newPassword || "");
+
+    if (newPassword.length < 8 || newPassword.length > 72) {
+        return res.status(400).json({ message: "Password must be 8 to 72 characters." });
+    }
+
+    try {
+        const result = await db.query(
+            `UPDATE admins
+             SET otp_attempts = otp_attempts + 1
+             WHERE email = $1 AND otp_expires_at > NOW() AND otp_attempts < 5
+             RETURNING id, otp_hash = crypt($2, otp_hash) AS is_correct`,
+            [email, otp]
+        );
+
+        if (result.rows.length === 0 || !result.rows[0].is_correct) {
+            return res.status(400).json({ message: "Wrong or expired code." });
+        }
+
+        await db.query(
+            `UPDATE admins
+             SET password_hash = crypt($1, gen_salt('bf', 10)),
+                 otp_hash = NULL, otp_expires_at = NULL, otp_attempts = 0
+             WHERE id = $2`,
+            [newPassword, result.rows[0].id]
+        );
+
+        res.json({ message: "Password changed. You can log in now." });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Server error." });
+    }
+});
+
 
 
 app.listen(5000, () => {

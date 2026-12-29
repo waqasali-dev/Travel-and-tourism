@@ -7,6 +7,7 @@ import CustomRequests from './AdminPages/CustomRequests/CustomRequests';
 import CustomerQueries from './AdminPages/CustomerQueries/CustomerQueries';
 import Dashboard from './AdminPages/Dashboard/Dashboard';
 import AdminLogin from './AdminPages/AdminLogin';
+import ProtectedRoute from './AdminPages/ProtectedRoute';
 
 
 
@@ -16,12 +17,15 @@ root.render(
     <BrowserRouter>
         <React.StrictMode>
             <Routes>
-                <Route path='/dashboard' element={<Dashboard />} />
                 <Route path='/' element={<AdminLogin />} />
-                <Route path='/admin' element={<Navigate to="/admin/active-tours" />} />
-                <Route path='/admin/active-tours' element={<ActiveTours />} />
-                <Route path='/admin/custom-requests' element={<CustomRequests />} />
-                <Route path='/admin/customer-queries' element={<CustomerQueries />} />
+
+                <Route element={<ProtectedRoute />}>
+                    <Route path='/dashboard' element={<Dashboard />} />
+                    <Route path='/admin' element={<Navigate to="/admin/active-tours" />} />
+                    <Route path='/admin/active-tours' element={<ActiveTours />} />
+                    <Route path='/admin/custom-requests' element={<CustomRequests />} />
+                    <Route path='/admin/customer-queries' element={<CustomerQueries />} />
+                </Route>
             </Routes>
         </React.StrictMode>
     </BrowserRouter>
