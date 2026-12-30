@@ -23,9 +23,9 @@ const templates = [
 ];
 
 const CustomerQueriesDetails = ({ query, onStatusChange, onSend }) => {
-    const [channel, setChannel] = useState("WhatsApp & Email");
+    const [channel, setChannel] = useState(query.channel);
     const [reply, setReply] = useState(query.reply);
-    const [opsNote, setOpsNote] = useState("");
+    const [opsNote, setOpsNote] = useState(query.opsNote);
 
     const handleSubmit = (event) => {
         event.preventDefault();

@@ -33,6 +33,17 @@ app.use(cors({
     credentials: true
 }));
 
+function checkAdmin(req, res, next) {
+    const token = (req.headers.authorization || "").replace("Bearer ", "");
+
+    try {
+        jwt.verify(token, process.env.JWT_SECRET);
+        next();
+    } catch (error) {
+        res.status(401).json({ message: "Please log in again." });
+    }
+}
+
 const db = new Pool({
     user: 'postgres',
     host: 'localhost',
@@ -442,7 +453,80 @@ app.post("/api/admin/reset-password", limiter, async (req, res) => {
     }
 });
 
+app.get("/api/admin/queries", checkAdmin, async (req, res) => {
+    try {
+        const result = await db.query("SELECT * FROM customer_queries ORDER BY created_at DESC");
+        res.json({ data: result.rows });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not load queries." });
+    }
+});
 
+app.patch("/api/admin/queries/:code/status", checkAdmin, async (req, res) => {
+    const status = req.body.status;
+
+    if (status !== "open" && status !== "replied") {
+        return res.status(400).json({ message: "Wrong status." });
+    }
+
+    try {
+        await db.query("UPDATE customer_queries SET status = $1 WHERE query_code = $2", [status, req.params.code]);
+        res.json({ message: "Status updated." });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not update status." });
+    }
+});
+
+app.post("/api/admin/queries/:code/reply", checkAdmin, async (req, res) => {
+    const reply = String(req.body.reply || "").trim();
+    const opsNote = String(req.body.opsNote || "").trim();
+    const channel = req.body.channel;
+
+    if (!reply) {
+        return res.status(400).json({ message: "Please write a reply." });
+    }
+
+    try {
+        const found = await db.query("SELECT * FROM customer_queries WHERE query_code = $1", [req.params.code]);
+        const query = found.rows[0];
+
+        if (!query) {
+            return res.status(404).json({ message: "Query not found." });
+        }
+
+        if (channel !== "WhatsApp Only") {
+            if (!query.sender_email) {
+                return res.status(400).json({ message: "No email for this customer. Choose WhatsApp Only." });
+            }
+            await mailer.sendMail({
+                from: process.env.EMAIL_USER,
+                to: query.sender_email,
+                subject: `Reply to your inquiry (${query.query_code})`,
+                text: reply,
+            });
+        }
+
+        if (channel !== "Email Only" && !query.sender_whatsapp) {
+            if (channel === "WhatsApp Only") {
+                return res.status(400).json({ message: "No WhatsApp number. Choose Email Only." });
+            }
+        }
+
+        await db.query(
+            `UPDATE customer_queries
+             SET admin_reply = $1, ops_note = $2, status = 'replied', replied_at = NOW()
+             WHERE query_code = $3`,
+            [reply, opsNote, query.query_code]
+        );
+
+        res.json({ message: "Reply saved." });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not send the reply." });
+    }
+});
 
 app.listen(5000, () => {
     console.log("Server is running on port 5000");
