@@ -528,6 +528,61 @@ app.post("/api/admin/queries/:code/reply", checkAdmin, async (req, res) => {
     }
 });
 
+app.get("/api/admin/tours", checkAdmin, async (req, res) => {
+    const query = `
+        SELECT
+            t.id, t.slug, t.title, t.route_summary, t.destination_valley,
+            t.duration_days, t.duration_nights, t.price_per_person_pkr,
+            t.hero_image_url, t.accommodation_tier, t.rating, t.review_count, t.is_active,
+            meals.meals_included,
+            next.max_spots, next.spots_left, next.status AS departure_status,
+            totals.departures, totals.booked, totals.seats,
+            totals.first_date, totals.last_date
+        FROM tours t
+
+        -- the next departure of this tour
+        LEFT JOIN LATERAL (
+            SELECT total_seats AS max_spots, status,
+                   CASE WHEN status = 'sold_out' THEN 0
+                        ELSE GREATEST(total_seats - booked_seats, 0) END AS spots_left
+            FROM tour_departures
+            WHERE tour_id = t.id AND departure_date >= CURRENT_DATE
+              AND status IN ('open', 'filling_fast', 'sold_out')
+            ORDER BY (status <> 'sold_out' AND booked_seats < total_seats) DESC, departure_date
+            LIMIT 1
+        ) next ON TRUE
+
+        -- totals of all upcoming departures of this tour
+        LEFT JOIN LATERAL (
+            SELECT COUNT(*)::int AS departures,
+                   COALESCE(SUM(booked_seats), 0)::int AS booked,
+                   COALESCE(SUM(total_seats), 0)::int AS seats,
+                   MIN(departure_date)::text AS first_date,
+                   MAX(departure_date)::text AS last_date
+            FROM tour_departures
+            WHERE tour_id = t.id AND departure_date >= CURRENT_DATE
+              AND status <> 'cancelled'
+        ) totals ON TRUE
+
+        -- the most common meal plan
+        LEFT JOIN LATERAL (
+            SELECT mode() WITHIN GROUP (ORDER BY meals_included) AS meals_included
+            FROM tour_itinerary_days
+            WHERE tour_id = t.id
+        ) meals ON TRUE
+
+        ORDER BY t.id
+    `;
+
+    try {
+        const result = await db.query(query);
+        res.json({ data: result.rows });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not load tours." });
+    }
+});
+
 app.listen(5000, () => {
     console.log("Server is running on port 5000");
 });
