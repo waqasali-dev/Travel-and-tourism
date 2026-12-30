@@ -1,12 +1,12 @@
 import React from "react";
 import "./ActiveToursHeader.css";
 
-const ActiveToursHeader = () => {
+const ActiveToursHeader = ({ count }) => {
     return (
         <div className="at-header">
             <div className="at-header-top">
                 <h1 className="at-header-title">Active Tours Inventory</h1>
-                <span className="at-header-badge">5 Published</span>
+                <span className="at-header-badge">{count} Published</span>
             </div>
 
             <p className="at-header-desc">
