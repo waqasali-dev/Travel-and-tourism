@@ -2,7 +2,9 @@ import React, { useEffect } from "react";
 import Header from "../Header";
 import Footer from "../Footer";
 import AboutHero from "./AboutHero"
-import AboutGaurantee from "./AboutGaurantee";
+// import AboutGaurantee from "./AboutGaurantee";
+import AboutLicenses from "./AboutLicenses";
+import AboutTestimonials from "./AboutTestimonials";
 import AboutGuides from "./AboutGuides";
 import AboutMoments from "./AboutMoments";
 import "./About.css"
@@ -20,7 +22,8 @@ const About = () => {
         <div className="about-page">
             <Header />
             <AboutHero />
-            <AboutGaurantee />
+            <AboutLicenses />
+            <AboutTestimonials />
             <AboutGuides />
             <AboutMoments />
             <Footer />

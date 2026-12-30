@@ -59,7 +59,6 @@ const Footer = () => {
     return (
         <footer className="ft">
             <div className="ft-inner">
-                {/* ================= NEWSLETTER CARD ================= */}
                 <section className="ft-newsletter">
                     <div className="ft-news-text">
                         <h2 className="ft-news-title">Newsletter</h2>
