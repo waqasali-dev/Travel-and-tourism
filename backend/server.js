@@ -583,6 +583,106 @@ app.get("/api/admin/tours", checkAdmin, async (req, res) => {
     }
 });
 
+app.get("/api/admin/custom-requests", checkAdmin, async (req, res) => {
+    try {
+        const requests = await db.query(
+            `SELECT *, start_date::text AS start_text, end_date::text AS end_text
+             FROM custom_tour_requests
+             ORDER BY created_at DESC`
+        );
+        const blocks = await db.query(
+            "SELECT * FROM custom_request_itinerary_blocks ORDER BY day_from, id"
+        );
+
+        res.json({ requests: requests.rows, blocks: blocks.rows });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not load requests." });
+    }
+});
+
+app.post("/api/admin/custom-requests/:code/quote", checkAdmin, async (req, res) => {
+    const price = Number(req.body.price);
+    const stays = req.body.stays || [];
+    const inclusions = String(req.body.inclusions || "").trim();
+
+    if (!Number.isInteger(price) || price <= 0 || price > 10000000) {
+        return res.status(400).json({ message: "Enter a valid price." });
+    }
+    if (stays.length === 0) {
+        return res.status(400).json({ message: "Add at least one day range." });
+    }
+    for (const stay of stays) {
+        const from = Number(stay.from);
+        const to = Number(stay.to);
+        const daysOk = Number.isInteger(from) && Number.isInteger(to) && from >= 1 && to >= from && to <= 60;
+        const textOk = stay.title?.trim() && stay.title.length <= 140 && stay.description?.trim();
+
+        if (!daysOk || !textOk) {
+            return res.status(400).json({ message: "Every day range needs correct days, a title and a description." });
+        }
+    }
+
+    try {
+        const found = await db.query(
+            "SELECT * FROM custom_tour_requests WHERE request_code = $1",
+            [req.params.code]
+        );
+        const request = found.rows[0];
+
+        if (!request || request.status !== "pending_quote") {
+            return res.status(400).json({ message: "This request is not waiting for a quote." });
+        }
+
+        const total = price * request.travelers_count;
+        const deposit = Math.round(total * 0.3);
+
+        await db.query(
+            "DELETE FROM custom_request_itinerary_blocks WHERE request_id = $1 AND created_by_role = 'admin'",
+            [request.id]
+        );
+
+        let plan = "";
+
+        for (const stay of stays) {
+            await db.query(
+                `INSERT INTO custom_request_itinerary_blocks
+                    (request_id, day_from, day_to, location_name, plan_notes, hotel, meals, created_by_role)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, 'admin')`,
+                [request.id, stay.from, stay.to, stay.title.trim(), stay.description.trim(), stay.hotel, stay.meals]
+            );
+
+            plan += `Days ${stay.from}-${stay.to}: ${stay.title}\n${stay.description}\n`;
+            plan += `Hotel: ${stay.hotel || "-"} | Meals: ${stay.meals || "-"}\n\n`;
+        }
+
+        await mailer.sendMail({
+            from: process.env.EMAIL_USER,
+            to: request.customer_email,
+            subject: `Your custom tour quote (${request.request_code})`,
+            text:
+                `Dear ${request.customer_name},\n\n${plan}` +
+                `${inclusions}\n\n` +
+                `Price per person: PKR ${price}\n` +
+                `Total: PKR ${total}\n` +
+                `30% deposit: PKR ${deposit}`,
+        });
+
+        await db.query(
+            `UPDATE custom_tour_requests
+             SET quote_per_person_pkr = $1, total_quote_pkr = $2, quote_inclusions = $3,
+                 status = 'quote_sent', updated_at = NOW()
+             WHERE id = $4`,
+            [price, total, inclusions, request.id]
+        );
+
+        res.json({ message: "Quote emailed to the customer." });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not send the quote." });
+    }
+});
+
 app.listen(5000, () => {
     console.log("Server is running on port 5000");
 });

@@ -147,3 +147,9 @@ ALTER TABLE customer_queries
     CHECK (sender_email IS NOT NULL OR sender_whatsapp IS NOT NULL);
 
 ALTER TABLE users ADD COLUMN role VARCHAR(56) NOT NULL DEFAULT 'user' CHECK (role IN ('admin', 'user'));
+
+ALTER TABLE customer_queries ADD COLUMN ops_note TEXT;
+
+ALTER TABLE custom_tour_requests ADD COLUMN quote_inclusions TEXT;
+ALTER TABLE custom_request_itinerary_blocks ADD COLUMN hotel TEXT;
+ALTER TABLE custom_request_itinerary_blocks ADD COLUMN meals TEXT;
