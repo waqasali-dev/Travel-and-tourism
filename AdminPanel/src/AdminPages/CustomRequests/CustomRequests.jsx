@@ -1,26 +1,113 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./CustomRequests.css";
 import AdminLayout from "../AdminLayout";
 import CustomRequestsHeader from "./CustomRequestsHeader";
 import CustomRequestsList from "./CustomRequestsList";
 import CustomRequestsDetails from "./CustomRequestsDetails";
-import { useEffect } from "react";
-import { requestsData } from "../adminData";
 
+const API = "http://localhost:5000/api/admin/custom-requests";
 
 const filterNames = ["All", "Pending Quote", "Quote Sent"];
 
+const statusNames = {
+    pending_quote: "Pending Quote",
+    quote_sent: "Quote Sent",
+    confirmed: "Confirmed",
+    archived: "Archived",
+};
+
+// "2027-06-01" becomes "1 Jun 2027"
+const showDate = (date) =>
+    new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+// Change database rows into the names your components use
+const makeRequest = (row, allBlocks) => {
+    const blocks = allBlocks.filter((block) => block.request_id === row.id);
+    const customerBlocks = blocks.filter((block) => block.created_by_role === "customer");
+    const adminBlocks = blocks.filter((block) => block.created_by_role === "admin");
+
+    // Show the admin's saved plan. If there is none, start from the customer's plan
+    const planBlocks = adminBlocks.length > 0 ? adminBlocks : customerBlocks;
+
+    return {
+        rkey: row.id,
+        id: row.request_code,
+        name: row.customer_name,
+        phone: row.customer_whatsapp,
+        email: row.customer_email,
+        travelers: row.travelers_count,
+        regions: row.destinations_csv,
+        dates: `${showDate(row.start_text)} – ${showDate(row.end_text)} (tentative)`,
+        tier: row.hotel_tier,
+        tierShort: row.hotel_tier,
+        notes: row.special_notes || "No notes",
+        status: statusNames[row.status],
+        price: row.quote_per_person_pkr || "",
+        inclusions: row.quote_inclusions || `Transport: ${row.transport_preference}`,
+
+        requestedStays: customerBlocks.map((block) => ({
+            skey: block.id,
+            days: `Days ${block.day_from} – ${block.day_to}`,
+            title: block.location_name,
+            text: block.plan_notes || "No notes",
+        })),
+
+        itinerary: planBlocks.map((block) => ({
+            id: block.id,
+            from: block.day_from,
+            to: block.day_to,
+            title: block.location_name,
+            description: block.plan_notes,
+            hotel: block.hotel || "",
+            meals: block.meals || "",
+        })),
+    };
+};
+
 const CustomRequests = () => {
+    const navigate = useNavigate();
+    const [requests, setRequests] = useState([]);
+    const [selectedId, setSelectedId] = useState("");
+    const [filter, setFilter] = useState("All");
+    const [message, setMessage] = useState("Loading requests...");
+    const [whatsappLink, setWhatsappLink] = useState("");
+    const [sending, setSending] = useState(false);
+
+    // All server calls go through here, so the token is added in one place
+    const callServer = async (url, method = "GET", body) => {
+        const response = await fetch(url, {
+            method: method,
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+            },
+            body: body ? JSON.stringify(body) : undefined,
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem("adminToken");
+            navigate("/");
+        }
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message);
+        return data;
+    };
+
+    const loadRequests = async () => {
+        const data = await callServer(API);
+        setRequests(data.requests.map((row) => makeRequest(row, data.blocks)));
+    };
+
+    // Runs once when the page opens
     useEffect(() => {
         window.scrollTo(0, 0);
+        loadRequests()
+            .then(() => setMessage(""))
+            .catch((error) => setMessage(error.message));
     }, []);
 
-
-    const [requests, setRequests] = useState(requestsData);
-    const [selectedId, setSelectedId] = useState(requestsData[0].id);
-    const [filter, setFilter] = useState("All");
-
-    const selected = requests.find((request) => request.id === selectedId);
     const pendingCount = requests.filter((request) => request.status === "Pending Quote").length;
 
     const filterTabs = filterNames.map((name) => {
@@ -39,58 +126,76 @@ const CustomRequests = () => {
         visibleRequests = requests.filter((request) => request.status === filter);
     }
 
-    const handleFilterChange = (name) => {
-        setFilter(name);
+    // The clicked request, or the first one in the list
+    const selected = visibleRequests.find((request) => request.id === selectedId) || visibleRequests[0];
 
-        let list = requests;
-
-        if (name !== "All") {
-            list = requests.filter((request) => request.status === name);
-        }
-
-        const stillVisible = list.some((request) => request.id === selectedId);
-
-        if (!stillVisible && list.length > 0) {
-            setSelectedId(list[0].id);
-        }
+    const handleSelect = (id) => {
+        setSelectedId(id);
+        setMessage("");
+        setWhatsappLink("");
     };
 
-    const handleSend = (id, quote) => {
-        console.log("Quote sent for", id, quote);
+    const handleFilterChange = (name) => {
+        setFilter(name);
+        setMessage("");
+        setWhatsappLink("");
+    };
 
-        setRequests(
-            requests.map((request) => {
-                if (request.id === id) {
-                    return { ...request, status: "Quote Sent" };
-                }
+    const handleSend = async (id, quote) => {
+        if (sending) return; // stops double clicks
+        setSending(true);
+        setMessage("Sending...");
+        setWhatsappLink("");
 
-                return request;
-            })
-        );
+        const request = requests.find((item) => item.id === id);
+
+        try {
+            await callServer(`${API}/${id}/quote`, "POST", quote);
+            setSelectedId(id);
+            setMessage("Quote emailed to the customer.");
+
+            // WhatsApp needs the country code: 0300... becomes 92300...
+            const number = request.phone.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92");
+            const text = `Hello ${request.name}, we have emailed your tour quote (${id}). Total: PKR ${quote.total.toLocaleString("en-US")}.`;
+            setWhatsappLink(`https://wa.me/${number}?text=${encodeURIComponent(text)}`);
+
+            await loadRequests();
+        } catch (error) {
+            setMessage(error.message);
+        }
+
+        setSending(false);
     };
 
     return (
         <AdminLayout>
             <CustomRequestsHeader
                 pendingCount={pendingCount}
-                canSend={selected.status === "Pending Quote"}
+                canSend={selected?.status === "Pending Quote" && !sending}
                 filterTabs={filterTabs}
                 filter={filter}
                 onFilterChange={handleFilterChange}
             />
 
+            {message && (
+                <p role="status">
+                    {message}{" "}
+                    {whatsappLink && (
+                        <a href={whatsappLink} target="_blank" rel="noreferrer">Also send on WhatsApp</a>
+                    )}
+                </p>
+            )}
+
             <div className="cr-page-body">
                 <CustomRequestsList
                     requests={visibleRequests}
-                    selectedId={selectedId}
-                    onSelect={setSelectedId}
+                    selectedId={selected?.id}
+                    onSelect={handleSelect}
                 />
 
-                <CustomRequestsDetails
-                    key={selected.id}
-                    request={selected}
-                    onSend={handleSend}
-                />
+                {selected && (
+                    <CustomRequestsDetails key={selected.id} request={selected} onSend={handleSend} />
+                )}
             </div>
         </AdminLayout>
     );

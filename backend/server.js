@@ -294,7 +294,6 @@ app.post("/api/custom-requests", async (req, res) => {
 
     const requestCode = `REQ-${crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase()}`;
 
-    // The table has no adults/kids columns, so keep that detail in the notes
     const specialNotes = [
         `Adults: ${adults}, Kids: ${kids}`,
         `Tentative month: ${month}, Days: ${days}`,
