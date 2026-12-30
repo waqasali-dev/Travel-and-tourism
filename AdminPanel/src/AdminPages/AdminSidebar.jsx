@@ -18,15 +18,17 @@ const operationsLinks = [
 
 const AdminSidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [showPopup, setShowPopup] = useState(false); // true = "Are you sure?" is visible
     const navigate = useNavigate();
 
     const closeMenu = () => {
         setIsOpen(false);
     };
 
+    // Runs only when the admin clicks "Yes, log out"
     const handleLogOut = () => {
-        localStorage.removeItem("adminToken"); // throw away the entry pass
-        navigate("/"); // go to the login page
+        localStorage.removeItem("adminToken");
+        navigate("/");
     };
 
     return (
@@ -84,7 +86,7 @@ const AdminSidebar = () => {
                     ))}
                 </nav>
 
-                <button type="button" onClick={handleLogOut} className="logout-button">
+                <button type="button" onClick={() => setShowPopup(true)} className="logout-button">
                     Log out
                 </button>
 
@@ -97,6 +99,24 @@ const AdminSidebar = () => {
                     </div>
                 </div>
             </aside>
+
+            {showPopup && (
+                <div className="logout-popup-background">
+                    <div className="logout-popup" role="dialog" aria-modal="true">
+                        <h3>Log out</h3>
+                        <p>Are you sure you want to log out?</p>
+
+                        <div className="logout-popup-buttons">
+                            <button type="button" className="logout-popup-cancel" onClick={() => setShowPopup(false)}>
+                                Cancel
+                            </button>
+                            <button type="button" className="logout-popup-confirm" onClick={handleLogOut}>
+                                Yes, log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </>
     );
 };

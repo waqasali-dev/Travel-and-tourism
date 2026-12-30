@@ -109,10 +109,12 @@
     align-items: center;
     gap: 0.65rem;
     min-width: 0;
+    min-height: 100px;
     padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+    /* padding: 15px; */
     background: rgba(13, 74, 53, 0.85);
     border: 2px solid rgba(255, 255, 255, 0.15);
-    border-radius: 999px;
+    border-radius: 34px;
     font-family: inherit;
     text-align: left;
     cursor: pointer;
@@ -129,8 +131,8 @@
 }
 
 .dest-hero-region-img {
-    width: 42px;
-    height: 42px;
+    width: 50px;
+    height: 50px;
     flex-shrink: 0;
     object-fit: cover;
     border-radius: 50%;
@@ -256,19 +258,23 @@
         font-size: 16px;
     }
 
-    .dest-hero-regions {
-        display: flex;
-        overflow-x: auto;
-        padding-bottom: 0.5rem;
-        scrollbar-width: none;
+    .dest-hero-explore-top {
+        margin-bottom: 1rem;
     }
 
-    .dest-hero-regions::-webkit-scrollbar {
-        display: none;
+    .dest-hero-regions {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
     }
 
     .dest-hero-region {
-        flex: 0 0 210px;
+        border-radius: 18px;
+        padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+    }
+
+    .dest-hero-region-img {
+        width: 44px;
+        height: 44px;
     }
 
     .dest-hero-facts {

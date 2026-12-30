@@ -162,6 +162,64 @@
     color: #ffffff;
 }
 
+/* Dark layer that covers the whole screen */
+.logout-popup-background {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* The white box in the middle */
+.logout-popup {
+    width: 100%;
+    max-width: 360px;
+    padding: 1.75rem;
+    background: #faf8f1;
+    border-radius: 20px;
+    text-align: center;
+    color: #12261d;
+}
+
+.logout-popup h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    color: #0d4a35;
+}
+
+.logout-popup p {
+    margin: 0 0 1.25rem;
+}
+
+.logout-popup-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.logout-popup-buttons button {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-popup-cancel {
+    background: #e0e9e4;
+    border: 1px solid #0d4a35;
+    color: #0d4a35;
+}
+
+.logout-popup-confirm {
+    background: #c0451a;
+    border: 1px solid #c0451a;
+    color: #ffffff;
+}
+
 @media (max-width: 900px) {
     .admin-sidebar-topbar {
         position: sticky;
