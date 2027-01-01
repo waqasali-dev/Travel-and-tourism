@@ -5,6 +5,7 @@ import AdminLayout from "../AdminLayout";
 import CustomRequestsHeader from "./CustomRequestsHeader";
 import CustomRequestsList from "./CustomRequestsList";
 import CustomRequestsDetails from "./CustomRequestsDetails";
+import CustomRequestsSkeleton from "./CustomRequestsSkeleton";
 
 const API = "http://localhost:5000/api/admin/custom-requests";
 
@@ -121,7 +122,7 @@ const CustomRequests = () => {
         visibleRequests = requests.filter((request) => request.status === filter);
     }
 
-    const selected = visibleRequests.find((request) => request.id === selectedId) || visibleRequests[0];
+    const selected = visibleRequests.find((request) => request.id === selectedId);
 
     const handleSelect = (id) => {
         setSelectedId(id);
@@ -132,12 +133,14 @@ const CustomRequests = () => {
     const handleFilterChange = (name) => {
         setFilter(name);
         setMessage("");
+        setSelectedId("");
         setWhatsappLink("");
     };
 
     const handleSend = async (id, quote) => {
         if (sending) return;
         setSending(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
         setMessage("Sending...");
         setWhatsappLink("");
 
@@ -165,7 +168,6 @@ const CustomRequests = () => {
         <AdminLayout>
             <CustomRequestsHeader
                 pendingCount={pendingCount}
-                canSend={selected?.status === "Pending Quote" && !sending}
                 filterTabs={filterTabs}
                 filter={filter}
                 onFilterChange={handleFilterChange}
@@ -187,8 +189,10 @@ const CustomRequests = () => {
                     onSelect={handleSelect}
                 />
 
-                {selected && (
+                {selected ? (
                     <CustomRequestsDetails key={selected.id} request={selected} onSend={handleSend} />
+                ) : (
+                    <CustomRequestsSkeleton />
                 )}
             </div>
         </AdminLayout>

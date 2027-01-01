@@ -3,6 +3,8 @@ import "./CustomerQueriesDetails.css";
 
 import PhoneIcon from "@mui/icons-material/Phone";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import SendIcon from "@mui/icons-material/Send";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 const templates = [
     {
@@ -26,6 +28,8 @@ const CustomerQueriesDetails = ({ query, onStatusChange, onSend }) => {
     const [channel, setChannel] = useState(query.channel);
     const [reply, setReply] = useState(query.reply);
     const [opsNote, setOpsNote] = useState(query.opsNote);
+
+    const canSend = query.status === "Open";
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -78,7 +82,7 @@ const CustomerQueriesDetails = ({ query, onStatusChange, onSend }) => {
                 </div>
             </div>
 
-            <form id="cq-reply-form" className="cq-detail-card" onSubmit={handleSubmit}>
+            <form className="cq-detail-card" onSubmit={handleSubmit}>
                 <div className="cq-detail-reply-head">
                     <div>
                         <h2 className="cq-detail-section-title">Coordinator Response</h2>
@@ -148,6 +152,11 @@ const CustomerQueriesDetails = ({ query, onStatusChange, onSend }) => {
                         onChange={(event) => setOpsNote(event.target.value)}
                     />
                 </div>
+
+                <button type="submit" className="cq-header-button" disabled={!canSend}>
+                    {canSend ? <SendIcon /> : <CheckCircleIcon />}
+                    <span>{canSend ? "Send Reply" : "Reply Sent"}</span>
+                </button>
             </form>
         </div>
     );

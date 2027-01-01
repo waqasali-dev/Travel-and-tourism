@@ -251,6 +251,16 @@
     box-shadow: 0 0 0 1px #0d4a35;
 }
 
+.cq-detail-card .cq-header-button {
+    align-self: flex-end;
+}
+
+@media (max-width: 650px) {
+    .cq-detail-card .cq-header-button {
+        align-self: stretch;
+    }
+}
+
 @media (max-width: 650px) {
     .cq-detail-card {
         padding: 1.25rem;

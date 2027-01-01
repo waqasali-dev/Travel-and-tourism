@@ -1,10 +1,7 @@
 import React from "react";
 import "./CustomerQueriesHeader.css";
 
-import SendIcon from "@mui/icons-material/Send";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-
-const CustomerQueriesHeader = ({ openCount, canSend, filterTabs, filter, onFilterChange }) => {
+const CustomerQueriesHeader = ({ openCount, filterTabs, filter, onFilterChange }) => {
     return (
         <div className="cq-header">
             <div className="cq-header-top">
@@ -22,17 +19,6 @@ const CustomerQueriesHeader = ({ openCount, canSend, filterTabs, filter, onFilte
                         Contact &amp; FAQs page.
                     </p>
                 </div>
-
-                <button
-                    type="submit"
-                    form="cq-reply-form"
-                    className="cq-header-button"
-                    disabled={!canSend}
-                >
-                    {canSend ? <SendIcon /> : <CheckCircleIcon />}
-
-                    <span>{canSend ? "Send Reply" : "Reply Sent"}</span>
-                </button>
             </div>
 
             <div className="cq-header-tabs">

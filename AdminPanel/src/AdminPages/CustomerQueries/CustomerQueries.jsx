@@ -5,6 +5,7 @@ import AdminLayout from "../AdminLayout";
 import CustomerQueriesHeader from "./CustomerQueriesHeader";
 import CustomerQueriesList from "./CustomerQueriesList";
 import CustomerQueriesDetails from "./CustomerQueriesDetails";
+import CustomerQueriesSkeleton from "./CustomerQueriesSkeleton";
 
 const API = "http://localhost:5000/api/admin/queries";
 
@@ -107,8 +108,8 @@ const CustomerQueries = () => {
         visibleQueries = queries.filter((query) => query.category === filter);
     }
 
-    // The clicked query, or the first one in the list
-    const selected = visibleQueries.find((query) => query.id === selectedId) || visibleQueries[0];
+    // Only the query the admin clicked
+    const selected = visibleQueries.find((query) => query.id === selectedId);
 
     const clearMessage = () => {
         setMessage("");
@@ -122,6 +123,7 @@ const CustomerQueries = () => {
 
     const handleFilterChange = (name) => {
         setFilter(name);
+        setSelectedId("");
         clearMessage();
     };
 
@@ -139,6 +141,7 @@ const CustomerQueries = () => {
         setSending(true);
         setWhatsappLink("");
         setMessage("Sending...");
+        window.scrollTo({ top: 0, behavior: "smooth" });
 
         const query = queries.find((item) => item.id === id);
 
@@ -165,7 +168,6 @@ const CustomerQueries = () => {
         <AdminLayout>
             <CustomerQueriesHeader
                 openCount={openCount}
-                canSend={selected?.status === "Open" && !sending}
                 filterTabs={filterTabs}
                 filter={filter}
                 onFilterChange={handleFilterChange}
@@ -189,13 +191,15 @@ const CustomerQueries = () => {
                     onSelect={handleSelect}
                 />
 
-                {selected && (
+                {selected ? (
                     <CustomerQueriesDetails
                         key={selected.id}
                         query={selected}
                         onStatusChange={handleStatusChange}
                         onSend={handleSend}
                     />
+                ) : (
+                    <CustomerQueriesSkeleton />
                 )}
             </div>
         </AdminLayout>
