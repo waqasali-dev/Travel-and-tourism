@@ -1,13 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./DashboardTours.css";
-import { tours, requestsData, isFillingFast, getBookedSeats } from "../adminData";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-const DashboardTours = () => {
+
+const DashboardTours = ({ tours, requests }) => {
     const shownTours = tours.slice(0, 5);
-    const shownRequests = requestsData.slice(0, 3);
+    const shownRequests = requests.slice(0, 3);
 
     return (
         <div className="dash-tours">
@@ -26,10 +26,9 @@ const DashboardTours = () => {
 
                 <div className="dash-tours-list">
                     {shownTours.map((tour) => {
-                        const fillingFast = isFillingFast(tour);
-                        const booked = getBookedSeats(tour);
-                        const percent = Math.round((booked / tour.maxPeople) * 100);
-
+                        const fillingFast = tour.fillingFast;
+                        const booked = tour.booked;
+                        const percent = tour.maxPeople > 0 ? Math.round((booked / tour.maxPeople) * 100) : 0;
                         return (
                             <div key={tour.id} className="dash-tours-row">
                                 <div className="dash-tours-row-top">
@@ -50,7 +49,7 @@ const DashboardTours = () => {
 
                                 <div className="dash-tours-row-middle">
                                     <span>
-                                        Next: {tour.next} • {tour.days} Days / {tour.days - 1} Nights
+                                        Next: {tour.next} • {tour.days} Days / {tour.nights} Nights
                                     </span>
 
                                     <span className={`dash-tours-booked ${fillingFast ? "low" : ""}`}>

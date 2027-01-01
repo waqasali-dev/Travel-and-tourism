@@ -1,24 +1,23 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./DashboardQueries.css";
-import { queriesData, requestsData } from "../adminData";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ConfirmationNumberOutlinedIcon from "@mui/icons-material/ConfirmationNumberOutlined";
 
 const categoryNames = ["General Inquiry", "Quote Request", "Feedback", "Other"];
 
-const DashboardQueries = () => {
-    const shownQueries = queriesData.slice(0, 4);
+const DashboardQueries = ({ queries, requests }) => {
+    const shownQueries = queries.slice(0, 4);
 
     const categoryRows = categoryNames.map((name) => {
-        const count = queriesData.filter((query) => query.category === name).length;
+        const count = queries.filter((query) => query.category.toLowerCase() === name.toLowerCase()).length;
 
         return { ckey: name, name, count };
     });
 
-    const pendingCount = requestsData.filter((request) => request.status === "Pending Quote").length;
-    const sentCount = requestsData.filter((request) => request.status === "Quote Sent").length;
+    const pendingCount = requests.filter((request) => request.status === "Pending Quote").length;
+    const sentCount = requests.filter((request) => request.status === "Quote Sent").length;
 
     return (
         <div className="dash-queries">
@@ -73,7 +72,7 @@ const DashboardQueries = () => {
                 </div>
 
                 <div className="dash-queries-group">
-                    <p className="dash-queries-label">Customer Queries ({queriesData.length})</p>
+                    <p className="dash-queries-label">Customer Queries ({queries.length})</p>
 
                     {categoryRows.map((row) => (
                         <div key={row.ckey} className="dash-queries-line">
@@ -84,7 +83,7 @@ const DashboardQueries = () => {
                 </div>
 
                 <div className="dash-queries-group top-border">
-                    <p className="dash-queries-label">Custom Requests ({requestsData.length})</p>
+                    <p className="dash-queries-label">Custom Requests ({requests.length})</p>
 
                     <div className="dash-queries-line">
                         <span>Pending Quote</span>
@@ -97,10 +96,10 @@ const DashboardQueries = () => {
                     </div>
                 </div>
 
-                <Link to="/admin/booking-lookup" className="dash-queries-button">
+                {/* <Link to="/admin/booking-lookup" className="dash-queries-button">
                     <ConfirmationNumberOutlinedIcon />
                     <span>Verify Customer Booking ID</span>
-                </Link>
+                </Link> */}
             </div>
         </div>
     );
