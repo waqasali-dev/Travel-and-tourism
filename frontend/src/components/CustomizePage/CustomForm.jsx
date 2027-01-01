@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./CustomForm.css";
+import ContactNotice from "../Contact/ContactNotice";
 
 import CheckIcon from "@mui/icons-material/Check";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -82,8 +83,7 @@ const recalculateStays = (list) => {
 const CustomForm = () => {
     const [form, setForm] = useState(initialForm);
     const [sending, setSending] = useState(false);
-    const [feedback, setFeedback] = useState(null); // { type, text }
-
+    const [notice, setNotice] = useState(null);
     const {
         selectedDestinations, month, days, adults, kids,
         hotelTier, transportType, stays, fullName, whatsapp, email, notes,
@@ -91,7 +91,6 @@ const CustomForm = () => {
 
     const setField = (field, value) => {
         setForm((previous) => ({ ...previous, [field]: value }));
-        setFeedback(null);
     };
 
     const plannedDays = stays.reduce((sum, stay) => sum + getStayDays(stay), 0);
@@ -146,12 +145,16 @@ const CustomForm = () => {
         event.preventDefault();
 
         if (selectedDestinations.length === 0) {
-            setFeedback({ type: "error", text: "Please select at least one destination." });
+            setNotice({
+                type: "error",
+                title: "Request not sent",
+                text: "Please select at least one destination.",
+            });
             return;
         }
 
         setSending(true);
-        setFeedback(null);
+        setNotice(null);
 
         try {
             const response = await fetch("http://localhost:5000/api/custom-requests", {
@@ -162,18 +165,27 @@ const CustomForm = () => {
             const result = await response.json();
 
             if (!response.ok) {
-                setFeedback({ type: "error", text: result.message || "Could not send your request." });
+                setNotice({
+                    type: "error",
+                    title: "Request not sent",
+                    text: result.message || "Could not send your request.",
+                });
                 return;
             }
 
             setForm(initialForm);
-            setFeedback({
+            setNotice({
                 type: "success",
-                text: `Thank you! Your custom trip brief has been assigned to a senior planner in Islamabad. Expect your tailored PDF itinerary within 24 hours. Reference: ${result.data.request_code}`,
+                title: "Request sent!",
+                text: `Your custom trip request has been sent to our admin team. Expect your PDF itinerary within 24 hours. Your reference code is ${result.data.request_code}.`,
             });
         } catch (error) {
             console.error(error);
-            setFeedback({ type: "error", text: "Could not reach the server. Please try again." });
+            setNotice({
+                type: "error",
+                title: "Request not sent",
+                text: "Could not reach the server. Please try again.",
+            });
         } finally {
             setSending(false);
         }
@@ -505,22 +517,16 @@ const CustomForm = () => {
                                 {sending ? "Sending..." : "Request Custom Itinerary"}
                             </button>
                         </div>
-
-                        {feedback && (
-                            <div
-                                className="cf-feedback"
-                                role="status"
-                                style={
-                                    feedback.type === "error"
-                                        ? { background: "#fbeee6", borderColor: "#c0451a", color: "#c0451a" }
-                                        : undefined
-                                }
-                            >
-                                <span>{feedback.text}</span>
-                            </div>
-                        )}
                     </div>
                 </form>
+                {notice && (
+                    <ContactNotice
+                        type={notice.type}
+                        title={notice.title}
+                        text={notice.text}
+                        onClose={() => setNotice(null)}
+                    />
+                )}
             </div>
         </section>
     );
