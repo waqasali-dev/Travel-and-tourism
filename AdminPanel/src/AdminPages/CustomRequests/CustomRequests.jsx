@@ -95,7 +95,6 @@ const CustomRequests = () => {
     const loadRequests = async () => {
         const data = await callServer(API);
         setRequests(data.requests.map((row) => makeRequest(row, data.blocks)));
-        setRequests(data.requests.map((row) => makeRequest(row, data.blocks)));
         window.dispatchEvent(new Event("adminCountsChanged"));
     };
 
@@ -104,6 +103,7 @@ const CustomRequests = () => {
         loadRequests()
             .then(() => setMessage(""))
             .catch((error) => setMessage(error.message));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const pendingCount = requests.filter((request) => request.status === "Pending Quote").length;
@@ -149,14 +149,19 @@ const CustomRequests = () => {
         const request = requests.find((item) => item.id === id);
 
         try {
-            await callServer(`${API}/${id}/quote`, "POST", quote);
+            const result = await callServer(`${API}/${id}/quote`, "POST", quote);
             setSelectedId(id);
-            setMessage("Quote emailed to the customer.");
 
-            // WhatsApp needs the country code: 0300... becomes 92300...
-            const number = request.phone.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92");
-            const text = `Hello ${request.name}, we have emailed your tour quote (${id}). Total: PKR ${quote.total.toLocaleString("en-US")}.`;
-            setWhatsappLink(`https://wa.me/${number}?text=${encodeURIComponent(text)}`);
+            if (result.whatsappSent) {
+                setMessage("Quote sent by email and WhatsApp.");
+            } else {
+                // Automatic sending failed, so show the manual link
+                setMessage("Quote emailed to the customer.");
+
+                const number = request.phone.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92");
+                const text = `Hello ${request.name}, we have emailed your tour quote (${id}). Total: PKR ${quote.total.toLocaleString("en-US")}.`;
+                setWhatsappLink(`https://wa.me/${number}?text=${encodeURIComponent(text)}`);
+            }
 
             await loadRequests();
         } catch (error) {

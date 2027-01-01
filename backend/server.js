@@ -7,6 +7,7 @@ import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
 import rateLimit from "express-rate-limit";
+import { sendWhatsApp } from "./whatsapp.js";
 
 const app = express();
 app.use(express.json());
@@ -520,7 +521,13 @@ app.post("/api/admin/queries/:code/reply", checkAdmin, async (req, res) => {
             [reply, opsNote, query.query_code]
         );
 
-        res.json({ message: "Reply saved." });
+        let whatsappSent = false;
+
+        if (req.body.channel !== "Email Only") {
+            const found = await db.query("SELECT sender_whatsapp FROM customer_queries WHERE query_code = $1", [req.params.code]);
+            whatsappSent = await sendWhatsApp(found.rows[0].sender_whatsapp, req.body.reply);
+        }
+        res.json({ message: "Reply saved.", whatsappSent });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Could not send the reply." });
@@ -675,7 +682,18 @@ app.post("/api/admin/custom-requests/:code/quote", checkAdmin, async (req, res) 
             [price, total, inclusions, request.id]
         );
 
-        res.json({ message: "Quote emailed to the customer." });
+        const userFound = await db.query(
+            "SELECT customer_name, customer_whatsapp, total_quote_pkr FROM custom_tour_requests WHERE request_code = $1",
+            [req.params.code]
+        );
+        const row = userFound.rows[0];
+
+        const whatsappSent = await sendWhatsApp(
+            row.customer_whatsapp,
+            `Hello ${row.customer_name}, we have emailed your tour quote (${req.params.code}). Total: PKR ${Number(row.total_quote_pkr).toLocaleString("en-US")}.`
+        );
+
+        res.json({ message: "Quote emailed to the customer.", whatsappSent });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Could not send the quote." });

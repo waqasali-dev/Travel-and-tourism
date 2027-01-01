@@ -92,6 +92,7 @@ const CustomerQueries = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
         loadQueries();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const openCount = queries.filter((query) => query.status === "Open").length;
@@ -164,11 +165,13 @@ const CustomerQueries = () => {
         const query = queries.find((item) => item.id === id);
 
         try {
-            await callServer(`${API}/${id}/reply`, "POST", data);
+            const result = await callServer(`${API}/${id}/reply`, "POST", data);
             setMessage("Reply saved.");
 
-            if (data.channel !== "Email Only" && query.whatsapp) {
-                // WhatsApp needs the country code: 0300... becomes 92300...
+            if (result.whatsappSent) {
+                setMessage("Reply saved and sent on WhatsApp.");
+            } else if (data.channel !== "Email Only" && query.whatsapp) {
+                // Automatic sending failed, so show the manual link
                 const number = query.whatsapp.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92");
                 setWhatsappLink(`https://wa.me/${number}?text=${encodeURIComponent(data.reply)}`);
                 setMessage("Reply saved. Now send it on WhatsApp:");
