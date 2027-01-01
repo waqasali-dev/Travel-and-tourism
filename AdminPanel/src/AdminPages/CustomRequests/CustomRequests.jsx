@@ -17,17 +17,14 @@ const statusNames = {
     archived: "Archived",
 };
 
-// "2027-06-01" becomes "1 Jun 2027"
 const showDate = (date) =>
     new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-// Change database rows into the names your components use
 const makeRequest = (row, allBlocks) => {
     const blocks = allBlocks.filter((block) => block.request_id === row.id);
     const customerBlocks = blocks.filter((block) => block.created_by_role === "customer");
     const adminBlocks = blocks.filter((block) => block.created_by_role === "admin");
 
-    // Show the admin's saved plan. If there is none, start from the customer's plan
     const planBlocks = adminBlocks.length > 0 ? adminBlocks : customerBlocks;
 
     return {
@@ -74,7 +71,6 @@ const CustomRequests = () => {
     const [whatsappLink, setWhatsappLink] = useState("");
     const [sending, setSending] = useState(false);
 
-    // All server calls go through here, so the token is added in one place
     const callServer = async (url, method = "GET", body) => {
         const response = await fetch(url, {
             method: method,
@@ -100,7 +96,6 @@ const CustomRequests = () => {
         setRequests(data.requests.map((row) => makeRequest(row, data.blocks)));
     };
 
-    // Runs once when the page opens
     useEffect(() => {
         window.scrollTo(0, 0);
         loadRequests()
@@ -126,7 +121,6 @@ const CustomRequests = () => {
         visibleRequests = requests.filter((request) => request.status === filter);
     }
 
-    // The clicked request, or the first one in the list
     const selected = visibleRequests.find((request) => request.id === selectedId) || visibleRequests[0];
 
     const handleSelect = (id) => {
@@ -142,7 +136,7 @@ const CustomRequests = () => {
     };
 
     const handleSend = async (id, quote) => {
-        if (sending) return; // stops double clicks
+        if (sending) return;
         setSending(true);
         setMessage("Sending...");
         setWhatsappLink("");
