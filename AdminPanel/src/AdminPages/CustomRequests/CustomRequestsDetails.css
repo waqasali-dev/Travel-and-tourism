@@ -345,6 +345,16 @@
     box-shadow: 0 0 0 1px #0d4a35;
 }
 
+.cr-detail-form .cr-header-button {
+    align-self: flex-end;
+}
+
+@media (max-width: 650px) {
+    .cr-detail-form .cr-header-button {
+        align-self: stretch;
+    }
+}
+
 @media (max-width: 900px) {
     .cr-detail-info {
         grid-template-columns: repeat(2, 1fr);

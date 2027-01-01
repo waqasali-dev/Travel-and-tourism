@@ -1,10 +1,7 @@
 import React from "react";
 import "./CustomRequestsHeader.css";
 
-import SendIcon from "@mui/icons-material/Send";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-
-const CustomRequestsHeader = ({ pendingCount, canSend, filterTabs, filter, onFilterChange }) => {
+const CustomRequestsHeader = ({ pendingCount, filterTabs, filter, onFilterChange }) => {
     return (
         <div className="cr-header">
             <div className="cr-header-top">
@@ -22,17 +19,6 @@ const CustomRequestsHeader = ({ pendingCount, canSend, filterTabs, filter, onFil
                         per-person pricing.
                     </p>
                 </div>
-
-                <button
-                    type="submit"
-                    form="cr-quote-form"
-                    className="cr-header-button"
-                    disabled={!canSend}
-                >
-                    {canSend ? <SendIcon /> : <CheckCircleIcon />}
-
-                    <span>{canSend ? "Send Complete Itinerary & Quote" : "Quote Already Sent"}</span>
-                </button>
             </div>
 
             <div className="cr-header-tabs">

@@ -3,6 +3,8 @@ import "./CustomRequestsDetails.css";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from '@mui/icons-material/Delete';
+import SendIcon from "@mui/icons-material/Send";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 const getDayCount = (stay) => {
     const total = Number(stay.to) - Number(stay.from) + 1;
@@ -21,6 +23,7 @@ const CustomRequestsDetails = ({ request, onSend }) => {
 
     const total = Number(price) * request.travelers;
     const deposit = Math.round(total * 0.3);
+    const canSend = request.status === "Pending Quote";
 
     const infoItems = [
         { ikey: 1, label: "Group Size", value: `${request.travelers} Travelers` },
@@ -287,6 +290,10 @@ const CustomRequestsDetails = ({ request, onSend }) => {
                         />
                     </div>
                 </div>
+                <button type="submit" className="cr-header-button" disabled={!canSend}>
+                    {canSend ? <SendIcon /> : <CheckCircleIcon />}
+                    <span>{canSend ? "Send Complete Itinerary & Quote" : "Quote Already Sent"}</span>
+                </button>
             </form>
         </div>
     );
