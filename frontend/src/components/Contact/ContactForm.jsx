@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ContactNotice from "./ContactNotice";
 import "./ContactForm.css";
 import ChatOutlinedIcon from "@mui/icons-material/ChatOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
@@ -27,11 +28,11 @@ const ContactForm = () => {
     const [form, setForm] = useState(initialForm);
     const [copied, setCopied] = useState(false);
     const [sending, setSending] = useState(false);
-    const [status, setStatus] = useState("");
+    const [notice, setNotice] = useState(null);
+
 
     const handleChange = (field) => (event) => {
         setForm((prev) => ({ ...prev, [field]: event.target.value }));
-        setStatus("");
     };
 
     const handleCopy = () => {
@@ -43,7 +44,7 @@ const ContactForm = () => {
     const handleSubmit = async (event) => {
         event.preventDefault();
         setSending(true);
-        setStatus("");
+        setNotice(null);
 
         try {
             const response = await fetch("http://localhost:5000/api/queries", {
@@ -54,15 +55,27 @@ const ContactForm = () => {
             const result = await response.json();
 
             if (!response.ok) {
-                setStatus(result.message || "Could not send your inquiry.");
+                setNotice({
+                    type: "error",
+                    title: "Message not sent",
+                    text: result.message || "Could not send your inquiry.",
+                });
                 return;
             }
 
-            setStatus(`Inquiry sent! Your reference code is ${result.data.query_code}.`);
+            setNotice({
+                type: "success",
+                title: "Message sent!",
+                text: `Your message has been sent to our admin team. Your reference code is ${result.data.query_code}.`,
+            });
             setForm(initialForm);
         } catch (error) {
             console.error(error);
-            setStatus("Could not reach the server. Please try again.");
+            setNotice({
+                type: "error",
+                title: "Message not sent",
+                text: "Could not reach the server. Please try again.",
+            });
         } finally {
             setSending(false);
         }
@@ -196,14 +209,22 @@ const ContactForm = () => {
                 </div>
 
                 <div className="contact-form-bottom">
-                    <span className="contact-form-note" role="status">
-                        {status || "Direct response from our Islamabad trip desk—no automated bots."}
+                    <span className="contact-form-note">
+                        Direct response from our Islamabad trip desk—no automated bots.
                     </span>
                     <button type="submit" className="contact-form-btn-orange" disabled={sending}>
                         {sending ? "Sending..." : "Send Inquiry"}
                     </button>
                 </div>
             </form>
+            {notice && (
+                <ContactNotice
+                    type={notice.type}
+                    title={notice.title}
+                    text={notice.text}
+                    onClose={() => setNotice(null)}
+                />
+            )}
         </section>
     );
 };
