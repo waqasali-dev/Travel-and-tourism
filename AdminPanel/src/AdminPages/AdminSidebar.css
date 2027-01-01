@@ -220,6 +220,23 @@
     color: #ffffff;
 }
 
+.admin-sidebar-count {
+    margin-left: auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #c0451a;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
 @media (max-width: 900px) {
     .admin-sidebar-topbar {
         position: sticky;

@@ -95,6 +95,8 @@ const CustomRequests = () => {
     const loadRequests = async () => {
         const data = await callServer(API);
         setRequests(data.requests.map((row) => makeRequest(row, data.blocks)));
+        setRequests(data.requests.map((row) => makeRequest(row, data.blocks)));
+        window.dispatchEvent(new Event("adminCountsChanged"));
     };
 
     useEffect(() => {

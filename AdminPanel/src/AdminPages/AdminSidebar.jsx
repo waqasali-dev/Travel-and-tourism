@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "./AdminSidebar.css";
 
@@ -8,6 +8,8 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+
+const API = "http://localhost:5000/api/admin";
 
 const operationsLinks = [
     { nkey: 1, label: "Dashboard", to: "/dashboard", icon: <DashboardOutlinedIcon /> },
@@ -19,7 +21,49 @@ const operationsLinks = [
 const AdminSidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [showPopup, setShowPopup] = useState(false); // true = "Are you sure?" is visible
+    const [pendingRequests, setPendingRequests] = useState(0);
+    const [openQueries, setOpenQueries] = useState(0);
     const navigate = useNavigate();
+
+    // Ask the server how many items are waiting
+    const loadCounts = async () => {
+        const options = {
+            headers: { Authorization: `Bearer ${localStorage.getItem("adminToken")}` },
+        };
+
+        try {
+            const requestsResponse = await fetch(`${API}/custom-requests`, options);
+            const queriesResponse = await fetch(`${API}/queries`, options);
+
+            if (!requestsResponse.ok || !queriesResponse.ok) return;
+
+            const requestsResult = await requestsResponse.json();
+            const queriesResult = await queriesResponse.json();
+
+            setPendingRequests(requestsResult.requests.filter((row) => row.status === "pending_quote").length);
+            setOpenQueries(queriesResult.data.filter((row) => row.status === "open").length);
+        } catch (error) {
+            console.log(error.message);
+        }
+    };
+
+    useEffect(() => {
+        loadCounts();
+
+        const timer = setInterval(loadCounts, 30000); // check again every 30 seconds
+        window.addEventListener("adminCountsChanged", loadCounts); // check when a page tells us to
+
+        return () => {
+            clearInterval(timer);
+            window.removeEventListener("adminCountsChanged", loadCounts);
+        };
+    }, []);
+
+    // Which number belongs to which link
+    const counts = {
+        "/admin/custom-requests": pendingRequests,
+        "/admin/customer-queries": openQueries,
+    };
 
     const closeMenu = () => {
         setIsOpen(false);
@@ -82,6 +126,12 @@ const AdminSidebar = () => {
                         >
                             {link.icon}
                             <span>{link.label}</span>
+
+                            {counts[link.to] > 0 && (
+                                <span className="admin-sidebar-count">
+                                    {counts[link.to] > 9 ? "9+" : counts[link.to]}
+                                </span>
+                            )}
                         </NavLink>
                     ))}
                 </nav>

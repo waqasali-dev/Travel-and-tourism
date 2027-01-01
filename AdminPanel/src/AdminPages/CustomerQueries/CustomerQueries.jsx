@@ -80,9 +80,11 @@ const CustomerQueries = () => {
         try {
             const result = await callServer(API);
             setQueries(result.data.map(makeQuery));
+            window.dispatchEvent(new Event("adminCountsChanged"));
         } catch (error) {
             setMessage(error.message);
         }
+
         setLoading(false);
     };
 
