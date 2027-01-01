@@ -47,6 +47,8 @@ const CustomerQueries = () => {
     const [queries, setQueries] = useState([]);
     const [selectedId, setSelectedId] = useState("");
     const [filter, setFilter] = useState("All");
+    const [search, setSearch] = useState("");
+    const [statusFilter, setStatusFilter] = useState("All Statuses");
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
     const [message, setMessage] = useState("");
@@ -107,6 +109,20 @@ const CustomerQueries = () => {
     if (filter !== "All") {
         visibleQueries = queries.filter((query) => query.category === filter);
     }
+
+    // Keep only the chosen status
+    if (statusFilter !== "All Statuses") {
+        visibleQueries = visibleQueries.filter((query) => query.status === statusFilter);
+    }
+
+    // Keep only queries that contain every typed word
+    const words = search.toLowerCase().replace("#", "").split(" ");
+
+    visibleQueries = visibleQueries.filter((query) => {
+        const text = `${query.id} ${query.name} ${query.phone} ${query.email} ${query.message} ${query.reply}`.toLowerCase();
+
+        return words.every((word) => text.includes(word));
+    });
 
     // Only the query the admin clicked
     const selected = visibleQueries.find((query) => query.id === selectedId);
@@ -171,6 +187,14 @@ const CustomerQueries = () => {
                 filterTabs={filterTabs}
                 filter={filter}
                 onFilterChange={handleFilterChange}
+                search={search}
+                onSearchChange={setSearch}
+                statusFilter={statusFilter}
+                onStatusFilterChange={(name) => {
+                    setStatusFilter(name);
+                    setSelectedId("");
+                    clearMessage();
+                }}
             />
 
             {message && (

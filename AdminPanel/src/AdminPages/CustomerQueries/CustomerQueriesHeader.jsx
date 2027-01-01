@@ -1,7 +1,20 @@
 import React from "react";
 import "./CustomerQueriesHeader.css";
 
-const CustomerQueriesHeader = ({ openCount, filterTabs, filter, onFilterChange }) => {
+import SearchIcon from "@mui/icons-material/Search";
+
+const statusNames = ["All Statuses", "Open", "Replied"];
+
+const CustomerQueriesHeader = ({
+    openCount,
+    filterTabs,
+    filter,
+    onFilterChange,
+    search,
+    onSearchChange,
+    statusFilter,
+    onStatusFilterChange,
+}) => {
     return (
         <div className="cq-header">
             <div className="cq-header-top">
@@ -19,6 +32,30 @@ const CustomerQueriesHeader = ({ openCount, filterTabs, filter, onFilterChange }
                         Contact &amp; FAQs page.
                     </p>
                 </div>
+            </div>
+
+            <div className="cq-header-search">
+                <SearchIcon />
+                <input
+                    type="search"
+                    aria-label="Search queries"
+                    placeholder="Search by query ID, name or words..."
+                    value={search}
+                    onChange={(event) => onSearchChange(event.target.value)}
+                />
+            </div>
+
+            <div className="cq-header-tabs">
+                {statusNames.map((name) => (
+                    <button
+                        key={name}
+                        type="button"
+                        className={`cq-header-tab ${statusFilter === name ? "selected" : ""}`}
+                        onClick={() => onStatusFilterChange(name)}
+                    >
+                        {name}
+                    </button>
+                ))}
             </div>
 
             <div className="cq-header-tabs">
