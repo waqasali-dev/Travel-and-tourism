@@ -8,11 +8,17 @@ import CustomerQueries from './AdminPages/CustomerQueries/CustomerQueries';
 import Dashboard from './AdminPages/Dashboard/Dashboard';
 import AdminLogin from './AdminPages/AdminLogin';
 import ProtectedRoute from './AdminPages/ProtectedRoute';
+import ScrollToTop from "./ScrollToTop";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
+if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+}
+
 root.render(
     <BrowserRouter>
+        <ScrollToTop />
         <React.StrictMode>
             <Routes>
                 <Route path='/' element={<AdminLogin />} />

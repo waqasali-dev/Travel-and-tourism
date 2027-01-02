@@ -9,13 +9,19 @@ import Destinations from './components/DestinationsPage/Destinations';
 import About from './components/About/About';
 import TourDetails from './components/TourDetails/TourDetails';
 import Contact from './components/Contact/Contact';
+import ScrollToTop from "./ScrollToTop";
 
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
+if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+}
+
 root.render(
     <BrowserRouter>
+        <ScrollToTop />
         <React.StrictMode>
             <Routes>
                 <Route path='/' element={<App />} />
