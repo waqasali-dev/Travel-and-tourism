@@ -309,6 +309,7 @@ const TourPage = ({ tour }) => {
                         ))}
                     </div>
                     <TourPlan
+                        key={tour.slug}
                         itinerary={tour.itinerary}
                         included={tour.included_json}
                         excluded={tour.excluded_json}

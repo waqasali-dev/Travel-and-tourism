@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import "./TourPlan.css";
 import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
@@ -57,10 +57,6 @@ const TourPlan = ({ itinerary = [], included = [], excluded = [] }) => {
         () => asList(excluded).map(asText).filter(Boolean).join(", "),
         [excluded]
     );
-
-    useEffect(() => {
-        setOpenDays(days.length ? [days[0].dkey] : []);
-    }, [days]);
 
     const allOpen = days.length > 0 && openDays.length === days.length;
 
