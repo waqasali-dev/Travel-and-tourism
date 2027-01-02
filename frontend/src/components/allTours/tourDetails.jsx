@@ -278,7 +278,8 @@ const TourDetails = () => {
                                             <span> / person</span>
                                         </p>
                                     </div>
-                                    <Link to="/tours/tour-detail" state={{ slug: tour.slug }} style={{ textDecoration: "none" }}>
+                                    <Link to={`/tours/tour-detail?tour=${encodeURIComponent(tour.slug)}`}
+                                        style={{ textDecoration: "none" }}>
                                         <button className="td-btn">View Itinerary</button>
                                     </Link>
                                 </div>

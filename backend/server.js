@@ -168,6 +168,64 @@ app.get("/api/tours", async (req, res) => {
     }
 });
 
+app.get("/api/tours/:slug", async (req, res) => {
+    const query = `
+        SELECT
+            t.*,
+            dep.departure_id,
+            dep.departure_date,
+            dep.return_date,
+            dep.max_spots,
+            dep.booked_seats,
+            dep.remaining_spots,
+            dep.vehicle_type
+        FROM tours t
+        LEFT JOIN LATERAL (
+            SELECT
+                td.id AS departure_id,
+                td.departure_date::text AS departure_date,
+                td.return_date::text AS return_date,
+                td.total_seats AS max_spots,
+                td.booked_seats,
+                CASE
+                    WHEN td.status = 'sold_out' THEN 0
+                    ELSE GREATEST(td.total_seats - td.booked_seats, 0)
+                END AS remaining_spots,
+                td.vehicle_type
+            FROM tour_departures td
+            WHERE td.tour_id = t.id
+              AND td.departure_date >= CURRENT_DATE
+              AND td.status IN ('open', 'filling_fast', 'sold_out')
+            ORDER BY
+                (td.status <> 'sold_out' AND td.booked_seats < td.total_seats) DESC,
+                td.departure_date
+            LIMIT 1
+        ) dep ON TRUE
+        WHERE t.slug = $1 AND t.is_active = TRUE
+    `;
+
+    try {
+        const { rows } = await db.query(query, [req.params.slug]);
+        if (rows.length === 0) {
+            return res.status(404).json({ message: "Tour not found" });
+        }
+        const tour = rows[0];
+
+        const itinerary = await db.query(
+            `SELECT day_number, day_title, description, overnight_hotel, meals_included
+             FROM tour_itinerary_days
+             WHERE tour_id = $1
+             ORDER BY day_number`,
+            [tour.id]
+        );
+
+        res.status(200).json({ data: { ...tour, itinerary: itinerary.rows } });
+    } catch (error) {
+        console.error("Error fetching tour:", error);
+        res.status(500).json({ message: "Failed to fetch tour" });
+    }
+});
+
 app.post("/api/queries", async (req, res) => {
     const clean = (value) => (typeof value === "string" ? value.trim() : "");
 

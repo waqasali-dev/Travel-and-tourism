@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./TourPage.css";
 import TourPlan from "./TourPlan";
 
@@ -22,39 +22,77 @@ import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import VerifiedIcon from '@mui/icons-material/Verified';
 
-const TourPage = () => {
+const asList = (value) => (Array.isArray(value) ? value : []);
+
+const asText = (item) => {
+    if (typeof item === "string") return item;
+    if (item && typeof item === "object") {
+        return item.text || item.title || item.name || item.description || "";
+    }
+    return "";
+};
+
+const formatDepartureDate = (value) => {
+    if (!value) return "To be announced";
+    const date = new Date(String(value).slice(0, 10) + "T00:00:00");
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+    });
+};
+
+const TourPage = ({ tour }) => {
     const [activeImage, setActiveImage] = useState(0);
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [travelers, setTravelers] = useState(2);
 
-    const price = 68500;
+    const price = Number(tour.price_per_person_pkr) || 0;
     const total = price * travelers;
+    const depositPercent = Number(tour.deposit_percent) || 30;
     const travelerOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-    const images = [
-        { gkey: 1, gImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRPuXO0ea3FBl89DLML4TO6n-JkNkk5PL9jdB5X-OfAilJckQCAgvKaXg&s=10", gAlt: "Karakoram Highway through Hunza Valley" },
-        { gkey: 2, gImage: "https://www.gowithguide.pk/images/tours/hunza-khunjerab-snow-peaks-hunza.webp", gAlt: "Attabad Lake with boats" },
-        { gkey: 3, gImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfS3iSxh4Xcic1EYVTpLNX0qvrdhNUYm0xtvf_EQm-XKznsq8cvO8q2ZPc&s=10", gAlt: "Baltit Fort above the valley" },
-        { gkey: 4, gImage: "https://www.gowithguide.pk/images/tours/khunjerab-pass-barren-mountain-landscape.webp", gAlt: "Autumn terraces in Hunza" },
-    ];
+    const images = useMemo(() => {
+        const raw = [
+            { url: tour.hero_image_url, alt: tour.title },
+            ...asList(tour.gallery_images_json),
+        ];
+        const seen = new Set();
+        const result = [];
+        for (const item of raw) {
+            const gImage = typeof item === "string" ? item : item?.url || item?.image || "";
+            const gAlt = typeof item === "string"
+                ? tour.title
+                : item?.alt || tour.title || "";
+            if (gImage && !seen.has(gImage)) {
+                seen.add(gImage);
+                result.push({ gImage, gAlt });
+            }
+        }
+        return result;
+    }, [tour.hero_image_url, tour.gallery_images_json, tour.title]);
+
+    useEffect(() => {
+        setActiveImage(0);
+    }, [tour.slug]);
+
+    const safeActiveImage = images.length > 0 ? Math.min(activeImage, images.length - 1) : 0;
 
     const infoItems = [
-        { ikey: 1, iIcon: <AccessTimeIcon />, iLabel: "Duration", iValue: "6 Days / 5 Nights", iColor: "green" },
-        { ikey: 2, iIcon: <GroupsOutlinedIcon />, iLabel: "Group Size", iValue: "Max 14 Travelers", iColor: "green" },
-        { ikey: 3, iIcon: <TranslateIcon />, iLabel: "Guide & Language", iValue: "English & Urdu", iColor: "green" },
-        { ikey: 4, iIcon: <LocationOnOutlinedIcon />, iLabel: "Start / End", iValue: "Islamabad", iColor: "orange" },
-        { ikey: 5, iIcon: <HotelOutlinedIcon />, iLabel: "Accommodation", iValue: "Deluxe Lodges", iColor: "orange" },
-        { ikey: 6, iIcon: <DirectionsWalkIcon />, iLabel: "Travel Style", iValue: "Easy / Family", iColor: "orange" },
+        { ikey: 1, iIcon: <AccessTimeIcon />, iLabel: "Duration", iValue: `${tour.duration_days} Days / ${tour.duration_nights} Nights`, iColor: "green" },
+        { ikey: 2, iIcon: <GroupsOutlinedIcon />, iLabel: "Group Size", iValue: tour.max_spots ? `Max ${tour.max_spots} Travelers` : "Flexible", iColor: "green" },
+        { ikey: 3, iIcon: <TranslateIcon />, iLabel: "Guide & Language", iValue: tour.guide_languages || "English & Urdu", iColor: "green" },
+        { ikey: 4, iIcon: <LocationOnOutlinedIcon />, iLabel: "Start / End", iValue: tour.start_end_city || "Islamabad", iColor: "orange" },
+        { ikey: 5, iIcon: <HotelOutlinedIcon />, iLabel: "Accommodation", iValue: tour.accommodation_tier || "Deluxe Lodges", iColor: "orange" },
+        { ikey: 6, iIcon: <DirectionsWalkIcon />, iLabel: "Travel Style", iValue: tour.travel_style || "Easy / Family", iColor: "orange" },
     ];
 
-    const highlights = [
-        { hkey: 1, hText: "Private boat ride across turquoise Attabad Lake" },
-        { hkey: 2, hText: "Guided heritage walk through 900-year-old Altit Fort" },
-        { hkey: 3, hText: "Sunset over Rakaposhi & Ladyfinger from Duikar Eagle's Nest" },
-        { hkey: 4, hText: "Day excursion to Khunjerab Pass (4,693m) & Passu Cones" },
-        { hkey: 5, hText: "Hussaini Suspension Bridge & Borit Lake afternoon tea" },
-    ];
+    const highlights = asList(tour.highlights_json)
+        .map(asText)
+        .filter(Boolean)
+        .map((hText, index) => ({ hkey: index + 1, hText }));
 
     const trustItems = [
         { tkey: 1, tIcon: <EventRepeatOutlinedIcon />, tText: "Free rescheduling up to 7 days prior" },
@@ -62,9 +100,21 @@ const TourPage = () => {
         { tkey: 3, tIcon: <VerifiedUserOutlinedIcon />, tText: "DTS Licensed Northern Pakistan Operator" },
     ];
 
+    const spotsText = () => {
+        if (tour.remaining_spots === null || tour.remaining_spots === undefined) {
+            return "No upcoming departures";
+        }
+        if (Number(tour.remaining_spots) === 0) return "Sold out";
+        return `${tour.remaining_spots} spots remaining • ${tour.booked_seats ?? 0} / ${tour.max_spots ?? 0} booked`;
+    };
+
     const handleSubmit = (event) => {
         event.preventDefault();
-        console.log({ name, email, travelers, total });
+        console.log({ slug: tour.slug, name, email, travelers, total });
+    };
+
+    const scrollTo = (id) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     };
 
     return (
@@ -75,7 +125,7 @@ const TourPage = () => {
                 <span>Tours</span>
                 <ChevronRightIcon />
                 <span className="tour-page-breadcrumb-current">
-                    Hunza &amp; Khunjerab Pass Explorer
+                    {tour.title}
                 </span>
             </div>
 
@@ -86,22 +136,22 @@ const TourPage = () => {
                 </span>
                 <span className="tour-page-badge tour-page-badge-orange">
                     <StarIcon />
-                    4.9 (128 reviews)
+                    {Number(tour.rating || 0).toFixed(1)} ({tour.review_count ?? 0} reviews)
                 </span>
                 <span className="tour-page-badge tour-page-badge-outline">
-                    6 Days • Max 14 Guests
+                    {tour.duration_days} Days • {tour.max_spots ? `Max ${tour.max_spots} Guests` : tour.destination_valley}
                 </span>
             </div>
 
             <div className="tour-page-heading">
-                <h1 className="tour-page-title">Hunza &amp; Khunjerab Pass Explorer</h1>
+                <h1 className="tour-page-title">{tour.title}</h1>
 
                 <div className="tour-page-heading-buttons">
-                    <button type="button" className="tour-page-btn-outline">
+                    <button type="button" className="tour-page-btn-outline" onClick={() => scrollTo("tour-page-booking")}>
                         <CalendarMonthIcon />
                         Dates &amp; Availability
                     </button>
-                    <button type="button" className="tour-page-btn-outline">
+                    <button type="button" className="tour-page-btn-outline" onClick={() => scrollTo("tour-plan-itinerary")}>
                         <MapOutlinedIcon />
                         Full Itinerary
                     </button>
@@ -110,27 +160,30 @@ const TourPage = () => {
 
             <div className="tour-page-layout">
                 <div className="tour-page-gallery-area">
-                    <div className="tour-page-main-image">
-                        <img src={images[activeImage].gImage} alt={images[activeImage].gAlt} />
-                        <span className="tour-page-route">
-                            <AltRouteIcon />
-                            Islamabad → Naran → Chilas → Karimabad → Gulmit → Khunjerab Pass
-                        </span>
-                    </div>
+                    {images.length > 0 && (
+                        <>
+                            <div className="tour-page-main-image">
+                                <img src={images[safeActiveImage].gImage} alt={images[safeActiveImage].gAlt} />
+                                <span className="tour-page-route">
+                                    <AltRouteIcon />
+                                    {tour.route_summary}
+                                </span>
+                            </div>
 
-                    <div className="tour-page-thumbs">
-                        {images.map((item, index) => (
-                            <button
-                                type="button"
-                                key={item.gkey}
-                                className={`tour-page-thumb ${activeImage === index ? "tour-page-thumb-active" : ""
-                                    }`}
-                                onClick={() => setActiveImage(index)}
-                            >
-                                <img src={item.gImage} alt={item.gAlt} />
-                            </button>
-                        ))}
-                    </div>
+                            <div className="tour-page-thumbs">
+                                {images.map((item, index) => (
+                                    <button
+                                        type="button"
+                                        key={item.gImage}
+                                        className={`tour-page-thumb ${safeActiveImage === index ? "tour-page-thumb-active" : ""}`}
+                                        onClick={() => setActiveImage(index)}
+                                    >
+                                        <img src={item.gImage} alt={item.gAlt} />
+                                    </button>
+                                ))}
+                            </div>
+                        </>
+                    )}
 
                     <div className="tour-page-info">
                         {infoItems.map((item) => (
@@ -150,7 +203,7 @@ const TourPage = () => {
                 </div>
 
                 <aside className="tour-page-sidebar">
-                    <form className="tour-page-booking" onSubmit={handleSubmit}>
+                    <form id="tour-page-booking" className="tour-page-booking" onSubmit={handleSubmit}>
                         <div className="tour-page-booking-top">
                             <span className="tour-page-from">FROM</span>
                             <span className="tour-page-guarantee">Best Price Guarantee</span>
@@ -161,17 +214,17 @@ const TourPage = () => {
                             <span>per person</span>
                         </p>
                         <p className="tour-page-price-note">
-                            30% deposit to lock dates • No hidden charges
+                            {depositPercent}% deposit to lock dates • No hidden charges
                         </p>
 
                         <div className="tour-page-departure">
                             <p className="tour-page-departure-date">
                                 <CalendarMonthIcon />
-                                Departure: May 15, 2027
+                                Departure: {formatDepartureDate(tour.departure_date)}
                             </p>
                             <p className="tour-page-departure-spots">
                                 <EventSeatIcon />
-                                4 spots remaining • 10 / 14 booked
+                                {spotsText()}
                             </p>
                         </div>
 
@@ -244,10 +297,7 @@ const TourPage = () => {
                 <div className="tour-page-content">
                     <h2 className="tour-page-overview-title">Overview &amp; Highlights</h2>
                     <p className="tour-page-overview-text">
-                        Journey up the legendary Karakoram Highway from Islamabad to Upper
-                        Hunza, balancing scenic drives with unhurried stays in Karimabad and
-                        Gulmit. Built for families and small groups who want comfort without
-                        missing high-mountain drama.
+                        {tour.overview_text}
                     </p>
 
                     <div className="tour-page-highlights">
@@ -258,7 +308,11 @@ const TourPage = () => {
                             </div>
                         ))}
                     </div>
-                    <TourPlan />
+                    <TourPlan
+                        itinerary={tour.itinerary}
+                        included={tour.included_json}
+                        excluded={tour.excluded_json}
+                    />
                 </div>
             </div>
         </section>
