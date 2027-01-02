@@ -8,6 +8,7 @@ import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
 import rateLimit from "express-rate-limit";
 import { sendWhatsApp } from "./whatsapp.js";
+import { buildOtpEmail, buildReplyEmail, buildQuoteEmail } from "./emailTemplate.js";
 
 const app = express();
 app.use(express.json());
@@ -460,11 +461,13 @@ app.post("/api/admin/send-otp", limiter, async (req, res) => {
             return res.status(429).json({ message: "Please wait 1 minute before asking for a new code." });
         }
 
+        const emailContent = buildOtpEmail({ otp });
         await mailer.sendMail({
             from: process.env.EMAIL_USER,
             to: email,
             subject: "Your password reset code",
-            text: `Your code is ${otp}. It expires in 10 minutes.`,
+            text: emailContent.text,
+            html: emailContent.html,
         });
 
         res.json({ message: "A code has been sent to your email." });
@@ -558,11 +561,17 @@ app.post("/api/admin/queries/:code/reply", checkAdmin, async (req, res) => {
             if (!query.sender_email) {
                 return res.status(400).json({ message: "No email for this customer. Choose WhatsApp Only." });
             }
+            const emailContent = buildReplyEmail({
+                name: query.sender_name,
+                code: query.query_code,
+                reply,
+            });
             await mailer.sendMail({
                 from: process.env.EMAIL_USER,
                 to: query.sender_email,
                 subject: `Reply to your inquiry (${query.query_code})`,
-                text: reply,
+                text: emailContent.text,
+                html: emailContent.html,
             });
         }
 
@@ -720,16 +729,22 @@ app.post("/api/admin/custom-requests/:code/quote", checkAdmin, async (req, res) 
             plan += `Hotel: ${stay.hotel || "-"} | Meals: ${stay.meals || "-"}\n\n`;
         }
 
+        const emailContent = buildQuoteEmail({
+            name: request.customer_name,
+            code: request.request_code,
+            plan,
+            inclusions,
+            price,
+            total,
+            deposit,
+            travelers: request.travelers_count,
+        });
         await mailer.sendMail({
             from: process.env.EMAIL_USER,
             to: request.customer_email,
             subject: `Your custom tour quote (${request.request_code})`,
-            text:
-                `Dear ${request.customer_name},\n\n${plan}` +
-                `${inclusions}\n\n` +
-                `Price per person: PKR ${price}\n` +
-                `Total: PKR ${total}\n` +
-                `30% deposit: PKR ${deposit}`,
+            text: emailContent.text,
+            html: emailContent.html,
         });
 
         await db.query(
